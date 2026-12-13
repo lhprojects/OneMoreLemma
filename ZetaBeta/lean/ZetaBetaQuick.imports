@@ -1,0 +1,67 @@
+OAI.NumberTheory.Transcendence AffineSol Basic
+OAI.NumberTheory.Transcendence.Arith Galois
+OAI.NumberTheory.Transcendence.Arith.Local StdEmb
+OAI.NumberTheory.Transcendence.Curves Algebra AlgebraDefs Basic ComparisonSpec PeriodDefs PeriodSpec Punctured ShrinkSpec SolMaps
+OAI.NumberTheory.Transcendence.Curves.Cobar API ArchSpec Face Normalize Raw Relative TateSpec
+OAI.NumberTheory.Transcendence.Curves.Cover Defs
+OAI.NumberTheory.Transcendence.Curves.DG Basic Columns Cone Tensor
+OAI.NumberTheory.Transcendence.Curves.Integrals Affine Basic Comparison Holonomy LiStep Line LocalSolve OneForm PathDeriv PathMatrix PathOps Pole PoleGauge Shuffle Straight Traverse WordDeriv Words
+OAI.NumberTheory.Transcendence.Curves.Paths BasisSpec Matrices PathBasis TWordsBasis TWordsCore TWordsExp TWordsTopology
+OAI.NumberTheory.Transcendence.Curves.Scheme Smooth
+OAI.NumberTheory.Transcendence.Deep.CDGA Basic Cx Eps Exterior
+OAI.NumberTheory.Transcendence.Deep.CDGASh Coalgebra Cx Defs Diagram
+OAI.NumberTheory.Transcendence.Deep.Comonad Algebra Basic Finite Geom
+OAI.NumberTheory.Transcendence.Deep.Frob Hcell Units
+OAI.NumberTheory.Transcendence.Deep.Lisse Near
+OAI.NumberTheory.Transcendence.Deep.ProjectiveLine Global Gm Induction
+OAI.NumberTheory.Transcendence.Deep.TraySh PLDiagram PLDiagramGeom
+OAI.NumberTheory.Transcendence.Exponential Headline MClass
+OAI.NumberTheory.Transcendence.Exponential.Numerical Independence OverLog
+OAI.NumberTheory.Transcendence.Fields Automorphism Core Kaehler Option Pair
+OAI.NumberTheory.Transcendence.Geo.Along An Basic Diag Ops Pull
+OAI.NumberTheory.Transcendence.Geo.An Basic Eval Free HolFamily HolOs HolRing HolSheaf PlotFunctor Plots Sheaf Sol SolAff SolEquiv
+OAI.NumberTheory.Transcendence.Geo.Analytic Chart Models PlotCat Plots
+OAI.NumberTheory.Transcendence.Geo.Betti Basic CellZig Chain Frame Germ Scalar Simplex Test Zigzag
+OAI.NumberTheory.Transcendence.Geo.Cx Actions BCSum Basic Cart CartSum Cone ConeF Exact Fiber HomScalar Ops Pairing QisoLE Semi SemiBase Shift Subcomplex Subquot Sum Tower TowerExact Trunc
+OAI.NumberTheory.Transcendence.Geo.Deligne AlgHodge AssocSum BaseChange Cart Dec Detect Excise Extend ExtendExact ExtendMV FilteredRG HD Hodge LerayTest MV Period RH Site SnPair Test ValArrow ValBase ValDetect ValSections WDiag WObj Weight
+OAI.NumberTheory.Transcendence.Geo.Gauge Basis
+OAI.NumberTheory.Transcendence.Geo.Ideal Basic Defs FG Smooth
+OAI.NumberTheory.Transcendence.Geo.Log Assoc AssocSh Chart Compact Comparison Constants DR Diagram Diff DiffSh Eval Family FormDegree Forms FormsSh Hol HolDiagram HolSh HolSpace LogSch Naive Prelog PrelogSh SnPair Space Subtheory
+OAI.NumberTheory.Transcendence.Geo.ModSh Defs Fallback Map Sections Top TopMap
+OAI.NumberTheory.Transcendence.Geo.Point Aff Basic Cart CartNat Limits Local RatPt Residue SFT Section Sub Yoneda
+OAI.NumberTheory.Transcendence.Geo.Proj BaseChange Defs
+OAI.NumberTheory.Transcendence.Geo.QC BaseChange BaseChangeExact Scalar
+OAI.NumberTheory.Transcendence.Geo.Scheme Sheaf Stalk
+OAI.NumberTheory.Transcendence.Geo.Smooth Affine Basic Defs Lift Rdim RingBasic RingCriterion RingDefs RingTangent RingTangentDefs SNCBasic SNCDefs Tangent TangentDefs
+OAI.NumberTheory.Transcendence.Geo.TopSite Basic Diagram Local Reg
+OAI.NumberTheory.Transcendence.Geo.Topos AbArrow AbQuot AbSingle AbStep Assoc AssocCx AssocExact Basic CellH Cohomology CxSh Defs Diagram DiagramLinear DiagramRG ExactTool Fiber GIter Geom GodAug GodData GodExact GodExcision Godement LerayDiagram Linear Pull Push PushCx PushDiagram Quotient Rpush RpushDiagram RpushExact Semi SkySplit Step Subcomplex SubcomplexDiagram Subquot Tower TowerMap Trunc
+OAI.NumberTheory.Transcendence.Groups.Affine Basic Coordinates Defs Dimension Null Rational Regular Topology Twist Units
+OAI.NumberTheory.Transcendence.Groups.Group Basic Commutator Defs Descent Image Localization Rational Regular Relations Word
+OAI.NumberTheory.Transcendence.Groups.Hodge Action ArchTate Defs Exhaust Internal OpposedDefs Split Strict Tate
+OAI.NumberTheory.Transcendence.Groups.Lie Cochar Defs Generate Nil Theory
+OAI.NumberTheory.Transcendence.Groups MatrixField RationalPoint
+OAI.NumberTheory.Transcendence.Groups.Motion Basic Defs Power
+OAI.NumberTheory.Transcendence.Groups.RSys Biprod Defs Gen Generated GoursatDefs Hom Match MatchDefs Matrix Period Rational Rect RectField Reindex Restrict Stable Sub Subquotient TateDefs WeightDefs
+OAI.NumberTheory.Transcendence.Groups.Representation Basic Defs Weight
+OAI.NumberTheory.Transcendence.Groups.Structure Jordan NilExp Theory
+OAI.NumberTheory.Transcendence.Groups.Tangent Defs Field Radical Rank Scalar Subgroup Vector
+OAI.NumberTheory.Transcendence.Groups.Velocity Defs Lie Weight
+OAI.NumberTheory.Transcendence.Lefschetz An HB HBFinite HS Space
+OAI.NumberTheory.Transcendence.LinearAlgebra SpanMap
+OAI.NumberTheory.Transcendence.MatrixApprox Basic Defs Factor
+OAI.NumberTheory.Transcendence.MixedTate.AV Basic Differential Forget Lambda LatticeQ Lie LieMap Motive RAPI RSpec Realizes
+OAI.NumberTheory.Transcendence.MixedTate ArchVelocity MZVCurve MZVField MZVOver MZVPaths OneField OneGeometric OneKummer OneVelocity OverOne
+OAI.NumberTheory.Transcendence.MixedTate.Cell Basic CohNat CohOps Devissage Full Map Monoidal Ops Peel PeelCoh Tensor Vanish
+OAI.NumberTheory.Transcendence.MixedTate.DA Line Site
+OAI.NumberTheory.Transcendence.MixedTate.Dirichlet Index Li Over TrivialIndex Velocity
+OAI.NumberTheory.Transcendence.MixedTate.Hoffman Defs KZ KZPath
+OAI.NumberTheory.Transcendence.MixedTate.Joint Kummer KummerBasic
+OAI.NumberTheory.Transcendence.MixedTate.PathSpan Matrix
+OAI.NumberTheory.Transcendence.MixedTate.TMatrix Align Defs Inf Polynomial Sys Tensor Velocity
+OAI.NumberTheory.Transcendence.MumfordTate.G ArchDefs ArchTheorem BaseDefs CoreDefs
+OAI.NumberTheory.Transcendence.MumfordTate.KZ Face
+OAI.NumberTheory.Transcendence.MumfordTate.Realization Arch Basic Expresses FrameRule Frames HConjugate Period
+OAI.NumberTheory.Transcendence.MumfordTate.Refine Free
+OAI.NumberTheory.Transcendence.Shared CDer FieldDerivation FilterAverage KroneckerRank LinearDisjoint Logs PadicSpread PrimeLogs Rank Smooth TatePeriod TatePi
+OAI.NumberTheory.Transcendence.Shared.Matrix BlockUnitriangular Shift
+OAI.NumberTheory.Transcendence.Torsion ZHat

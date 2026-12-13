@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb}
+\usepackage{microtype}
+\usepackage[margin=31mm,top=29mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Algebraic Independence of Odd Zeta Values and Even Dirichlet Beta Values via Polylogarithm Derivations},
+  pdfauthor={Hao Liang}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/#1}{#2}}
+\newcommand{\mlib}[2]{\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean\#L#1}{#2}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+
+\title[Odd zeta values and even Dirichlet beta values]{Algebraic Independence of Odd Zeta Values\\
+and Even Dirichlet Beta Values\\
+via Polylogarithm Derivations}
+\author{Hao Liang}
+\date{13 December 2026}
+\subjclass[2020]{Primary 11J85, Secondary 11M32, 11M06}
+\keywords{Algebraic independence, Catalan's constant, Dirichlet beta function, polylogarithms}
+
+\begin{document}
+\begin{abstract}
+Assuming three results from OpenAI's Lean library on Kummer systems,
+polylogarithm derivations and prime logarithms, we prove joint algebraic
+independence of $\pi$, $\log 2$, the odd zeta values starting at $\zeta(3)$
+and the Dirichlet beta values at positive even integers over $\overline{\Q}$.
+At the fourth root of unity $i$, the derivation of weight $n\ge2$ detects
+a nonzero multiple of $\zeta(n)$ in odd weight and of $\beta(n)$ in even
+weight. It annihilates the polylogarithms at $i$ of all other weights.
+This separates the two sequences and gives, in particular, a conditional
+proof of the transcendence of Catalan's constant.
+\end{abstract}
+\maketitle
+
+\section{The joint independence statement}
+
+Let $k=\overline{\Q}\subset\C$ be the field of algebraic numbers. For real
+$s>1$ put
+\[
+  \zeta(s)=\sum_{a=1}^{\infty}\frac{1}{a^s},
+  \qquad
+  \beta(s)=\sum_{a=0}^{\infty}\frac{(-1)^a}{(2a+1)^s}.
+\]
+Write $\log$ for the real natural logarithm. An indexed family is
+algebraically independent over $k$ if no nonzero polynomial over $k$
+vanishes on a finite tuple of entries with distinct indices.
+
+\begin{theorem}\label{thm:main}
+Assume the Kummer hypothesis \textup{(K)}, the polylogarithm velocity
+hypothesis \textup{(V)} and the prime logarithm hypothesis \textup{(P)}
+of Section~\ref{sec:inputs}. Then the family
+\begin{equation}\label{eq:family}
+  \pi,\quad \log 2,\quad
+  \bigl(\zeta(2m+1)\bigr)_{m\ge1},\quad
+  \bigl(\beta(2m)\bigr)_{m\ge1}
+\end{equation}
+is algebraically independent over $k$.
+\end{theorem}
+
+The field $\Q(i)$ supplies two conjugate endpoints, $i$ and $-i$.
+The sum of the polylogarithms at these endpoints isolates the even
+terms of the defining series. Their difference isolates the odd terms.
+The sign in the velocity formula selects just one of these combinations
+at each weight. In weight two, for example, the difference is
+$2i\beta(2)$, so the derivation sends $\Li_2(i)$ to $8i\beta(2)$.
+
+OpenAI's \oai{MixedTate/OverOne.lean\#L15}{\texttt{DirichletOverOne}}
+in \cite{OAI} treats a larger family of
+\oai{MixedTate/Dirichlet/Over.lean\#L12-L15}{Dirichlet $L$-values}.
+Here we use the derivations directly to identify the contribution of
+each fourth-root value. Section~\ref{sec:conclusions} gives the finite
+polynomial statement and the consequence for Catalan's constant.
+
+\section{Polylogarithms at the primitive fourth roots}\label{sec:analytic}
+
+Choose $i$ with positive imaginary part. Set $L=2\pi i$ and
+$z_1=\Li_1(i)=-\Log(1-i)$, where $\Log$ is the principal logarithm.
+The modulus and argument of $1-i$ are $\sqrt{2}$ and $-\pi/4$, so
+\begin{equation}\label{eq:one}
+ z_1=-\tfrac12\log 2+\tfrac18 L.
+\end{equation}
+For $n\ge2$ and $|w|=1$ write
+\[
+ \Li_n(w)=\sum_{a\ge1}\frac{w^a}{a^n},\qquad z_n=\Li_n(i),\qquad
+ a_n=2^{-n}(1-2^{1-n}).
+\]
+\begin{lemma}\label{lem:projection}
+For $n\ge2$ we have
+\begin{equation}\label{eq:polylog}
+ z_n=-a_n\zeta(n)+i\beta(n).
+\end{equation}
+In particular the number $p_n=z_n-(-1)^n\overline{z_n}$ satisfies
+\begin{equation}\label{eq:projection}
+ p_n=
+ \begin{cases}
+ -2a_n\zeta(n)& n\ \text{odd},\\
+ 2i\beta(n)& n\ \text{even}
+ \end{cases}
+ \qquad\text{and}\qquad p_n\ne0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Absolute convergence gives $\overline{z_n}=\Li_n(-i)$.
+Keeping the even terms gives
+\[
+ \Li_n(w)+\Li_n(-w)=2^{1-n}\Li_n(w^2).
+\]
+Apply it first at $w=1$ and then at $w=i$. Since $\Li_n(1)=\zeta(n)$,
+\[
+ z_n+\overline{z_n}=2^{1-n}\Li_n(-1)
+     =2^{1-n}(2^{1-n}-1)\zeta(n)=-2a_n\zeta(n).
+\]
+The odd terms give
+\[
+ z_n-\overline{z_n}
+   =2i\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^n}=2i\beta(n).
+\]
+These two identities give \eqref{eq:polylog} and both cases of
+\eqref{eq:projection}.
+
+The $L$-series of the trivial character of conductor one is $\zeta(n)$.
+That of $\chi_4$ is $\beta(n)$, since $\chi_4(2j)=0$ and
+$\chi_4(2j+1)=(-1)^j$. Absolute convergence of the Euler products gives
+\oai{MixedTate/Dirichlet/Index.lean\#L24-L60}{nonvanishing} of $\zeta(n)$
+in odd weight and $\beta(n)$ in even weight for $n\ge2$.
+Now $a_n>0$ gives $p_n\ne0$.
+\end{proof}
+
+\begin{proposition}\label{prop:change}
+The family \eqref{eq:family} is algebraically independent over $k$ if
+and only if the family
+\begin{equation}\label{eq:periods}
+ L,\quad z_1,\quad z_2,\quad z_3,\quad\ldots
+\end{equation}
+is algebraically independent over $k$.
+\end{proposition}
+
+\begin{proof}
+For $n\ge2$ put $x_n=\beta(n)$ when $n$ is even and $x_n=\zeta(n)$
+when $n$ is odd. We show that the other term in \eqref{eq:polylog}
+always belongs to $k(\pi)$.
+
+Let $B_n(x)$ be the Bernoulli polynomial defined by
+$te^{xt}/(e^t-1)=\sum_{n\ge0}B_n(x)t^n/n!$.
+Its Fourier expansion \cite[(5.2.4), p.~125]{D} gives, for $0\le x\le1$,
+\[
+ \sum_{a\ge1}\frac{e^{2\pi iax}+(-1)^n e^{-2\pi iax}}{a^n}
+   =-\frac{L^n}{n!}B_n(x).
+\]
+At $x=0$ in even weight the left side is $2\zeta(n)$.
+At $x=1/4$ in odd weight it is $2i\beta(n)$.
+These are the \mlib{52-L69}{even cosine series} and
+\mlib{78-L95}{odd sine series} evaluations of \cite{Mathlib}.
+Consequently
+\begin{equation}\label{eq:triangular}
+ z_n=
+ \begin{cases}
+  i x_n+\dfrac{a_n B_n(0)}{2n!}L^n & n\ \text{even},\\[6pt]
+  -a_n x_n-\dfrac{B_n(1/4)}{2n!}L^n & n\ \text{odd}.
+ \end{cases}
+\end{equation}
+Since $B_n(x)\in\Q[x]$ and both coefficients of $x_n$ are nonzero,
+we can solve for $x_n$ in each case. We can also recover
+$\pi=L/(2i)$ and $\log 2=L/4-2z_1$ by \eqref{eq:one}. Thus for every
+finite set $S\subset\{2,3,\ldots\}$,
+\[
+ k\bigl(\pi,\log 2,(x_n)_{n\in S}\bigr)
+   =k\bigl(L,z_1,(z_n)_{n\in S}\bigr).
+\]
+Each tuple is independent precisely when this field has transcendence
+degree $|S|+2$ over $k$. Such tuples contain every finite selection on
+either side, since $2m$ and $2m+1$ for $m\ge1$ exhaust the weights $n\ge2$.
+\end{proof}
+
+\section{Three inputs from the OpenAI library}\label{sec:inputs}
+
+Let $F_1\subset\C$ be the field generated over $k$ by the entries of
+comparison matrices of $1$-motives over $k$, as in
+\oai{MixedTate/OneField.lean\#L18-L42}{\texttt{F1\_eq\_adjoin}}.
+We use the following three propositions from \cite{OAI}.
+A derivation is a $\Q$-linear map $D\colon\C\to\C$ satisfying
+$D(xy)=xD(y)+yD(x)$. We impose no continuity condition.
+
+\medskip
+\noindent\textbf{(K) Kummer systems.}
+Assume \oai{MixedTate/OneKummer.lean\#L16-L32}{\texttt{OneKummerTheory}}.
+For each $u\in\C$ with $e^u\in k$, a $1$-motive over $k$ realizes the
+Kummer system of $u$. Its
+\oai{MixedTate/TMatrix/Sys.lean\#L32-L38}{comparison matrix} is
+\[
+ \begin{pmatrix}L&u\\0&1\end{pmatrix}.
+\]
+Taking the upper right entry for every such $u$ gives
+\begin{equation}\label{eq:kummer}
+  k\bigl(\{u\in\C:e^u\in k\}\bigr)\subseteq F_1 .
+\end{equation}
+
+\noindent\textbf{(V) Polylogarithm velocities.}
+Assume \oai{MixedTate/Dirichlet/Velocity.lean\#L81-L92}{\texttt{PolylogVelocityTheorem}}.
+For each integer $r\ge2$ it supplies derivations $V_{r,\sigma}$ indexed by
+field automorphisms $\sigma$ of $\C$, all vanishing on $F_1$.
+For fixed $r$ the derivations agree on the
+\oai{MixedTate/MZVField.lean\#L16-L18}{field generated over $k$ by
+convergent multiple zeta values}.
+Write $A_d(\xi)$ for the signed straight-path coefficient
+\oai{Curves/Integrals/LiStep.lean\#L32-L34}{\texttt{pathLi}} of weight
+$d+1$ in \cite{OAI}. For any root of unity $\xi$ and integer $d\ge0$,
+put $\eta=\sigma(\xi)$. The velocity formula is
+\begin{equation}\label{eq:velocity}
+ V_{r,\sigma}(A_d(\xi))=
+ \begin{cases}
+  2(d+1)\bigl(A_d(\eta)-(-1)^{d+1}\overline{A_d(\eta)}\bigr)
+     & d+1=r,\\
+  0 & d+1\ne r.
+ \end{cases}
+\end{equation}
+We use only $\sigma=\mathrm{id}$ and $d\ge1$, so we will not need the
+agreement between different automorphisms.
+
+\noindent\textbf{(P) Prime logarithms.}
+Assume \oai{Exponential/Headline.lean\#L50-L53}{\texttt{Exponential.PiAndPrimeLogs}}.
+The number $\pi$ and the real logarithms of all primes form an
+algebraically independent family over $k$.
+
+\begin{lemma}\label{lem:one}
+Under \textup{(K)}, $L$ and $z_1$ belong to $F_1$.
+Under \textup{(P)}, they are algebraically independent over $k$.
+\end{lemma}
+\begin{proof}
+Since $e^L=1$ and $e^{\log 2}=2$, \eqref{eq:kummer} gives
+$L,\log 2\in F_1$. Equation~\eqref{eq:one} then gives $z_1\in F_1$.
+For independence, restrict \textup{(P)} to $\pi$ and the logarithm of
+the prime $2$. The invertible linear change in \eqref{eq:one} together
+with $L=2i\pi$ transfers their independence to $L,z_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:derivation}
+Under \textup{(V)}, for each integer $r\ge2$ there is a derivation
+$D_r$ of $\C$ vanishing on $F_1$ such that, for every $n\ge2$,
+\begin{equation}\label{eq:diagonal}
+ D_r(z_n)=
+ \begin{cases}
+  2n p_n & n=r,\\
+  0 & n\ne r.
+ \end{cases}
+\end{equation}
+In particular $D_r(z_r)\ne0$.
+\end{lemma}
+\begin{proof}
+Take $D_r=V_{r,\mathrm{id}}$. The number $i$ is algebraic, has order
+four and has absolute value one. For $n\ge2$ we have $n-1>0$, so the
+convergent series identity
+\oai{MixedTate/Dirichlet/Li.lean\#L126-L152}{\texttt{hasSum\_pathLi}}
+gives
+\[
+ A_{n-1}(i)=\sum_{a\ge1}\frac{i^a}{a^n}=z_n .
+\]
+Substitute $d=n-1$ and $\xi=\eta=i$ in \eqref{eq:velocity}. This yields
+\eqref{eq:diagonal}, and Lemma~\ref{lem:projection} gives nonvanishing.
+We used the series to identify the value of the path integral before
+applying the derivation. No interchange of a derivation and a limit is
+required.
+\end{proof}
+
+\newpage
+\section{Algebraic independence and its consequences}\label{sec:conclusions}
+
+\begin{proposition}\label{prop:over}
+Under \textup{(V)}, the family $(z_n)_{n\ge2}$ is algebraically
+independent over $F_1$.
+\end{proposition}
+\begin{proof}
+We apply the \oai{Shared/CDer.lean\#L95-L114}{triangular derivation
+criterion} of \cite{OAI} with the weights in their natural order.
+In our case the matrix of derivatives is diagonal. Indeed, let
+$S\subset\{2,3,\ldots\}$ be finite and suppose that $c_n\in\C$ satisfy
+\[
+ \sum_{n\in S} c_n D(z_n)=0
+ \qquad\text{for every derivation $D$ vanishing on $F_1$.}
+\]
+For each $r\in S$ take $D=D_r$ from Lemma~\ref{lem:derivation}.
+The sum reduces to $2r p_r c_r=0$. Since $p_r\ne0$, every $c_r$ vanishes.
+
+To see why this excludes polynomial relations, suppose a nonzero
+$P\in F_1[(T_n)_{n\in S}]$ vanishes at $z_S=(z_n)_{n\in S}$ and
+choose one of least total degree. Applying $D$ to $P(z_S)=0$ gives
+the displayed relation with $c_n=(\partial P/\partial T_n)(z_S)$.
+Thus every partial derivative vanishes at $z_S$. In characteristic
+zero, a nonconstant polynomial has a nonzero partial derivative of
+smaller total degree. This contradicts minimality.
+\end{proof}
+
+\begin{theorem}\label{thm:periods}
+Under \textup{(K)}, \textup{(V)} and \textup{(P)}, the family
+\eqref{eq:periods} is algebraically independent over $k$. Equivalently,
+the depth-one evaluation map
+\begin{equation}\label{eq:kernel}
+ \begin{aligned}
+ \mathrm{ev}_i\colon k[T_0,T_1,T_2,\ldots]&\longrightarrow\C,\\
+ T_0&\longmapsto L,\\
+ T_n&\longmapsto z_n\quad(n\ge1)
+ \end{aligned}
+\end{equation}
+has zero kernel.
+\end{theorem}
+\begin{proof}
+Write a nonzero polynomial in the indicated variables as a polynomial
+in the $T_n$ for $n\ge2$ with coefficients in $k[T_0,T_1]$.
+By Lemma~\ref{lem:one}, substitution of $L,z_1$ for $T_0,T_1$ takes
+the coefficients into $F_1$ and preserves every nonzero coefficient.
+Proposition~\ref{prop:over} now gives a nonzero value upon substituting
+the remaining $z_n$. This proves both assertions, since every polynomial
+uses only finitely many variables.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:change} to Theorem~\ref{thm:periods}.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Under the hypotheses of Theorem~\ref{thm:main}, for every integer $M\ge0$
+and every nonzero $P\in k[X,Y,Z_1,\ldots,Z_M,B_1,\ldots,B_M]$,
+\[
+ P\bigl(\pi,\log 2,(\zeta(2m+1))_{m=1}^M,(\beta(2m))_{m=1}^M\bigr)\ne0.
+\]
+The same assertion holds with the variables numbered from $0$ to $2M+1$
+in the displayed order.
+\end{corollary}
+\begin{proof}
+Restrict \eqref{eq:family} to the displayed entries. Numbering $X,Y$
+by $0,1$, $Z_m$ by $1+m$ and $B_m$ by $1+M+m$ gives a bijection of
+index sets, so renaming the variables preserves nonzero polynomials.
+\end{proof}
+
+\begin{corollary}\label{cor:catalan}
+Under the hypotheses of Theorem~\ref{thm:main}, Catalan's constant
+\[
+ G=\beta(2)=\sum_{j=0}^\infty\frac{(-1)^j}{(2j+1)^2}
+\]
+is transcendental over $\Q$. Every real limit of the partial sums
+$\sum_{j=0}^{N-1}(-1)^j/(2j+1)^2$ is transcendental over $\Q$.
+\end{corollary}
+\begin{proof}
+The first beta coordinate in \eqref{eq:family} is $G$. A nonzero
+polynomial over $\Q$ vanishing at $G$ would contradict
+Theorem~\ref{thm:main}. Absolute convergence and uniqueness of limits
+identify any such real limit with $G$.
+\end{proof}
+
+\newpage
+\section{Correspondence with Lean}\label{sec:lean}
+
+The three fields of \texttt{ZetaBeta.OpenAIResults} are \texttt{kummer},
+\texttt{velocity} and \texttt{primeLogs}, in the order \textup{(K)},
+\textup{(V)}, \textup{(P)}. The table gives the declaration names in
+the accompanying Lean~4.34.1 sources, relative to \texttt{ZetaBeta}.
+The internal index $j$ starts at zero. It corresponds to $m=j+1$ in the
+two real sequences and to $n=j+2$ for the higher polylogarithms.
+
+\medskip
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+\hline
+Mathematical statement & Lean declaration in \texttt{ZetaBeta}\\
+\hline
+Weight two in Section~1 & \texttt{derivation\_at\_two}\\
+Weight one, \eqref{eq:one} & \texttt{liOne\_eq}\\
+Series starting at one & \texttt{polylog\_series}\\
+Lemma~\ref{lem:projection}, \eqref{eq:polylog} & \texttt{polylog\_decomposition}\\
+Lemma~\ref{lem:projection}, \eqref{eq:projection} & \texttt{projection\_formula}\\
+Fourier evaluations & \texttt{zeta\_even\_tate}, \texttt{beta\_odd\_tate}\\
+Coordinate formulas \eqref{eq:triangular} & \texttt{polylog\_even}, \texttt{polylog\_odd}\\
+Proposition~\ref{prop:change}, field equality & \texttt{coordinate\_fields\_eq}\\
+Proposition~\ref{prop:change}, independence & \texttt{coordinates\_iff}\\
+Lemma~\ref{lem:one} & \texttt{periods\_mem}, \texttt{periods\_independent}\\
+Lemma~\ref{lem:derivation}, path integral & \texttt{pathLi\_eq}\\
+Lemma~\ref{lem:derivation}, formula and nonvanishing & \texttt{separating\_derivation\_at\_i}\\
+Proposition~\ref{prop:over} & \texttt{polylogs\_over\_F1}\\
+Theorem~\ref{thm:periods}, independence & \texttt{Quick.polylog\_independent}\\
+Theorem~\ref{thm:periods}, indexing in \eqref{eq:kernel} & \texttt{periodByWeight\_eq}, \texttt{depthOne\_by\_weight\_iff}\\
+Theorem~\ref{thm:periods}, kernel & \texttt{Quick.depthOne\_ker}\\
+Theorem~\ref{thm:main} & \texttt{Quick.joint}, \texttt{positiveFamily\_iff}\\
+Corollary~\ref{cor:finite}, named variables & \texttt{Quick.polynomial\_ne\_zero}\\
+Corollary~\ref{cor:finite}, numbered variables & \texttt{Quick.ordered\_polynomial\_ne\_zero}\\
+Corollary~\ref{cor:catalan}, series & \texttt{Quick.catalan\_transcendental}\\
+Corollary~\ref{cor:catalan}, limit & \texttt{Quick.catalan\_limit\_transcendental}\\
+\hline
+\end{tabular}
+\end{center}
+\medskip
+
+The rational numbers \texttt{zetaCoefficient} and \texttt{bernoulliFactor}
+in \eqref{eq:triangular} are $a_n$ and $B_n(x)/(2n!)$, respectively.
+The checks in \texttt{QuickStatement.lean} use the positive indices of
+\eqref{eq:family} and the numbered variables of \eqref{eq:kernel}.
+They expand the series for $\Li_n(i)$, $n\ge2$, starting at one.
+
+Lean has checked the seven \texttt{Quick} declarations with
+\texttt{OpenAIResults} as an explicit hypothesis. The full target
+supplies the three fields from the upstream declarations for
+\oai{Proofs/CommonPeriodFields.lean\#L430-L435}{\textup{(K)}},
+\oai{Proofs/CommonPeriodFields.lean\#L403-L411}{\textup{(V)}} and
+\oai{Proofs/EulerPi.lean\#L11-L14}{\textup{(P)}}. We have not verified
+the full build.
+
+\medskip
+\noindent\textbf{AI assistance.}
+OpenAI Codex assisted with mathematical derivations, manuscript
+preparation, and Lean formalization.
+
+\begin{thebibliography}{Mathlib}
+\bibitem[D]{D}
+P. Deligne, \emph{Le groupe fondamental unipotent motivique de
+$\mathbb G_m-\mu_N$, pour $N=2,3,4,6$ ou $8$},
+Publ. Math. IH\'ES \textbf{112} (2010), 101--141.
+\href{https://doi.org/10.1007/s10240-010-0027-6}{doi:10.1007/s10240-010-0027-6}.
+
+\bibitem[Mathlib]{Mathlib}
+D. Loeffler, \mlib{1}{\emph{Special values of Hurwitz and Riemann zeta functions}},
+in \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\emph{Mathlib for Lean 4}},
+commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+
+\bibitem[OAI]{OAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{\emph{OAI.NumberTheory.Transcendence}},
+Lean source files in the OpenAI mathematics repository,
+commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,205 @@
+OAI.NumberTheory.Approximation Weak
+OAI.NumberTheory.Transcendence.Arc Arithmetic Available Basic Card Cyclic Defs Preparation Route RouteAvailable RouteHol RouteLabels RouteScene Scene Short SlotGate
+OAI.NumberTheory.Transcendence.Arith.Adele Defs Global Ideal Norm Ray
+OAI.NumberTheory.Transcendence.Arith.Adelic Basic Defs Often
+OAI.NumberTheory.Transcendence.Arith.AlgHeight Basic Budget Defs Degree Denominator Int Logs Mv Operations Orbit PowerSeries Roots
+OAI.NumberTheory.Transcendence.Arith Arch ArchCyc GalLift Herbrand Lcm Often Places Relative RingOfIntegers SUnit SUnitDirichlet Scl
+OAI.NumberTheory.Transcendence.Arith.CFT BaseChange Char CharPowers Descent Dual Field FieldLocal FrobMatch GalLocal Hecke HeckeExt HeckeFinite HeckeNorm LocalIndex Lower NormCharacter Reciprocity Spec SpecNorm SpecUpper Twisting
+OAI.NumberTheory.Transcendence.Arith.Cyclo Auxiliary Character Rat
+OAI.NumberTheory.Transcendence.Arith.Diophantine Bounds Defs Eliminate Fixed Transfer
+OAI.NumberTheory.Transcendence.Arith.Exponent Basic Defs First FirstSpec
+OAI.NumberTheory.Transcendence.Arith.Gauge Absolute AbsoluteClip AbsoluteLaws Basic Clipping Defs Det Exact Minkowski NF NFLaws Operations Pivot SinglePlace
+OAI.NumberTheory.Transcendence.Arith.Geometry Clip ClipBoth Count Lattice Mahler Minima MinimaBasic Transfer Transference
+OAI.NumberTheory.Transcendence.Arith.Local Action Adic Ax Basic CycBridge CycloBasis CycloTrace Defs Frob Fundamental GalLift KW ModCyc Place Pointed PointedFrob Split Tate TateSpec UnramEtale Unramified Wild
+OAI.NumberTheory.Transcendence.Arith.Place Approx BaseField Below Budget Defs Infinity LocalGlobal Log Padic Product Relative RelativeLemmas Residue Unramified Value
+OAI.NumberTheory.Transcendence.Arith.Prime Chebotarev Density Summable
+OAI.NumberTheory.Transcendence.Arith.Scale Algebraic Basic Defs Light Portable Quotient
+OAI.NumberTheory.Transcendence.Arith.Scl AppKey Cuts Generate Pack Rules Search Simplex
+OAI.NumberTheory.Transcendence.Arith.Thesis Continuation Fourier FourierSeries Functional Global Growth Integration L LTheory Local LocalHaar Measure Mellin Mero Nonvanishing Poisson Positive Psi Spec Standard Unfold Zeta
+OAI.NumberTheory.Transcendence.Compiler Actions Basic Packing Samples Spec Thin
+OAI.NumberTheory.Transcendence.Compiler.Core Encode Extract Idle Numeric Pack
+OAI.NumberTheory.Transcendence.Compiler.Recipe Defs Proof
+OAI.NumberTheory.Transcendence.Compiler.Slots Falters Numeric Packing Proof Spec
+OAI.NumberTheory.Transcendence.CurvePeriods.Approx Combine Defs Height Minpoly Plan Rank Results Root Spec
+OAI.NumberTheory.Transcendence.CurvePeriods.Armory ArcPrimitives Assembly Defs Key Path
+OAI.NumberTheory.Transcendence.CurvePeriods.Boost Approx Spec Stage Transfer
+OAI.NumberTheory.Transcendence.CurvePeriods.Bridge Affine Allowance Amp Assembly Bounds Clock Exchange Game Height Joint Link MaskCost Moment Recovery Spec Tracking Tune Weyl
+OAI.NumberTheory.Transcendence.CurvePeriods.Coefficient Compare Dictionary Spec
+OAI.NumberTheory.Transcendence.CurvePeriods Comparison ComparisonPower Key RootI
+OAI.NumberTheory.Transcendence.CurvePeriods.Core Growth Pace Pump PumpBound
+OAI.NumberTheory.Transcendence.CurvePeriods.Count Defs
+OAI.NumberTheory.Transcendence.CurvePeriods.Descent Engine Harness Main Signal Walk
+OAI.NumberTheory.Transcendence.CurvePeriods.Frames Algebraic Boundary FlagEstimate Polynomial Proof Spec Tower
+OAI.NumberTheory.Transcendence.CurvePeriods.Geometry Box BoxCount Cost Escape Global Greedy Height IntegerHeight Integral Joint Local Mag Marks Minimum Polygon Proof QMarks Quotient Rank RankBasics Results Slopes Wedge
+OAI.NumberTheory.Transcendence.CurvePeriods.Jets Global Local RestrictedOperator SlabExact SlabPeak Spec
+OAI.NumberTheory.Transcendence.CurvePeriods.Loop Arc Endpoint Inflate Parameters Proof Rectify Representation Spec
+OAI.NumberTheory.Transcendence.CurvePeriods.Pair AsympBasic AsympOperations AsympPrice AsympRules AsympSaturation AsympSolver AsympTools
+OAI.NumberTheory.Transcendence.CurvePeriods.Projective Defs Descent Integer Proof Spec
+OAI.NumberTheory.Transcendence.CurvePeriods.Reduction Gap Intensity Obstruction
+OAI.NumberTheory.Transcendence.CurvePeriods.Seed Basic Block Interpolation Pascal Price Shape ShapePrice Spec Start Trim
+OAI.NumberTheory.Transcendence.CurvePeriods.Swap Gauges Jump Phase Position Protocol Restriction Spec
+OAI.NumberTheory.Transcendence.Curves Capture CaptureSpec Connectivity Dlog Patching PathTopology Perfect PeriodBasic PeriodGeneration Recognition Shrink
+OAI.NumberTheory.Transcendence.Curves.Cobar Arch Classes Eval Frame Rank RealizationSpec Test Volume
+OAI.NumberTheory.Transcendence.Curves.Continuation Accuracy Conclusion Course Cut Display Dominance Localization Matrix Model Parameters Passage Spec System Tau Tracing
+OAI.NumberTheory.Transcendence.Curves.Cover Analytic BaseChange Branch Descent Different Existence Frame FrameDefs IsChange Perfect RET Splitting Tame
+OAI.NumberTheory.Transcendence.Curves.GM Basic Basis Cover Galois Matrix
+OAI.NumberTheory.Transcendence.Curves.Integrals FormalHeight FormalHol Frame HolMat Intertwine Piecewise Systems TraversePeriods
+OAI.NumberTheory.Transcendence.Curves.Localization Carrier CarrierSpec Cauchy Defs Geometry ModerateSpec Packet Poly Schottky Trace Trim Uniformization Weight
+OAI.NumberTheory.Transcendence.Curves.Paths Affine ArithmeticBridge BarKill BarSpec Covering Cuts FiniteLabels GalExists GalMatrix GalRel Graph KillOne Monodromy Pieces ProBetti ProPath Quotient Riemann SheetBounds Sheets Spread TopRealize VanishSpec
+OAI.NumberTheory.Transcendence.Curves.RCost Bridges Charts DetCost Division Height Lift LiftKit LocalJet Pair Split SplitDiagonal SplitMap Standard StandardDetection StandardMany StandardTrace Supply TaylorSplit TracePoly TraceSplit Wjets
+OAI.NumberTheory.Transcendence.Curves.Scheme ComponentSpec Generation GenerationStep HdR LiftPath Paths
+OAI.NumberTheory.Transcendence.Curves.Taylor Analytic Basic Change Disk Echelon Economy FiberField FiberMap Growth JetHeight Lift RationalGrowth Spectral SpectralKit SpectralProof Transfer TransferChart TransferProof UltraDisk UltraLift WindowKit WindowProof
+OAI.NumberTheory.Transcendence.Deep ATower PDSymbol RootSeq
+OAI.NumberTheory.Transcendence.Deep.ATower Base Finite Rat Sums
+OAI.NumberTheory.Transcendence.Deep.Absolute ArCenter ArGeneric ArLog ArMove ArPM ArPair ArSky ArSlice ArSn ArSpace BTensor BasicU Center Centers Comparison ComparisonProof Divisorial Functional GenTray GenU LocInput LogCenters LogScale Matrix NIso NQiso NQisoPass PDAlg PP PPAction PPBatch PPDR PPEtale PPEval PPEvalAction PPGeom PPLimit PPLoc PPModel PPModelGeom PPOmega PPOmegaAction PPPiece PPProjective PPRight PPRightStep PPSky PPSpec PPTray PPTrunc Piece Recenter Recentering Refract RegularPair Scale Single Symbol Tensor TensorUp TrayEtale UEtale UnitComparison ValBase Weave WeaveCoeff WeaveCoh WeaveEt WeaveExtend
+OAI.NumberTheory.Transcendence.Deep.Artin Arch BET BETOps BettiProof Cross Curve EB EBOps Full IntegralProof Proper
+OAI.NumberTheory.Transcendence.Deep.CDGA Graded Ideal Localization
+OAI.NumberTheory.Transcendence.Deep.CDGASh Assoc DiagramPairing FromEt Hcell Pairing Raw
+OAI.NumberTheory.Transcendence.Deep.Et Adic AdicOps Along Basis CellCont CellContinuous Coherence Cohom Continuity Cup CupMore Detect EtGen EtO Finite FiniteCell FiniteProof Gen GenHomotopy Hcell Hensel Integral IntegralBC Loc LocFlat LocTower LocalBC LocalSpec Map Record RecordIso SchPair SchPairDescent Site Slice Square Strict ToZar Tuft TuftGlobal Zar
+OAI.NumberTheory.Transcendence.Deep.Explicit Forms PDRel Recognition
+OAI.NumberTheory.Transcendence.Deep.Fontaine Ainf Augment BC BD Blocks DivSeq Embed Envelope EnvelopeDP Invariants Invert Modulo Norm PC PD Plus Principal Profile Scalar Slope Tate Tilt
+OAI.NumberTheory.Transcendence.Deep.Frob Assembly AssemblyProof BaseChange Branch Compat Conclusion Evaluation Free Honest Integral Lift LiftChart LiftExchange LiftSquare LocOmega Localized LocalizedStalk LogStalk MainPD Model Ncf Op Pass Purity Relative RelativeAssembly Relay RelayEval Scheme Slope Special View
+OAI.NumberTheory.Transcendence.Deep.Gauss AlgRel Core Cusp Decay Laurent Lift Overfield PX
+OAI.NumberTheory.Transcendence.Deep.Hurwitz AugDeriv Basic Cylinder Frame
+OAI.NumberTheory.Transcendence.Deep.Integral Const DLog DLogCx Et Groups GroupsSh PDTools Period PeriodCup Plus PrimitiveLift PrimitiveProof PrimitiveSpec Roots Tate TateVal Tray TraySh Val
+OAI.NumberTheory.Transcendence.Deep.LDR Path Reassoc
+OAI.NumberTheory.Transcendence.Deep.Leading AsLog Column Criterion Dlog DlogD Extends Extract ExtractProof Extraction GroupDlog LogGamma LogGammaProof Reduction Rigidity Scalar Spot Strengthening Wedge
+OAI.NumberTheory.Transcendence.Deep.Lisse Affine ArchPath ArithKit BaseTransport Basic CellArch CellEt CellEtLisse CellMatrices CellPBC CellPBCProof CellPath EtFieldPath EtGalois EtTransport EtTransportProof FlagData MarkTransfer Operations Packet Paths StagePBC TopPath TraceKit
+OAI.NumberTheory.Transcendence.Deep.N Approx Cloud Depth Eval Frobenius Jet Kummer Orthogonal Station Trace Triangular Window
+OAI.NumberTheory.Transcendence.Deep.PBC AIC Band Cech Chow Constant Defect DevSpec Devissage ExcSpec Factor Integral Kummer PointNorm ProperBC Spec Special SpecialVanishing Stone
+OAI.NumberTheory.Transcendence.Deep.Primitive CellDescent CenterEt CenteredTower Criterion FPPair GoodPoints HCover HDescent Model ModelSpace ModelSpec ModelTower Primitive PrimitiveSpec RZDomain UltraPair ValCoherence ValEt ValPair ValRing ValSide
+OAI.NumberTheory.Transcendence.Deep.ProjectiveLine Acyclic AcyclicSmooth Arch ChartFacts ClosedSupport Compactification Diagonal Formula Generator GmAn GmBetti GmHB HeightFacts Hirsch Hyperplane InductionProof Kummer KummerCocycle KummerComparison KummerRoot Line LocalSurj ObjectInduction Open Rdim Smooth SmoothGeneric SmoothSpec Symbol Transgression
+OAI.NumberTheory.Transcendence.Deep.RZ Acyclic Amalgamate Basic Continuity Curve Cut Elementary Hensel Incidence Model Place Plane Pull Rigidity RigidityProof Sheaf
+OAI.NumberTheory.Transcendence.Deep.Relative Assembly Aura ChartModel Detect Lens Match Patch Point Reader Reflect Scan VGood Witness
+OAI.NumberTheory.Transcendence.Deep.Tray Basic Chart Closed CohLoc Compare Cut Discrete ExtendLog FactorLoc Fil Gr GrFinite GrFiniteProof Induce Locality LocalityProof Localization LocalizationPD ModN ModNCoeffs PDFil PLQuot PLQuotSh PLRing Poincare Product Residue Sub Trunc U UResidue UTrunc UnitsLog Universal
+OAI.NumberTheory.Transcendence.Deep.TraySh BaseChart Coalgebra Compare Defs Fil G GrAction Hcell Omega OmegaApply OmegaEval OmegaReduction OmegaSh PDBase PLExtra Pin PinBC Residue SchemeU SchemeUProof Trunc U UChart UValid Universal
+OAI.NumberTheory.Transcendence.Deep.Vertical BTGauss BTWindow Boundary Concat Coordinate Det Detection Flavor Generic PDDetection PDLocal Pole Provision Sheet Spec
+OAI.NumberTheory.Transcendence.Deep.Weil Base BettiTheory Bounded Coh CohSpectrum Coordinate DeRham DeRhamSpec FrobForm LocalPuritySpec Moments NodeBlow NodeCone NodeQuadric NodeResolve NodeSpec PencilGeometry PencilNodes PencilProfile PencilSections PencilSpec PencilSquare PointCount Profile Simultaneous SquareCount Theory TraceAlgebra TraceGraph TraceSetup Weight WeightSpec
+OAI.NumberTheory.Transcendence.Drive AGL Algebra Closure Defs Deploy Engine Erase Fixed Operations Path Primitive RSys Scale Spectator Step
+OAI.NumberTheory.Transcendence.Eff AlgDefs AlgHom AlgOps Arithmetic Attr Basic Bounds Coefficients Core DNF Data DataOps Determinism ExternalDefs Finite Finsets Finsupp ListOps ModuleDefs MonoidAlgebra MoreData MoreTools Multisets MvPolynomial Nonuniform Polynomial Program QE QETools QuotDefs RingEquiv RingHom Rules Search Steps Tactic VectorMap VectorSparse
+OAI.NumberTheory.Transcendence.Exponential BasicExclusion CharObstruction Exclude LogScaled PathCharacterObstruction
+OAI.NumberTheory.Transcendence.Exponential.Braid Channel Clean Mask Obstruction Product Run Sample Scene Slip Spec View
+OAI.NumberTheory.Transcendence.Exponential.CM Basis Label PosDef Transport Type
+OAI.NumberTheory.Transcendence.Exponential.Displacement Amp Cancel Character CharacterInputs Code Contradiction EquivariantDerivation Interpolation Light Path Probes Sampling Schedule Witness
+OAI.NumberTheory.Transcendence.Exponential.Instructions Defs Gates Kernel KernelHeight Obstruction Ported Scales Stitch
+OAI.NumberTheory.Transcendence.Exponential.Kummer Group Motion Numerical PathSystem Spec
+OAI.NumberTheory.Transcendence.Exponential.Lens Basic Generate Residual
+OAI.NumberTheory.Transcendence.Exponential.Lift Budget Build Close Completion Config Drive Grid Issue Letters Raw Save Sense Signals Spec Tile Weyl
+OAI.NumberTheory.Transcendence.Exponential.ME Arc Columns Dimension Estimates Fourier Hermite Level Lindemann Order QOver Ramanujan Rank RankProof Source Spec Test Transfer Wronskian
+OAI.NumberTheory.Transcendence.Exponential.Numerical Descend
+OAI.NumberTheory.Transcendence.Exponential.Peak Defs One PeriodSpec Reach
+OAI.NumberTheory.Transcendence.Exponential.Probe Basic Global Local Numeric Packet Primes Spec Valid
+OAI.NumberTheory.Transcendence.Exponential.Readout Decoder Defs Final
+OAI.NumberTheory.Transcendence.Exponential.Siegel Action Base BasisBounds CMAPI Cayley ComplexBounds Cusp Darboux Density DomainAPI Family Form IntCast Inversion Linear MatrixAnalytic NormalSeries Observable Polar Projector Rational Rectangle Reduction Sampling Tensor ThetaAnalytic ThetaBasic
+OAI.NumberTheory.Transcendence.Exponential.Transport LoopDress
+OAI.NumberTheory.Transcendence.Fields Linear TopAuto
+OAI.NumberTheory.Transcendence.Geo.Affine Ambient AmbientReduction CellCover CellCoverProof CellLow Detection DetectionForms Excision Graph Jouanolou Low LowDifferential LowForms LowStalk Marked MarkedProof MarkedReduction Neck NeckScheme PairInduction PairSystem Replace ReplacePair Skeleton Stabilize Suspension SuspensionModel SuspensionSpan SuspensionSpanProof SuspensionTransfer Union VertexLemmas WLBoundary WLBoundaryProof WLCompact WLSlice WLSliceProof WeakLefschetz WeakOfStrong
+OAI.NumberTheory.Transcendence.Geo.Along Betti Cross HBC Naive Prod RBC
+OAI.NumberTheory.Transcendence.Geo.An AffSpace Affine AffineBundle Algebraize Arrow CP Chow ChowBertini ChowCone ChowCuts ChowExtend ChowSection ChowSpec Conj ConjNat Connectivity ConnectivitySpec Coprod CutOut Etale EtaleStep GeomTest GeometrySpec Graph Hadamard Henselian HolConj HolDiff HolDomain IFT Immersion IntegralFunction InvariantCover LinearPencil NoethSpec Noetherian ParamSmooth Polynomial PrincipalFlat Propagation Proper QLine SFT SFTPlots SNCConnected SNCDense Separated Set Smooth SmoothLift SmoothUniversal Soft SolDense StalkFlat StalkQuot StalkSmooth Tangent TangentComparison TangentManifold Weierstrass
+OAI.NumberTheory.Transcendence.Geo.Analytic Bump Conjugate CovBasis DbarLocal DbarPDE Dolbeault DrCmp DrCmpProof Ext ExtBar ExtBasis ExtCartan ExtD ExtDolbeault ExtEval ExtGrading ExtHomotopy ExtTwist ExtType FilComparison FilteredComparison Form FormAverage FormCR FormChart FormComparison FormCup FormCx FormD FormDerived FormDiagram FormDolbeault FormFil FormFun FormFunctor FormGlobal FormHomotopy FormLocal FormOfHol FormPoincare FormResolution FormSh FormShFil FormSoft FormStalkGrading FormSupport FormTwist HolChart HolToSmooth Integral Integration Montel PeriodIntegration PuncturedBasis PuncturedProof RungeDbar RungeExhaustion RungeVanishing SCV SimplexStokes SmoothBridge Wirtinger WirtingerPrimitive ZigBridge
+OAI.NumberTheory.Transcendence.Geo.Betti Admission AnRegular AnRegularProof CellCoprod CellFrame CellIntegrator CoeffH Comparison Coprod Cross CrossFlip CrossS CrossSymm Cup CupFlip DegreeOne Detect DetectCell DiagonalClass Dual ExciseCup Excision FinType FinitePt Flabby Integral IntegralGL Integrator Interior KunB KunBProof Kunneth Lattice Local MV Normal NormalTransport PD PDContract PairCross Path PathConnected Point Post Prism ProdBound Projective ProjectiveProof PullH PurePieces Purity RelExtCup RelPath RelVanishing Relative RelativeCoeff RelativeCup RelativePairing SheafLimit Smooth Spaces StdTheta SubClosed SubExcise SubH SubTriple Subdivision Support SupportAPI Tautness TensorInverse Theta ThetaCoeff Times Torus Trace Transfer Triple Turn UCT Units Wrapper ZigCup ZigOps Zone ZoneCompare ZoneCosheaf ZoneCross ZoneCup ZoneDiagonal ZoneLocal ZoneNormal ZonePD ZonePurity ZoneStd ZoneSupport ZoneTrace
+OAI.NumberTheory.Transcendence.Geo.Blowup AffineSpace Atlas Basic Chart Construction Dim Double Merge Projection Projective Proper RelAmple Ring SNC Smooth
+OAI.NumberTheory.Transcendence.Geo.Cx AW AWFlip AcyclicModels BackSemi BackTower BackTowerExact ColimitDies Completion CompletionExact ConeFiber FiberColim FilteredColimit HBCExact Holim Kunneth KunnethExact ModCone Path RBC RBCExact RBCPrincipal SemiFlip Telescope Tensor TermBC TowerDies TowerProduct
+OAI.NumberTheory.Transcendence.Geo.Cycle Betti Chow Et Probe Support
+OAI.NumberTheory.Transcendence.Geo.Deligne BettiDescent BuildComparison Compactify CompareForms CompareMaps Comparison CrossD Density Descent Diagonal ExtendDGA ExtendPair Faithful GeometryAssembly HodgeComparison HodgeCross HodgeOps Integration Integrators Joint Lowest LowestAssembly LowestProof LowestWeight Mixed MixedAssembly MixedCoeffs MixedComplex MixedCross MixedLeray MixedLog MixedOpposed MixedTower OpenImage PairTest PeriodConj PeriodCross PeriodOps Ratio WeightBounds WeightComparison WeightCross WeightOps Zariski
+OAI.NumberTheory.Transcendence.Geo.Gauge Complex Construction Coords Defs Endpoints FinBasis Ordinary PairCover Propagate Relative Restriction Sys Tate Zigzag
+OAI.NumberTheory.Transcendence.Geo.Ideal AffineSpace Colon Decompose Dense HasGenerator Hypersurface Line Map Multiplicity Point Power Sp Vanishing
+OAI.NumberTheory.Transcendence.Geo.Kahler BettiLefschetz ChartFourier CupOp CupWeyl EllipticChart GaugePolar GlobalDirac GlobalHodge GlobalStar Harmonic HodgePolar HodgePolarProof LefFurther LefTriple LocalDirac LogModel LogPurity LogPurityProof ManifoldIntegral Oriented Parametrix PolarAPI PolarFromWeil PolarProof Polarizing Projective Punctured PuncturedGerm PureHol PureWeight Purity Scheme Tangent TangentStar Weight
+OAI.NumberTheory.Transcendence.Geo.Katz AbsBC Anchor CellCx CellJet Center CoeffJet Conclusion Conn DiffTerms Disk DiskSpec Fiber GAGA HConn HolFunc Jet LogConn Residue
+OAI.NumberTheory.Transcendence.Geo.Limit Approximation Base BasicFacts Defs Examples Formal Local Ncf Rings SNC SnPairSpec Spectral
+OAI.NumberTheory.Transcendence.Geo.Log Admissible Analyzed Anti Barrier BettiPairing Boundary Bounded CohProof CohSpec ComparisonProof ComparisonSpec Conjugation Contract CutPairing DivisorProof DivisorSpec Divisors Dx EvalComparison EvalProof EvalSpec FormsBC HolBC Injective Jet Kaehler LogHol LogPairing OmegaBC Open OpenProof OpenSpec Ordinary Pairing PolyForm Puncture RawForms ResidueInjective ResidueProof ResidueRow ResidueSh ResidueSpec RingForms SNCBundle SNCDivisors SecBC SecInto SpDivisors Spread Stratum StrictBasis StrictSmooth Symbol TheoryPairing Tower TwistExact Uniform UnitDlog VB Wedge WedgeSh Weight WeightSh WeightWords
+OAI.NumberTheory.Transcendence.Geo.ModSh BC Coact Exterior ExteriorTop Generates IsPush IsPushTop Multi Pi Pull Push PushTop QuotientRing Restrict Sub Tensor TopAlgebra VB
+OAI.NumberTheory.Transcendence.Geo.Ncf Assembly BaseChange Defs Flat GM Log SiteFacts SiteProof Smooth Strict
+OAI.NumberTheory.Transcendence.Geo.PD An CompactPair CupPD Defs Diagonal DualB Equations GaugeTheta GraphClass Line Local LocalProbe MixedDiag PairPull Perfect Probe ProbeAPI ProbeClass RelVanishing Rigidity SNC Smooth SupportGauge Tensor Theta ThomAPI TopPair
+OAI.NumberTheory.Transcendence.Geo.Point ACRange AChart AffSpace ClosedRep Coprod Density Ev ExtGeom FieldRange LocalFamily LocalYoneda Model Params Power ProdKer ProdProperty Rational SupportInf
+OAI.NumberTheory.Transcendence.Geo.Proj Ample AmpleAvoid AmpleClopen AmplePowers AmpleProper AmpleQC AmpleRel AppLE Bertini Chart CommonAffine Coprod Dimension Equations Extension General Incidence Interpolation Jet Jouanolou Line LineBC LineExtension LinePull LineScheme Normalization Perturb Pointed Polynomial Projective ProjectiveClopen RelHyperplane RelMat Relative Renders Sample Segre Separates Slice Tautological Twist TwistExtension TwistQC UnitOpen Vector VectorLine VeryAmple ZeroIdeal
+OAI.NumberTheory.Transcendence.Geo.QC AcyclicPD Affine AffineExact AffineModel Annulus BaseChangeRank CPBox Cech CohBC Cohom CompareResolution Comparison Defs Devissage DirectImage Disk Finite Free GAGA GAGAProof HFinite Homogeneous LaurentCover LineDuality PSpace PSpaceProof Plane Projective Push Runge Scheme SectionsBC Series SpreadBasis Window WindowClosed
+OAI.NumberTheory.Transcendence.Geo.Resolution Algorithm Axis Border Bound Bounded Clean Coefficient Companion Contact Derivative Dimension Disjoint Extraction Family Filtration Geom Horizontal Journey Lift Main Modulo Move Order Output Place Probe Problem Run Scene SceneBorder Simple Spec Spread Start Strip Vertical Wall
+OAI.NumberTheory.Transcendence.Geo.SA Arithmetic Basic Calculus ComplexDefs Cut Defs EffDefs Layer Points QE Quantifier Scheme SchemeLow Sweep Tactic Topology TopologyStep Triangulate
+OAI.NumberTheory.Transcendence.Geo.Scheme FP Normalize StalkInstances ZarSites
+OAI.NumberTheory.Transcendence.Geo.Simplicial Alexander Basic BiTotal Bisimplicial ChainImage Cofiltered Components EZ Edgewise Normalization Pairing Prism Quillen Rowwise Shuffle Tensor
+OAI.NumberTheory.Transcendence.Geo.Smooth A1 Cartier Closed Criterion Difference Dimension DimensionSmooth Distinct Morse NilLift PD PDSpec Perturb Polynomial ProdOpen Reduced Regular RegularSmooth SNCExponent Shrink Split
+OAI.NumberTheory.Transcendence.Geo.Spectral Basic Fiber Tower
+OAI.NumberTheory.Transcendence.Geo.Spread AGp Cell CellExamples Models Scope Unif UnifAGp
+OAI.NumberTheory.Transcendence.Geo.Theta Arithmetic Chow Compare Descent Embedding Equations Group Local Marking Model Moment Pencil Realize Samples Separation Shrink Smoothing Spec Spread
+OAI.NumberTheory.Transcendence.Geo.TopSite Acyclic BaseChange Compact Compute LocalSlice Partition Proper ProperExcision Soft SoftMetrizable Total
+OAI.NumberTheory.Transcendence.Geo.Topos AbCohom AbExactOn AbLES AbPairing AbShift AssocPairing BaseChange BaseChangeMore Cart Cech CechNerve Compact Continuity ContinuityError ContinuityProof CxShConst DiagramPairing FiberPresentation FiberSeq FromSections GermMap GodAction GodColumns GodFlip GodPairing GodShift KilledBy OverMap OverPoint OverSite OverSlice OverSliceBC OverTower Pairing ProductShape PushBC PushBCSingle PushFiber PushPairing Radjoint RpushCart ScalarPairing SchemeApprox SemiDescent SemiPairing SingleColumns SiteTower Slice SliceBC SliceBasic StepPairing SubcomplexDiagramPairing SubcomplexPairing ToStalk
+OAI.NumberTheory.Transcendence.Geo.Wedge Basic Basis
+OAI.NumberTheory.Transcendence.Groups.Affine Descent Fiber Independence Locus
+OAI.NumberTheory.Transcendence.Groups BotTwist GLDiagram MatrixFieldMore Moment Spectrum VecDescent VecSpan
+OAI.NumberTheory.Transcendence.Groups.Chevalley Line Subspace Theorem
+OAI.NumberTheory.Transcendence.Groups.Group Coordinates Dimension Equations Model Quotient
+OAI.NumberTheory.Transcendence.Groups.Hodge BoundsProj Closed Dual Encoding ShortOpposed Sub Sum System Tens Tensor
+OAI.NumberTheory.Transcendence.Groups.Lie Torus
+OAI.NumberTheory.Transcendence.Groups.RSys Block BlockMap Category ChevalleyDefs Cyclic Entry EquationDefs Extract FullOn Generic GenericFull Graph HomGroup ISum Invariants Joint Kernel LineChevalley MTProj Mixed Monoidal Pairing PolarRed Polarization Proj ProjTorsor Readable RegularBlock Rep Sandwich Strict SubGroup Tate Torsor Transport Weaken Weights
+OAI.NumberTheory.Transcendence.Groups.Structure JordanGroup Levi Radical Reductive SSDiagonal
+OAI.NumberTheory.Transcendence.Groups.Torus Split
+OAI.NumberTheory.Transcendence.Lefschetz Along AnCart AnalyticMoves Antipode CellProofs CoeffB Collapse Conj Deform HBAdelicOp HBFiniteProof HBReduction HSOps IntegralBasis Local LocalProof Move MoveFlow Over ProbeAlong ProbeB ProbeRetract Rigid SNCChart SpaceCart Stiff StiffGeometry StiffGeometryProof Support TopCart TransportAlong Union
+OAI.NumberTheory.Transcendence.LinearAlgebra BCCancel
+OAI.NumberTheory.Transcendence.MatrixApprox Chain Coords DFT Det Height PiKronecker RankErr Route Taylor Tensor
+OAI.NumberTheory.Transcendence.MixedTate.AV AV AVUVE AddMarkers Addition AffineTorsor Analytic Appell AppellProof Atiyah BalancedU BaseChange BasePeriod Cart Code CodeChow CodeDesc CodeExt CodeHol CodeRep CodeRigidity CommonAffine Compare Construct Coords CoordsExp CoverageCapture CoverageCocycle CoverageDimension CoverageFpqc CoverageGauss CoverageGeometric CoverageGroupObj CoverageProjective CoverageProper CoverageShift Dual Exact Exp ExtExp ExtLift FieldDescent Flat Galois Geom GeomLocal GeomProof HomDesc HomProof HomSmooth Horizontal JetCode JetConnection JetExtension Lattice Lift Limits LineChow LineCode LineExt LineHol LineMult LocalExtension LocalTorsor MarkCell MatrixHom MotiveCell NF NFProof Polar Product ProductTorsor Push RAbelian RDR RDeligne RDeligneProof RHom RKummer RMHS RNegative ROne RTheory Rational Sections SemiUVE Standard Theta ThetaBound ThetaNormalize ThetaOps ThetaPositive Torsor TorusAverage Translate Twist UVE UVEProof XBetti XCellBetti XClasses XClosed XConnectivity XDeRham XEuler XExponential XFamily XGermEval XGlobal XInvariant XInvariantDeriv XLine XLinePeriods XMatch XMatchCore XMatchPaths XMatchProof XOneGeometric XPairExtract XPairForm XPath XPeriods XRegular XRelative XRule XWeight
+OAI.NumberTheory.Transcendence.MixedTate.Actor Proof Reflection Series Transfer
+OAI.NumberTheory.Transcendence.MixedTate.Andre Betti CM Continue Cup Edge Fixed FromSP Integral Level MT MarkAction NSP Op OpMT OpMatrix Polar PureInput Reduction Rf Scan Slice Tensor Torus Weight
+OAI.NumberTheory.Transcendence.MixedTate.BG Aff Geometry Locate Ordered Ring
+OAI.NumberTheory.Transcendence.MixedTate.Cell CartesianCross CartesianIso CohHomotopy Colimit Cross CrossCoherence CrossCone Kunneth Local QisoLE SFT Square Sub TensorCoh TensorCone TensorPair Tests Yoneda YonedaOps
+OAI.NumberTheory.Transcendence.MixedTate CurveDrive CurveType Kalman Period PeriodTheorem PeriodValues TateField TateShort
+OAI.NumberTheory.Transcendence.MixedTate.DA Admissible AffineLocal AffineSpan AffineTests BaseChange Big Boundary Cartesian Compact Defs Excision Germs Inclusion Local Localization MV Monoidal MoreSite POne Probes Projection Refinement Sky System Tate Triangulated
+OAI.NumberTheory.Transcendence.MixedTate.DAK Average Bass Box Cancellation CancellationProof Character Config Continuity ContinuityProof Coordinates Decomposition Descent Diagonal Facts Field Geometric GeometricPoint Global Homotopy KLocal Lines Near Probe Rational Raw Realization Represents Root Skeletal Slice Spaces Splitting Suspension Symbols TateSplit Tau Trace Words YTools
+OAI.NumberTheory.Transcendence.MixedTate.Dirichlet Proof
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic BoundedDen CurvePackage FD HPlot J KSModel LambertData MCurveAffine MCurveArithmeticSpec MCurveCoordinates MCurveDisks MCurveExpansion MCurveGalois MCurveLevel MCurveNormal MCurvePackage MCurveTaylor MCurveTimes MCurveTorsion MCurveWeak Model QGalois SL Theta Upper Weierstrass Weighted WeightedProof
+OAI.NumberTheory.Transcendence.MixedTate.Hoffman Action Actor Confluence Deletion Independence Lead Lyndon Orbit PolylogCoeff PolylogDeriv Reduction Series Spanning
+OAI.NumberTheory.Transcendence.MixedTate.Interpolation Arithmetic Coercivity Count Degree Lattice Law Minor Prune Residues Sampling Scales Sieve Singular SlotGen Slots Spec Tile Torus Transfer
+OAI.NumberTheory.Transcendence.MixedTate.Joint Core Full Overlap Spec
+OAI.NumberTheory.Transcendence.MixedTate.KTheory BorelAffine BorelBound BorelHecke BorelInterpolation BorelInvariants BorelMoment BorelOverlap BorelPartition BorelShortest BorelStatement ConstructionAdditivity ConstructionComplete ConstructionDoubling ConstructionFlags ConstructionHorizontal ConstructionLocalization ConstructionMonoid ConstructionMoves ConstructionPChain ConstructionRaw ConstructionRealize ConstructionRelative ConstructionStabilization ConstructionSwindle CoreAdditive ExactBasic ExactBiprod ExactBundled ExactDiagrams ExactFunctor ExactProduct ExactSituations ExactSubcategory Model RingsExact RingsFields RingsGlue RingsLocalization RingsModel RingsPencil RingsPresented RingsProjective RingsRegular RingsResult RingsTrace RingsTransfer StableBlocks StableExtension StableKunneth StableStatement StableTelescope StableWeight
+OAI.NumberTheory.Transcendence.MixedTate.Kalman Exact Game Reach
+OAI.NumberTheory.Transcendence.MixedTate.LoopD Drive Engine Lower Qual Rep Scales Transfer World WorldProof
+OAI.NumberTheory.Transcendence.MixedTate.MT API Adjacent Arch Base Betti BettiBase BettiLocal BettiPoint BettiTensor BettiTri ChangeLaw Coda Double Effective Focus Folio Frames General Glyph Ink IsMixedTate KStage Lens Motifs Pane PathCell Perform Pointed Pole Post Rise Scene Score Sheet Stable Stage Symphony Tail TailTri Tri Window
+OAI.NumberTheory.Transcendence.MixedTate.Modular Exclusion Galois Hecke Identification Integral Newform Pairing SegreLocus Series SimplicityInputs Slash Weight
+OAI.NumberTheory.Transcendence.MixedTate.Nori Based Curve JacTransport Mark MarkMore MarkPt
+OAI.NumberTheory.Transcendence.MixedTate.PathSpan Atlas Continuation Depth Frame IndepSpec Independence Letters Obs Span Spec Tangent Tests Transport
+OAI.NumberTheory.Transcendence.MixedTate.Rankin Defs Domain Eis Growth Kernel Petersson
+OAI.NumberTheory.Transcendence.MixedTate.TMatrix Adjacent Reindex
+OAI.NumberTheory.Transcendence.MixedTate.Tri Cell CellClasses Cochain Homotopy Thick
+OAI.NumberTheory.Transcendence.Mobile Algebra Basic Carry Clock Costs Endpoint Good Graph Ideal Machine Polynomial Resample Scales Spec Steps Trail Transfer
+OAI.NumberTheory.Transcendence.MumfordTate.A CellDefs ModelKit
+OAI.NumberTheory.Transcendence.MumfordTate.B Clash Cost Epsilon Grid HeightArch HeightClear HeightEstimate HeightOther HeightP HeightProbe HeightShort HeightUltra Interpolation PacketAppend PacketBegin PacketCancellation PacketConclusion PacketDeviation PacketDispatch PacketEcho PacketFrame PacketGeometry PacketImpossible PacketLetter PacketLift PacketPartition PacketPlace PacketPreface PacketRoot PacketScreen PacketSend PacketService PacketSharpen PacketSignals PacketSpec PacketStamp PacketTag PacketTate PacketTest PacketWave Panel Program Setup Transfer Wires
+OAI.NumberTheory.Transcendence.MumfordTate.D Basic Claim Collision Components Core Grid Kernel Planes Proof Protocol
+OAI.NumberTheory.Transcendence.MumfordTate.E BaseDefs Common CommonDefs Density EtGeo GeoDefs MeasureOrbitDefs MomentTheorem Orbit OrbitDefs OrbitTheorem OrbitTransport Recognition RecognitionDefs
+OAI.NumberTheory.Transcendence.MumfordTate.EffAG Defs Frame Rep
+OAI.NumberTheory.Transcendence.MumfordTate.EffDR PPDenom Rep
+OAI.NumberTheory.Transcendence.MumfordTate.Example Align Classes DlogProof Evaluation Frames Kummer KummerDefs Paths Period Shape Witness
+OAI.NumberTheory.Transcendence.MumfordTate.F Agreement Align Boundary Class Contradiction Coverage FAppend FracGrid FracTools Frame GoodEtale GoodLevels IntegralSlope Interpolate Line LocalFacts LogOp Measured Pair Projected Protocol Sensor SensorProof Simulation Spectral Stretch Tame Terminal Unram UnramModel
+OAI.NumberTheory.Transcendence.MumfordTate.G AbsTransport AbsoluteDefs Arch Arithmetic Assembly Comparing Component ConclusionDefs Concrete ConcreteDefs ConjugateField Core Cr CrDefs CrPure CrWeights Established EtStable FinalDefs Finite HeightDefs Hodge InputDefs ModelAssembly ModelTheorem Ready RelationDefs Relations Results ResultsDefs SubTransport SysConjugate Tests TheoremB TheoremD TheoremG Torsor
+OAI.NumberTheory.Transcendence.MumfordTate.H AJGeomBETZ AJGeomEtView AJGeomEtale
+OAI.NumberTheory.Transcendence.MumfordTate.KZ FacePeriod
+OAI.NumberTheory.Transcendence.MumfordTate.L Arch ArchProof Block BlockGate Charts ChartsAPI Clouds Compile Complexity Costs Cusp CuspDisk Denom Energy Engine InstrAction InstrBound JetBound JetDesign JetDress JetModerate JetProof JetTicket Lift Mark MatSeries Payload Pert Slot SlotModel SlotProof SlotRead Space Split Stage Station Stretch StretchInterlace StretchProof Tape TapeAlgebra TapeBounds TapeMore TapeRank Trigger Whole WholeProof
+OAI.NumberTheory.Transcendence.MumfordTate.Laurent Basic Complex Puiseux
+OAI.NumberTheory.Transcendence.MumfordTate.M AffineAll AffineEndpoints AffineFarm AffineFinal AffineGood AffinePadding AffineProper AffineReach AffineReachOps AffineTarget Anchor AnchorSys ArchProof ArchReady Bundle BundleBC Core CrystalExtract CrystalFrobenius CrystalPoint CrystalSkeletonF CuspSeries Decay Deck Describes Disk EtFormula EtProof EtReady FamArc FamBaseChange FamBig FamCart FamCharts FamCompactify FamCultivation FamCusp FamCuspBaseChange FamFortifySpec FamGeometry FamLineAssembly FamLineConstruction FamLineGeometry FamLineSpec FamLog FamPencil FamRescale FamSeed FamSlice FamSpread FamSpreadSpec FamStrict FamTame FamTameConstruction FamTrial Flag MarkArchMarker MarkBeacon MarkCenter MarkChart MarkClosedCenter MarkCong MarkDetector MarkEtZero MarkFlame MarkGaussET MarkIsBeacon MarkLineTrace MarkMarkerSpread MarkModelApprox MarkProximity MarkReader MarkReaderProof MarkRescale MarkRescaleSpec MarkScalar MarkScalarArch MarkScalarLocal MarkShell MarkShellClass MarkShines MarkSpark MarkSurvival MarkSurvivalProof MarkTie MarkTieThrough MarkToric MarkZone Measure MeasuredEff MonoBubble MonoBubbleApprox MonoBubbleGraph MonoBubbleLarge MonoCalibration MonoEngine MonoFarmLive MonoFarmReady MonoFiber MonoFrame MonoMachine MonoMilnor MonoPL MonoPairing MonoPanel MonoPlane MonoReader MonoStation MonoTamePL MonoTicket MonoVanPacket PeriodODE PointSys Pre Prepared Probe RHAdapt RHFlag RHMatrix RHODE RHPV RHRadial RHResidue RHRows RHSystem RHUpper Ray Setup Shadow ShadowSub Skeleton SkeletonActual SkeletonB SkeletonProof Specialize Spots Stage StageCell StageComplex StageStiff Supply SupplyAssembly TotalPeriods Walk WalkBasis WalkProbe
+OAI.NumberTheory.Transcendence.MumfordTate.Padic Closed Cr CrClosed CrDefs Defs
+OAI.NumberTheory.Transcendence.MumfordTate.Realization Actual AdequacyDefs AdicTrans ArchCompat ArchMatch ArchPure ArchTate ArchTheory ArchTheoryProof Artin ArtinSystem Base ConjBridge ConjJump CrCell CrPurity CrSpread Empty EtAction EtActionMod EtArtin EtCross EtFibers EtGm EtGmProof EtOp EtOpDefs EtOpPull EtTopology EtTrans Etale ForgetToQ FrameBase FrameMat FrameMixed Geometric Gm HodgeBounds HodgeGauge LandsIn Liftable ModTrans Natural PPeriod PPeriodCross PPeriodFormula PPeriodPull Pack PairGen PeriodCross PeriodDlog PeriodPull Post Reader RealGeometry Reduction Source Sys SysArtin SysBase SysBasic SysDeRham SysFacts SysReduction SysTheory TateCr TateCyclo TateSys Unit WeightReduction
+OAI.NumberTheory.Transcendence.MumfordTate.Refine AllPull BaseChange BettiSpec Cart ClosedCube ClosedPair Cover Cube CubeAlong CubeBase CubeCell CubeCoh CubeMV CubeOrigin Cubify Narrow OpenMV PairSpec Punch PunchStep RH RHCoh RHStep RefineDegree Resolution Sign SmoothCover Support SupportLift
+OAI.NumberTheory.Transcendence.PadicLogarithms AffRep Horizontal Kummer LocalLaw LogData PolyRep Proof SplitDrop Theorems TorusData Trial
+OAI.NumberTheory.Transcendence.PadicLogarithms.Consequences Centered GrossKuzmin Leopoldt Measure Reduction Relations Specialization
+OAI.NumberTheory.Transcendence.PadicLogarithms.Gross PFinitePart
+OAI.NumberTheory.Transcendence.PadicLogarithms.Log Approximation Basic Def Disc Exp Series
+OAI.NumberTheory.Transcendence.PadicLogarithms.Spec Algebraic GrossKuzmin Leopoldt Main Specialization
+OAI.NumberTheory.Transcendence.PadicLogarithms.Torus Binom Certification Flow Fourier Kernel Localization Moves Padic Proof Spec
+OAI.NumberTheory.Transcendence.Proofs CommonPeriodFields CurvePeriodFoundations EulerPi ExponentialAndLogarithmIndependence GeometricComparisons GeometricPeriodFields HoffmanBasis LogarithmIndependence PeriodComparisonEstimates PeriodsAndApproximation PolynomialApproximation ZetaAndExponentials
+OAI.NumberTheory.Transcendence.Shared.AGL Tile
+OAI.NumberTheory.Transcendence.Shared AffineDimension AnalyticMatrix AnalyticSard Batcher BlockHull Compound ConjugateSiegel DenseNF Einstein ExpScale Exponential GenericPoint HeightScale HullApprox HullCauchy HullInverse InHull JetMat JetMatHeight Liouville LogCard LogSpan MatOp MatrixBlocks ModCyc ModPower PadicMod PowBound PowerSpan ProdRightComm ProdSwap QbarEmbedding SchemeFrobenius SmoothNormal SpecCycle TateAlgebra TateJet TaylorSeries TaylorShift TensorPower TensorWedge TuneRoot UnramExt Wave ZariskiCurve
+OAI.NumberTheory.Transcendence.Shared.Einstein Certificates Matcher Normal
+OAI.NumberTheory.Transcendence.Shared.Grid Carry Disk Mv Vandermonde
+OAI.NumberTheory.Transcendence.Shared.Matrix BlockDiagonal Precise RankMinor UnitriangularGrowth
+OAI.NumberTheory.Transcendence.Shared.MvPolynomial Coefficient CoeffsSubring Hasse Norm RootGrid Sum Support
+OAI.NumberTheory.Transcendence.Shared.PolyAction Basic Bounds Coords Defs Rect Span Triangular
+OAI.NumberTheory.Transcendence.Shared.SpectralBooks Energy Extraction Fermion Kernel Rigidity Sector Wick
+OAI.NumberTheory.Transcendence.Tensor.Diagonal Bound BoundCore Clip DSL DSLArithmetic DSLGrid DSLLift DSLLogic DSLRealize Disk DiskBasic DiskCable DiskEuler DiskPanel DiskRouting DiskSpec DiskWindow Final GrammarExpand GrammarKnit GrammarProject GrammarReplace GrammarReset GrammarSocket GrammarSpec GrammarStep GrammarZipper Host HostCargo HostCodec HostNetwork HostPacket HostSimulate HostVerify Jobs Map MesoSpec Near PatchCrossing PatchCut PatchDecoder PatchFinish PatchInitial PatchLocal PatchNetwork PatchPolygon PatchSpec PatchStraighten PatchUncross PhaseA PhaseABus PhaseALoom PhaseALoomHost PhaseASpeed PhaseAWeave PhaseBOutput PhaseBProfile PhaseBRows PhaseBSlabs Scale SeparatorBlock SeparatorConstruction SeparatorDecision SeparatorFast SeparatorGraded SeparatorMeso SeparatorNumeric SeparatorProgress SeparatorRound SeparatorSpec SeparatorTree SocketCharge Soup SoupCalculus SoupFast
+OAI.NumberTheory.Transcendence.Tensor.Dual LaurentSpec Multiplicity Packet Probe Separation Spec SplitPower SplitPowerEval SplitPowerLocal SplitPowerStep Symmetric TorusInterpolation Transfer TransferSpec
+OAI.NumberTheory.Transcendence.Tensor Layout Price
+OAI.NumberTheory.Transcendence.Tensor.Layout Basic Restrictions
+OAI.NumberTheory.Transcendence.Tensor.Price Basic Power Sums Width
+OAI.NumberTheory.Transcendence.Tensor.Robust AmplifierSpec AmplifyPrice BlockSpec Final Grid Labels Routes Spec Table TablePush TargetPrice
+OAI.NumberTheory.Transcendence.Tensor.Sensor Core Game Gate GateAPI Lift Often Principle RawPrice Transfer
+OAI.NumberTheory.Transcendence.Tensor.Tropical Block Crossing Laws Object Separation Simulation Trajectory
+OAI.NumberTheory.Transcendence.Tensor.WireGeometry Comparison Crossing Defs Kirsz LogPrice Realize
+OAI.NumberTheory.Transcendence.Torsion Components Integralizable Lattice QZ Realize Summand Tate WTor

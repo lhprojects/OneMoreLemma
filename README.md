@@ -16,17 +16,17 @@ $$
 \mathrm{trdeg}_{F_{d-1}}(F_{d-1}W_{2d})=\aleph_0.
 $$
 
-We can choose the $\mathcal D_d$ so that all these values are jointly algebraically independent over $\overline{\mathbb Q}$ together with
+We can choose the sets $\mathcal D_d$ so that the following family is jointly algebraically independent over $\overline{\mathbb Q}$.
 
 $$
 \begin{gathered}
-\pi,\quad \log\alpha,\quad L(n,\chi),\\
+\pi,\quad \log\alpha,\quad L(n,\chi),\quad \mathrm{Li}_{s_1,\ldots,s_d}(z_1,\ldots,z_d),\\
 \zeta(2d+2j,2,\lbrace 1\rbrace^{d-2})\quad(d\ge 2,\ j\ge 1),\\
 \beta(q,\lbrace 2\rbrace^{d-1})\quad(d\ge 2,\ q\ge 3,\ q+d\text{ odd}).
 \end{gathered}
 $$
 
-Take one logarithm of each member of any family of nonzero algebraic numbers multiplicatively independent modulo roots of unity. Include every primitive Dirichlet character $\chi$ and every $n\ge 2$ with $\chi(-1)=(-1)^{n-1}$, in particular $\zeta(2j+1)$ and $\beta(2j)$ for $j\ge 1$. For every $N\ge 2$, the series values of weight at least $N$ remain jointly algebraically independent over $W_{N-1}$.
+Take one logarithm of each member of any family of nonzero algebraic numbers multiplicatively independent modulo roots of unity. Include every primitive Dirichlet character $\chi$ and every $n\ge 2$ with $\chi(-1)=(-1)^{n-1}$, in particular $\zeta(2j+1)$ and $\beta(2j)$ for $j\ge 1$. For each $(z_1,\ldots,z_d)\in\mathcal D_d$, take all positive indices with $s_1+\cdots+s_d\ge 2d$. For every $N\ge 2$, the series values of weight at least $N$ remain jointly algebraically independent over $W_{N-1}$.
 
 ## Algebraic Independence of Odd Zeta Values and Even Dirichlet Beta Values via Polylogarithm Derivations
 

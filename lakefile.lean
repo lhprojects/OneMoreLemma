@@ -2,7 +2,11 @@ import Lake
 
 open Lake DSL
 
+def zetaBetaPatched : Bool := (get_config? zetaBetaPatched) == some "true"
+def zetaBetaPatchedDir : System.FilePath := ".lake/zetabeta-full-patched"
+
 package OneMoreLemma where
+  buildDir := if zetaBetaPatched then zetaBetaPatchedDir / "build" else defaultBuildDir
   fixedToolchain := true
   leanOptions := #[⟨`autoImplicit, false⟩]
 
@@ -14,24 +18,25 @@ def prepareSources (pkg : Package) (entry : String) : FetchM (Job Unit) := do
   let some cache ← findLeanExe? `cache | error "Mathlib cache executable missing"
   (← cache.fetch).mapM fun exe => do
     proc { cmd := "python3", cwd := some pkg.dir, env := ← getAugmentedEnv,
-           args := #["scripts/dependencies.py", entry, exe.toString] }
+           args := #["scripts/dependencies.py", entry, exe.toString] ++
+             (if zetaBetaPatched then #["--zeta-beta-patched"] else #[]) }
 
 target zetaBetaQuickDeps pkg : Unit := prepareSources pkg "ZetaBetaQuick"
 target zetaBetaFullDeps pkg : Unit := prepareSources pkg "ZetaBeta"
 
--- All papers import the same pinned upstream modules and share their build output.
 lean_lib OAI where
-  srcDir := ".lake/packages/openai-math/lean"
+  srcDir := if zetaBetaPatched then zetaBetaPatchedDir / "upstream"
+    else ".lake/packages/openai-math/lean"
   weakLeanArgs := #["-j1", "-DElab.async=false", "-DmaxHeartbeats=2000000"]
 
 @[default_target]
 lean_lib ZetaBetaQuick where
   srcDir := "ZetaBeta/lean"
-  needs := #[zetaBetaQuickDeps]
+  needs := if zetaBetaPatched then #[zetaBetaFullDeps] else #[zetaBetaQuickDeps]
 
 lean_lib ZetaBeta where
   srcDir := "ZetaBeta/lean"
-  needs := #[zetaBetaQuickDeps]
+  needs := if zetaBetaPatched then #[zetaBetaFullDeps] else #[zetaBetaQuickDeps]
 
 -- Only the proof assembly imports the three large upstream proofs.
 lean_lib ZetaBeta.Proof where

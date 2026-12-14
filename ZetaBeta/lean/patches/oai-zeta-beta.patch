@@ -1,0 +1,220 @@
+diff --git a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean
+--- a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean
+@@ -65,35 +65,8 @@
+ abbrev snTruncate := (truncC p).rg
+ abbrev snBasicMap : (SSeries p).Map (ΩSeries p) := (basicC p).rg
+ 
+-set_option maxHeartbeats 4000000 in
+-lemma trunc_preserves : Preserves (logAct p) (ωAct p) (snTruncate p) := by
+-  have h₀ := (truncC_maps p).preserves
+-  constructor
+-  · intro L K h g
+-    have e : (logAct p).res h g = (aΩ p).rg.res h g := (snTwist g).dr_eq
+-    exact (congrArg (fun u => ((snTruncate p K).whisker (snBC g).op).comp u) e).trans
+-      (h₀.res h g)
+-  · intro L X
+-    have e : ((logAct p).cup L).app X = ((aΩ p).rg.cup L).app X :=
+-      congrArg (fun q => q.app X) (DiffSpace.cup_eval (spaces (snF p)))
+-    change (((logAct p).cup L).app X).Maps _ _ _ _
+-    rw [e]
+-    exact h₀.cup L X
+-
+ lemma basic_preserves : Preserves (sAct p) (ωAct p) (snBasicMap p) :=
+   (basicC_maps p).preserves
+-
+-private lemma rg_toTrunc_cut {J : Type*} [Category* J] {S : Sites J}
+-    (T : TrayCoeffs S) (L : ℕ) :
+-    ((T.toTrunc L).cdga.cxHom.arrow.rg).comp ((T.cdga.cx.cut L).ι.rg) = 0 := by
+-  rw [Coeffs.Hom.rg_arrow, ← Coeffs.Hom.rg_comp, TrayCoeffs.toTrunc_cut, Coeffs.Hom.rg_zero]
+-
+-set_option maxHeartbeats 4000000 in
+-lemma snTruncate_zero (L : ℕ) :
+-    (snTruncate p L).comp (Geo.Loginc (Qpbar p) L) = 0 := by
+-  have e : Geo.Loginc (Qpbar p) L = ((coeffs (snF p)).cut L).ι.rg :=
+-    (DiffSpace.formDegree (L : ℤ)).ι.hyper_eval (spaces (snF p))
+-  exact (congrArg (fun u => (snTruncate p L).comp u) e).trans (rg_toTrunc_cut (snOmega p) L)
+ 
+ lemma snBasic_qiso [Tray.Poincare.{0}] (L : ℕ) : (snBasicMap p L).Qiso := by
+   have h : (snBasic p L).FQ :=
+diff --git a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
+--- a/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
++++ b/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
+@@ -24,10 +24,46 @@
+ 
+ attribute [local irreducible] CxSh.Arrow.rg CxSh.god Coeffs.Arrow.hcell
+ 
++section
++
++variable {I K : Type*} [Category* I] [Category* K] {S : LogSch}
++
++/- Separate the presheaf of derived sections from the concrete de Rham complex. -/
++def theoryView (T : DiffSpace.SheafTheory) (G : J ⥤ I) (L : I ⥤ DiffSpace)
++    (A : Cell J) (n : ℤ) :
++    ((T.coeffs L).pre G).hcell A n ≃+ Piece.H G A n (T.hyper.eval L) :=
++  Piece.view G A n (T.coeffs L)
++
++private lemma theoryView_over (T : DiffSpace.SheafTheory) (G : J ⥤ I) (F : I ⥤ K)
++    (U : K ⥤ DiffSpace) (L : I ⥤ DiffSpace) (η : F ⋙ U ⟶ L)
++    (A : Cell J) (n : ℤ) (x : ((T.coeffs L).pre G).hcell A n) :
++    theoryView T (G ⋙ F) U A n (((T.nat η).pre G).hcell A n x) =
++    Piece.map G A n (P := T.hyper.eval L) (Q := F.op ⋙ T.hyper.eval U)
++      (T.hyper.nat η) (theoryView T G L A n x) :=
++  Piece.view_over G A n F (P := T.coeffs L) (Q := T.coeffs U) (T.nat η) x
++
++def diagramView (G : J ⥤ I) (L : I ⥤ LogFam S) (A : Cell J) (n : ℤ) :
++    (coeffs (G ⋙ L)).hcell A n ≃+
++      Piece.H G A n (LogFam.eval DiffSpace.derived L) :=
++  theoryView DiffSpace.deRham G (spaces L) A n
++
++private lemma diagramView_over (G : J ⥤ I) (F : I ⥤ K)
++    (U : K ⥤ LogFam S) (L : I ⥤ LogFam S) (η : F ⋙ U ⟶ L)
++    (A : Cell J) (n : ℤ) (x : (coeffs (G ⋙ L)).hcell A n) :
++    diagramView (G ⋙ F) U A n
++      ((DMap.ofHom (Functor.whiskerLeft G η)).coeffArrow.hcell A n x) =
++    Piece.map G A n (P := LogFam.eval DiffSpace.derived L)
++      (Q := F.op ⋙ LogFam.eval DiffSpace.derived U) ((DMap.ofHom η).eval DiffSpace.derived)
++      (diagramView G L A n x) :=
++  theoryView_over DiffSpace.deRham G F (spaces U) (spaces L)
++    (DMap.ofHom η).spacesMap A n x
++
++end
++
+ def openView :
+     (coeffs (openUnits Z)).hcell Y i ≃+
+       Piece.H Z Y i (N (Qpbar p)) :=
+-  Piece.view Z Y i (coeffs (ofSFT (Sp (Qpbar p))))
++  diagramView Z (ofSFT (Sp (Qpbar p))) Y i
+ 
+ /-- The map of cohomology on the diagram to the de Rham group. -/
+ def openClass :
+@@ -62,8 +98,8 @@
+ lemma openView_snJ (x) :
+     openView (X ⋙ openF p) Y i ((DMap.ofHom (snJ X)).coeffArrow.hcell Y i x) =
+       map X Y i (LogOpen (Qpbar p)) (snView X Y i x) :=
+-  view_over X Y i (openF p) (Q := coeffs (ofSFT _))
+-    (DMap.ofHom (SnPair.logJNat _)).coeffArrow x
++  diagramView_over X (openF p) (ofSFT (Sp (Qpbar p))) (snF p)
++    (SnPair.logJNat (Sp (Qpbar p))) Y i x
+ 
+ attribute [local irreducible] DiffSpace.derived LogFam.space LogFam.Map.space
+ 
+diff --git a/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean b/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
+--- a/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
++++ b/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.Transcendence.Geo.Katz.Disk
+ public import OAI.NumberTheory.Transcendence.Geo.Betti.ZigOps
++import OAI.NumberTheory.Transcendence.Geo.Katz.Fiber.Bridge
+ 
+ /-!
+ # Ordinary fibers of the disk comparison
+@@ -77,11 +78,10 @@
+ private lemma bridge (x : hcell (alg Y) W i) (z : W.HSh (an κ Y) ℂ i)
+     (h : compare κ Y W i x = betti κ Y W i z) :
+     (W.cohNat ((NtoHol κ).whisker Y.op)).H i x =
+-      (W.cohNat ((toHol κ).whisker Y.op)).H i z := by
+-  have ex : compare κ Y W i x = (W.cohNat ((NtoHol κ).whisker Y.op)).H i x := rfl
+-  have ez : betti κ Y W i z = (W.cohNat ((toHol κ).whisker Y.op)).H i z :=
+-    (DFunLike.congr_fun (Coeffs.Hom.hcell_arrow (c κ Y).single W i) z).trans rfl
+-  exact ex.symm.trans (h.trans ez)
++      (W.cohNat ((toHol κ).whisker Y.op)).H i z :=
++  bridge_log (ofSFT (Sp K)) (LogSch.spScalars K) (compareSpaces κ)
++    (holScalars κ) (toHol κ) (toHol_eq κ) Y W i x z
++    ((compare_apply κ Y W i x).symm.trans h)
+ 
+ attribute [local irreducible] compare betti toHol
+ 
+diff --git a/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber/Bridge.lean b/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber/Bridge.lean
+new file mode 100644
+--- /dev/null
++++ b/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber/Bridge.lean
+@@ -0,0 +1,87 @@
++module
++
++public import OAI.NumberTheory.Transcendence.Geo.Katz.Disk
++public import OAI.NumberTheory.Transcendence.Geo.Betti.ZigOps
++
++/-!
++# Cohomology comparisons for the Katz fiber
++
++The generic comparison is constructed before specializing to the analytic fiber.
++-/
++
++@[expose] public section
++noncomputable section
++
++open CategoryTheory AlgebraicGeometry
++
++namespace OAI.NumberTheory.Transcendence.Katz.Fiber
++
++open Analytic LogFam Geo
++
++variable {J : Type*} [Category* J]
++
++attribute [local irreducible]
++  CxSh.sectionCx CxSh.god CxSh.Arrow.rg CxSh.Hom.rg
++
++/- Keep the comparison between coefficient arrows and presheaves of
++complexes independent of the analytic sites and the algebraic family. -/
++private lemma bridge_theory
++    {X Z : J ⥤ DiffSpace} (η : Z ⟶ X) (s : DiffSpace.Scalars Z ℂ)
++    (A : Cell J) (n : ℤ)
++    (a : (DiffSpace.diffs X).cdga.cx.hcell A n)
++    (b : (A.coh (DiffSpace.Scalars.source Z ℂ)).H n)
++    (h : (DiffSpace.allows η).map.arrow.cx.hcell A n a =
++      s.over.constMap.single.arrow.hcell A n b) :
++    (A.cohNat (DiffSpace.derived.nat η)).H n a =
++      (A.cohNat s.augment).H n b := by
++  have ha : (A.cohNat (DiffSpace.derived.nat η)).H n a =
++      (DiffSpace.allows η).map.arrow.cx.hcell A n a :=
++    congrArg (fun q : Cx.NatX (DiffSpace.derived.eval X) (DiffSpace.derived.eval Z) =>
++      (A.cohNat q).H n a) (DiffSpace.deRham.hyper_nat η)
++  have hb : (A.cohNat s.augment).H n b = s.over.constMap.single.hcell A n b :=
++    congrArg (fun q : Cx.NatX (DiffSpace.Scalars.source Z ℂ) (DiffSpace.derived.eval Z) =>
++      (A.cohNat q).H n b) s.augment_eq
++  exact ha.trans (h.trans
++    ((DFunLike.congr_fun (Coeffs.Hom.hcell_arrow s.over.constMap.single A n) b).trans hb.symm))
++
++variable {I : Type*} [Category* I]
++
++/- Reindex the two maps before evaluating cohomology. -/
++private lemma bridge_pre
++    {X Z : I ⥤ DiffSpace} (η : Z ⟶ X) (s : DiffSpace.Scalars Z ℂ)
++    (u : Cx.NatX (DiffSpace.Scalars.source Z ℂ) (DiffSpace.derived.eval Z))
++    (hu : u = s.augment) (G : J ⥤ I) (A : Cell J) (n : ℤ)
++    (a : (DiffSpace.diffs (G ⋙ X)).cdga.cx.hcell A n)
++    (b : (A.coh (DiffSpace.Scalars.source (G ⋙ Z) ℂ)).H n)
++    (h : (DiffSpace.allows (Functor.whiskerLeft G η)).map.arrow.cx.hcell A n a =
++      (s.reindex G).over.constMap.single.arrow.hcell A n b) :
++    (A.cohNat ((DiffSpace.derived.nat η).whisker G.op)).H n a =
++      (A.cohNat (u.whisker G.op)).H n b := by
++  have ha := congrArg (fun q : Cx.NatX (DiffSpace.derived.eval (G ⋙ X))
++      (DiffSpace.derived.eval (G ⋙ Z)) => (A.cohNat q).H n a)
++    (DiffSpace.derived.nat_reindex η G)
++  have hb := congrArg (fun q : Cx.NatX (DiffSpace.Scalars.source (G ⋙ Z) ℂ)
++      (DiffSpace.derived.eval (G ⋙ Z)) => (A.cohNat q).H n b)
++    (s.augment_reindex G)
++  subst u
++  exact ha.symm.trans ((bridge_theory (Functor.whiskerLeft G η)
++    (s.reindex G) A n a b h).trans hb)
++
++/- The linear equivalence hcoeff is definitionally the identity. Resolve
++that conversion while the log family and the target are still abstract. -/
++lemma bridge_log
++    {S : LogSch} {R : Type} [CommRing R] (F : I ⥤ LogFam S)
++    (α : R →+* S.X.𝒪.Sections) {Z : I ⥤ DiffSpace} (η : Z ⟶ spaces F)
++    (s : DiffSpace.Scalars Z ℂ)
++    (u : Cx.NatX (DiffSpace.Scalars.source Z ℂ) (DiffSpace.derived.eval Z))
++    (hu : u = s.augment) (G : J ⥤ I) (A : Cell J) (n : ℤ)
++    (a : hcell (G ⋙ F) A n)
++    (b : (A.coh (DiffSpace.Scalars.source (G ⋙ Z) ℂ)).H n)
++    (h : (DiffSpace.allows (Functor.whiskerLeft G η)).map.arrow.cx.hcell A n
++      (hcoeff (G ⋙ F) α A n a) =
++      (s.reindex G).over.constMap.single.arrow.hcell A n b) :
++    (A.cohNat ((DiffSpace.derived.nat η).whisker G.op)).H n a =
++      (A.cohNat (u.whisker G.op)).H n b :=
++  bridge_pre η s u hu G A n (hcoeff (G ⋙ F) α A n a) b h
++
++end OAI.NumberTheory.Transcendence.Katz.Fiber

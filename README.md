@@ -30,7 +30,7 @@ Take one logarithm of each member of any family of nonzero algebraic numbers mul
 
 ## Algebraic Independence of Odd Zeta Values and Even Dirichlet Beta Values via Polylogarithm Derivations
 
-[Paper](ZetaBeta/paper/zeta-beta.pdf) · [LaTeX](ZetaBeta/paper/zeta-beta.tex) · [README](ZetaBeta/README.md) · [Lean declarations](ZetaBeta/lean/README.md)
+[Paper](ZetaBeta/paper/zeta-beta-latest.pdf) · [Versions](ZetaBeta/README.md#versions) · [Lean declarations](ZetaBeta/lean/README.md)
 
 **Abstract.** Assuming [three results from OpenAI's Lean library](ZetaBeta/lean/ZetaBetaQuick.lean#L18-L21) on Kummer systems, polylogarithm derivations and prime logarithms, we prove that the following family is jointly algebraically independent over $\overline{\mathbb Q}$.
 

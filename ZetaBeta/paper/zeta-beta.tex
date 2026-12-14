@@ -30,7 +30,7 @@ via Polylogarithm Derivations}
 \author{Hao Liang}
 % Use amsart's centered line below the author for the date.
 \renewcommand{\date}[1]{\dedicatory{\normalfont #1}}
-\date{13 December 2026}
+\date{14 December 2026 (v2)}
 \subjclass[2020]{Primary 11J85, Secondary 11M32, 11M06}
 \keywords{Algebraic independence, Catalan's constant, Dirichlet beta function, polylogarithms}
 
@@ -368,8 +368,10 @@ identify any such real limit with $G$.
 \section{Correspondence with Lean}\label{sec:lean}
 
 The three fields of \texttt{ZetaBeta.OpenAIResults} are \texttt{kummer},
-\texttt{velocity} and \texttt{primeLogs}, in the order \textup{(K)},
-\textup{(V)}, \textup{(P)}. The table gives the declaration names in
+\texttt{velocity} and \texttt{primeLogs}, corresponding respectively to
+\oai{Proofs/CommonPeriodFields.lean\#L430-L435}{\textup{(K)}},
+\oai{Proofs/CommonPeriodFields.lean\#L403-L411}{\textup{(V)}} and
+\oai{Proofs/EulerPi.lean\#L11-L14}{\textup{(P)}}. The table gives the declaration names in
 the accompanying Lean~4.34.1 sources, relative to \texttt{ZetaBeta}.
 The internal index $j$ starts at zero. It corresponds to $m=j+1$ in the
 two real sequences and to $n=j+2$ for the higher polylogarithms.
@@ -395,14 +397,14 @@ Lemma~\ref{lem:one} & \texttt{periods\_mem}, \texttt{periods\_independent}\\
 Lemma~\ref{lem:derivation}, path integral & \texttt{pathLi\_eq}\\
 Lemma~\ref{lem:derivation}, formula and nonvanishing & \texttt{separating\_derivation\_at\_i}\\
 Proposition~\ref{prop:over} & \texttt{polylogs\_over\_F1}\\
-Theorem~\ref{thm:periods}, independence & \texttt{Quick.polylog\_independent}\\
+Theorem~\ref{thm:periods}, independence & \texttt{polylog\_independent}\\
 Theorem~\ref{thm:periods}, indexing in \eqref{eq:kernel} & \texttt{periodByWeight\_eq}, \texttt{depthOne\_by\_weight\_iff}\\
-Theorem~\ref{thm:periods}, kernel & \texttt{Quick.depthOne\_ker}\\
-Theorem~\ref{thm:main} & \texttt{Quick.joint}, \texttt{positiveFamily\_iff}\\
-Corollary~\ref{cor:finite}, named variables & \texttt{Quick.polynomial\_ne\_zero}\\
-Corollary~\ref{cor:finite}, numbered variables & \texttt{Quick.ordered\_polynomial\_ne\_zero}\\
-Corollary~\ref{cor:catalan}, series & \texttt{Quick.catalan\_transcendental}\\
-Corollary~\ref{cor:catalan}, limit & \texttt{Quick.catalan\_limit\_transcendental}\\
+Theorem~\ref{thm:periods}, kernel & \texttt{depthOne\_ker}\\
+Theorem~\ref{thm:main} & \texttt{joint}, \texttt{positiveFamily\_iff}\\
+Corollary~\ref{cor:finite}, named variables & \texttt{polynomial\_ne\_zero}\\
+Corollary~\ref{cor:finite}, numbered variables & \texttt{ordered\_polynomial\_ne\_zero}\\
+Corollary~\ref{cor:catalan}, series & \texttt{catalan\_transcendental}\\
+Corollary~\ref{cor:catalan}, limit & \texttt{catalan\_limit\_transcendental}\\
 \hline
 \end{tabular}
 \end{center}
@@ -410,17 +412,12 @@ Corollary~\ref{cor:catalan}, limit & \texttt{Quick.catalan\_limit\_transcendenta
 
 The rational numbers \texttt{zetaCoefficient} and \texttt{bernoulliFactor}
 in \eqref{eq:triangular} are $a_n$ and $B_n(x)/(2n!)$, respectively.
-The checks in \texttt{QuickStatement.lean} use the positive indices of
+The checks in \texttt{Statement.lean} use the positive indices of
 \eqref{eq:family} and the numbered variables of \eqref{eq:kernel}.
 They expand the series for $\Li_n(i)$, $n\ge2$, starting at one.
 
-Lean has checked the seven \texttt{Quick} declarations with
-\texttt{OpenAIResults} as an explicit hypothesis. The full target
-supplies the three fields from the upstream declarations for
-\oai{Proofs/CommonPeriodFields.lean\#L430-L435}{\textup{(K)}},
-\oai{Proofs/CommonPeriodFields.lean\#L403-L411}{\textup{(V)}} and
-\oai{Proofs/EulerPi.lean\#L11-L14}{\textup{(P)}}. We have not verified
-the full build.
+With patched OpenAI sources, Lean checked all seven full declarations using only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 \medskip
 \noindent\textbf{AI assistance.}

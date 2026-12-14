@@ -5,10 +5,14 @@ import fcntl
 import hashlib
 from pathlib import Path
 import re
+import shutil
 import subprocess
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / ".lake/packages/openai-math"
+ZETA_BETA_PATCH = ROOT / "ZetaBeta/lean/patches/oai-zeta-beta.patch"
+ZETA_BETA_PATCHED = ROOT / ".lake/zetabeta-full-patched/upstream"
 URL = "https://github.com/openai/math.git"
 REV = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 IMPORT = re.compile(r"^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M)
@@ -113,17 +117,49 @@ def install(modules):
             raise SystemExit(f"{path} differs from openai/math at {REV}")
 
 
-def prepare(entry, cache):
+def patch_zeta_beta(modules):
+    with TemporaryDirectory(prefix="zetabeta-") as directory:
+        staged = Path(directory)
+        for name in sorted({source(module) for module in modules} | {"LICENSE"}):
+            output = staged / name
+            output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(UPSTREAM / "lean" / name, output)
+        subprocess.run(["git", "apply", str(ZETA_BETA_PATCH)], cwd=staged, check=True)
+        files = {path.relative_to(staged) for path in staged.rglob("*") if path.is_file()}
+        for name in sorted(files):
+            output = ZETA_BETA_PATCHED / name
+            data = (staged / name).read_bytes()
+            if output.is_file() and output.read_bytes() == data:
+                continue
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=output.parent, delete=False) as pending:
+                pending.write(data)
+            Path(pending.name).replace(output)
+        for path in ZETA_BETA_PATCHED.rglob("*.lean"):
+            if path.relative_to(ZETA_BETA_PATCHED) not in files:
+                path.unlink()
+
+
+def prepare(entry, cache, zeta_beta_patched):
     expected = locked(entry)
     install(expected)
-    actual, mathlib = imports(entry, UPSTREAM / "lean")
-    if actual != expected:
+    if zeta_beta_patched:
+        patch_zeta_beta(expected)
+    upstream = ZETA_BETA_PATCHED if zeta_beta_patched else UPSTREAM / "lean"
+    actual, mathlib = imports(entry, upstream)
+    if zeta_beta_patched:
+        patched_modules = {".".join(path.relative_to(upstream).with_suffix("").parts)
+                           for path in upstream.rglob("*.lean")}
+        if actual != patched_modules:
+            raise SystemExit(f"The patched OpenAI sources differ from the imports of {entry}.")
+    elif actual != expected:
         raise SystemExit(f"Regenerate the OpenAI import list for {entry}.")
     if cache:
         output = ROOT / ".lake/packages/mathlib/.lake/build/lib/lean"
         if any(not (output / (m.replace(".", "/") + ".olean")).is_file() for m in mathlib):
             subprocess.run([cache, "get", *sorted(mathlib)], cwd=ROOT, check=True)
-    print(f"{entry} uses {len(actual)} verified OpenAI modules and {len(mathlib)} direct Mathlib imports.")
+    source_kind = "patched" if zeta_beta_patched else "verified"
+    print(f"{entry} uses {len(actual)} {source_kind} OpenAI modules and {len(mathlib)} direct Mathlib imports.")
 
 
 def main():
@@ -132,14 +168,18 @@ def main():
     parser.add_argument("cache", type=Path, nargs="?", help="Mathlib cache executable supplied by Lake")
     parser.add_argument("--write-lock", type=Path, metavar="LEAN_DIR",
                         help="Regenerate the list from an existing OpenAI lean/ source directory")
+    parser.add_argument("--zeta-beta-patched", action="store_true",
+                        help="Prepare the patched ZetaBeta sources in a separate directory")
     args = parser.parse_args()
+    if args.zeta_beta_patched and (args.entry != "ZetaBeta" or args.write_lock):
+        parser.error("--zeta-beta-patched requires ZetaBeta and cannot regenerate the import list")
     if args.write_lock:
         write_lock(args.entry, args.write_lock)
         return
     (ROOT / ".lake").mkdir(exist_ok=True)
     with (ROOT / ".lake/prepare.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        prepare(args.entry, args.cache)
+        prepare(args.entry, args.cache, args.zeta_beta_patched)
 
 
 if __name__ == "__main__":

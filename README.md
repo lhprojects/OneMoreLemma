@@ -39,3 +39,17 @@ $$
 $$
 
 In particular, these assumptions imply that Catalan's constant $\beta(2)$ is transcendental.
+
+## Algebraic Independence of Reciprocal Gamma Values from Denominator Six
+
+[Paper](ReciprocalGamma/paper/reciprocal-gamma-independence.pdf) · [LaTeX source](ReciprocalGamma/paper/reciprocal-gamma-independence.tex) · [Lean and build instructions](ReciprocalGamma/README.md)
+
+**Abstract.** As an explicit corollary of [Li Xiang's matrix criterion, Theorem 1.2](https://arxiv.org/html/2612.21001v1#S1), we determine which sets $R$ of three denominators can be deleted from $\{2,3,4,\ldots\}$ so that the following family is algebraically independent over $\overline{\mathbb Q}$.
+
+$$
+(\Gamma(1/n))_{n\ge2,\ n\notin R},\qquad
+(\log p)_{p\ \mathrm{prime}},\qquad
+(\zeta(2j+3))_{j\ge0},\qquad (\beta(2j+2))_{j\ge0}.
+$$
+
+There are 24 possible sets $R$. All deletions lie in the blocks $\{2,3,6\}$, $\{4,12\}$, and $\{5,30\}$, with counts $(1,1,1)$, $(2,0,1)$, or $(2,1,0)$. The optimal starting denominator is 6 with $\pi$ adjoined and 5 for the Gamma tail alone.

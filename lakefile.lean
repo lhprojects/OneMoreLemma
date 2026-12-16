@@ -43,3 +43,8 @@ lean_lib OML.ZetaBeta.Proof where
   needs := #[zetaBetaFullDeps]
 
 lean_lib OneMoreLemma
+
+/-- Build the Gamma results with the pinned FourRows dependency configuration. -/
+target reciprocalGamma pkg : Unit := Job.async do
+  proc { cmd := "bash", cwd := some pkg.dir,
+         args := #["scripts/reciprocal-gamma-lean.sh", "full"] }

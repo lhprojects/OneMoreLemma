@@ -1,0 +1,476 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\kb}{\overline{\QQ}}
+\newcommand{\fracpart}[1]{\left\{#1\right\}}
+\newcommand{\Gp}{\Gamma}
+
+\title[Reciprocal Gamma values from denominator six]{Algebraic independence of reciprocal Gamma values from denominator six}
+\author{Hao Liang}
+\date{16 December 2026}
+\hypersetup{
+  pdftitle={Algebraic independence of reciprocal Gamma values from denominator six},
+  pdfauthor={Hao Liang}
+}
+
+\begin{document}
+\begin{abstract}
+As an explicit corollary of Li Xiang's matrix criterion \cite[Theorem~1.2]{xiang},
+we determine which sets $R$ of three denominators can be deleted from
+$\{2,3,4,\ldots\}$ so that the following family is algebraically independent
+over $\kb$, with $\beta$ denoting the Dirichlet beta function.
+\[
+  (\Gp(1/n))_{n\ge2,\ n\notin R},\quad (\log p)_{p\ \mathrm{prime}},\quad
+       (\zeta(2j+3))_{j\ge0},\quad (\beta(2j+2))_{j\ge0}
+\]
+There are 24 possible sets $R$.
+All deletions lie in the three blocks $\{2,3,6\}$, $\{4,12\}$, and $\{5,30\}$,
+and their counts in these blocks are $(1,1,1)$, $(2,0,1)$, or $(2,1,0)$.
+The optimal starting denominator for a Gamma tail is 6 with $\pi$ adjoined
+and 5 for the Gamma tail alone.
+\end{abstract}
+\maketitle
+
+Put $k=\kb\subset\CC$ and $g_n=\Gp(1/n)$ for every positive integer $n$.
+Let $\log$ denote the real logarithm and let $\beta$ denote the Dirichlet beta
+function, given by $\beta(s)=\sum_{m\ge0}(-1)^m/(2m+1)^s$ for real $s>1$.
+We use the indexed families
+\[
+  \mathcal L=\bigl((\log p)_{p\ \mathrm{prime}},\
+          (\zeta(2j+3))_{j\ge0},\ (\beta(2j+2))_{j\ge0}\bigr),
+  \qquad \mathcal H=(\pi,\mathcal L).
+\]
+We concatenate families by taking the disjoint union of their index sets.
+Algebraic independence of an infinite family means algebraic independence
+of every finite subfamily.
+
+\begin{theorem}\label{thm:main}
+Let
+\[
+ B=\{n\ge3:n\notin\{6,12,30\}\},\qquad T=\{n\ge6\}.
+\]
+Both $(\mathcal H,(g_n)_{n\in B})$ and $(\mathcal H,(g_n)_{n\in T})$ are algebraically
+independent over $k$. The compositum of $k(\pi,g_3,g_4,g_5)$ and
+$k(\pi,g_6,g_{12},g_{30})$ is algebraic over both fields.
+There is a positive $A\in k$ for which
+\begin{equation}\label{eq:obstruction}
+  \pi g_{30}^{\,4}=A^2 g_6^{\,2}g_5^{\,4}.
+\end{equation}
+Consequently 6 is the smallest positive integer $b$ for which
+$(\pi,(g_n)_{n\ge b})$ is algebraically independent over $k$.
+\end{theorem}
+
+\section{Centered columns}
+
+For a positive integer $N$, write $U_N=(\mathbb Z/N\mathbb Z)^\times$ and
+write $\fracpart{y}=y-\lfloor y\rfloor$ for the fractional part of $y\in\mathbb R$.
+If $x\in\QQ\setminus\mathbb Z$ has reduced denominator dividing $N$, define
+\[
+   C_{x,N}(u)=\fracpart{ux}-\frac12\quad (u\in U_N),\qquad C_{n,N}=C_{1/n,N}.
+\]
+The expression for $C_{x,N}(u)$ is independent of the integer representative of $u$.
+For $N\mid M$, the natural map $U_M\to U_N$ is surjective, so pullback preserves
+linear relations and linear independence. To see the surjectivity, lift a unit at
+each prime power dividing $N$ to the corresponding prime power dividing $M$,
+choose $1$ at the remaining primes, and apply the Chinese remainder theorem.
+We suppress $N$ in column identities evaluated at a common multiple of the
+denominators that occur.
+
+For any indexed family $(x_i)_i$ of nonintegral rationals, Li Xiang's
+criterion \cite[Theorem~1.2]{xiang} states that
+$(\mathcal H,(\Gp(x_i))_i)$ is algebraically independent over $k$ precisely when
+the columns $C_{x_i,N}$ of every finite subfamily are linearly independent over
+$\QQ$ at every positive common multiple $N$ of their denominators. For each
+finite subfamily, it suffices to check a single common multiple by passing
+to a common enlargement and using surjectivity. The criterion uses the
+period and Dirichlet-value results in OpenAI Math \cite{openai}.
+
+\begin{lemma}\label{lem:column}
+Let $d\ge3$ be odd and put $a=(d-1)/2$. Then
+\begin{equation}\label{eq:doubled}
+ C_{2d}=C_d+C_{a/d}.
+\end{equation}
+The columns at the small denominators satisfy
+\begin{equation}\label{eq:small}
+ C_6=2C_3,\qquad C_{12}=C_3+C_4,\qquad C_{30}=C_3+C_5.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $u\in U_{2d}$ put $t=\{u/(2d)\}$. The representative $u$ is odd, and
+$t\ne1/2$ because $d\nmid u$. Since $a/d=1/2-1/(2d)$,
+the fractional parts of $u/d$ and $ua/d$ are $\{2t\}$ and $\{1/2-t\}$.
+If $t<1/2$, their sum is $2t+(1/2-t)$. If $t>1/2$, their sum is
+$(2t-1)+(3/2-t)$. Both sums equal $t+1/2$. Centering gives \eqref{eq:doubled}.
+
+At level 60 the columns are odd under $u\mapsto -u$. The following
+values of $60C_n$ for one representative of each pair verify \eqref{eq:small}.
+\[
+\begin{array}{c|rrrrrr}
+u & 3 & 4 & 5 & 6 & 12 & 30\\ \hline
+1  & -10 & -15 & -18 & -20 & -25 & -28\\
+7  & -10 &  15 &  -6 & -20 &   5 & -16\\
+11 &  10 &  15 & -18 &  20 &  25 &  -8\\
+13 & -10 & -15 &   6 & -20 & -25 &  -4\\
+17 &  10 & -15 &  -6 &  20 &  -5 &   4\\
+19 & -10 &  15 &  18 & -20 &   5 &   8\\
+23 &  10 &  15 &   6 &  20 &  25 &  16\\
+29 &  10 & -15 &  18 &  20 &  -5 &  28
+\end{array}
+\]
+For any common multiple of the denominators in an individual identity, one
+can pull that identity back to a multiple of 60 and then use surjectivity to
+recover it at the original level.
+\end{proof}
+
+\section{Primitive odd characters at the effective levels}
+
+For $n\ge3$, define the effective level of the column for denominator $n$ by
+\[
+ e(n)=\begin{cases}
+ n/2 & n\equiv 2\pmod4,\\
+ n & \text{otherwise}.
+ \end{cases}
+\]
+For odd $d$, the denominators at effective level $d$ are $d$ and $2d$.
+Equation \eqref{eq:doubled} expresses the latter column as a sum of two
+columns of reduced denominator $d$. If $4\mid d$, only $n=d$ occurs.
+
+A Dirichlet character modulo $d$ is a complex character of $U_d$, extended
+by zero on nonunits. Its conductor is the least divisor of $d$ through
+which the character factors. The character is primitive if its conductor
+is $d$. It is odd if $\chi(-1)=-1$ and even if $\chi(-1)=1$.
+
+\begin{lemma}\label{lem:chars}
+For every odd $d\ge3$ there is a primitive odd Dirichlet character modulo $d$.
+If $d\notin\{3,15\}$, two such characters take different values at 2.
+For every positive $d$ divisible by 4 with $d\ne 12$, there is a primitive odd Dirichlet
+character modulo $d$.
+\end{lemma}
+
+\begin{proof}
+For an odd prime power $q=p^v$, $U_q$ is cyclic. Let $\eta$ be a
+faithful complex character of this group. In particular $\eta(-1)=-1$.
+If $v=1$, every nontrivial character is primitive. For $v>1$,
+$\eta^j$ is primitive if $p\nmid j$, since $U_q\to U_{q/p}$ has a kernel
+of order $p$ and every proper divisor of $q$ divides $q/p$.
+
+For $q\ge7$, choose exponents $2,4$ for even characters. For odd
+characters choose $1,3$ when $p\ne3$, and $1,5$ when $p=3$.
+The asserted primitivity follows from the preceding paragraph.
+For an exponent difference of 2 the values at 2 differ because
+$q\nmid 2^2-1$. The exponent difference of 4 occurs only at
+$q=3^v\ge9$, where $q\nmid 2^4-1$. At $q=5$ exponents $1,3$ are
+primitive odd and distinguish 2, and exponent 2 is primitive even.
+At $q=3$ there is a single primitive character and it is odd.
+
+The Chinese remainder theorem identifies a character at a composite level
+with a product of local characters at the exact prime-power factors.
+A product of primitive local characters is primitive. Indeed, if the
+product factors through a divisor of the composite level, restrict to units
+that are 1 at all except one factor. The corresponding local character then
+factors through the prime-power part of the divisor. Primitivity forces
+that prime-power part to be the full local level.
+On an odd level with at least one exact factor $q\ge7$, choose primitive
+characters at the other factors and use the two local choices of the required
+parity at $q$. Their values at 2 remain different after multiplication
+by the common nonzero factor. This supplies both parities. The other odd
+levels divide 15. For $d=15$ use the odd character modulo 3 and the even
+character modulo 5 to obtain an odd character, and use two odd factors to
+obtain an even character. The trivial character at level 1 is primitive
+and even. Thus every odd level except 3 has a primitive even character.
+
+At 4 the nontrivial character is primitive odd. For $2^v$ with $v\ge3$,
+let $t=1+2^{v-1}$. This unit has order 2, differs from $\pm1$, and
+generates the kernel of reduction modulo $2^{v-1}$. A character is primitive
+exactly when it takes the value $-1$ at $t$. By character separation choose
+one such character $\chi$. If $\chi$ is odd, choose a character $\psi$
+nontrivial on $-t$. Either $\psi$ is even with $\psi(t)=-1$, or it is odd
+with $\psi(t)=1$ and $\chi\psi$ is even primitive. This produces a primitive
+even character $\omega$. Choose a character $\rho$ nontrivial on $-1$.
+If $\rho(t)=-1$, it is odd primitive. If $\rho(t)=1$, the product $\omega\rho$
+is odd primitive. For $d=2^v m$ with $m$ odd and $v\ge3$, choose any primitive
+character at $m$. Choose the parity at $2^v$ so that the product is odd.
+For $v=2$, the odd part $m$ must supply a primitive even character. The
+only excluded level is $4\cdot3=12$.
+\end{proof}
+
+\section{The complete rational relation space}
+
+\begin{theorem}\label{thm:rank}
+The columns $C_n$ for $n\in B$ are linearly independent, and so are the
+columns for $n\in T$. The three identities \eqref{eq:small} generate every
+finitely supported rational relation among the columns with $n\ge3$.
+Each assertion uses the columns of a finite relation on the units at any
+positive common multiple of its denominators.
+\end{theorem}
+
+\begin{proof}
+Suppose a nonzero finite relation is supported on $B$, and take the largest
+effective level $d$ among its terms with nonzero coefficients. Take a
+positive common modulus $N$ for the denominators in the relation and apply
+\eqref{eq:doubled} to each doubled column. All denominators after this
+substitution divide $N$ and are at most $d$.
+
+For a primitive odd character $\chi$ at level $d$, let $\widetilde\chi$
+be its lift to $U_N$ by reduction. Use the linear functional
+\[
+  P_\chi(f)=
+  \frac{\sum_{u\in U_N}\widetilde\chi(u)^{-1} f(u)}
+       {\sum_{u\in U_N}\widetilde\chi(u)^{-1} C_{d,N}(u)}
+\]
+on complex-valued functions on $U_N$. Reduction to $U_d$ has fibres of equal
+size, so the denominator is nonzero by Li Xiang's nonvanishing lemma for
+$\chi^{-1}$ \cite[Lemma~5.1]{xiang}.
+For a reduced fraction $a/e$ with $e<d$, the numerator vanishes
+\cite[Lemma~5.2]{xiang}. The conductor of $\widetilde\chi$ is $d$, so the
+character is nontrivial on the kernel of
+$U_N\to U_e$. Translating the numerator by a kernel element with nontrivial
+character value preserves the column and multiplies the sum by a scalar
+different from 1. At level $d$, the change of variable $u\mapsto au$ gives
+$P_\chi(C_{a/d,N})=\chi(a)$. For odd $d$, take $a=(d-1)/2$. Then
+$2a\equiv-1\pmod d$, so $\chi(a)=-\chi(2)^{-1}$.
+
+For $4\mid d$ the only coefficient at level $d$ is the one at $C_d$,
+and Lemma~\ref{lem:chars} supplies the character because $12\notin B$.
+For odd $d=3,15$ the doubled column has been excluded, so again one
+character suffices. For every other odd $d$, Lemma~\ref{lem:chars}
+gives two different values of $\chi(2)$. Writing $b,c$ for the coefficients
+at $C_d,C_{2d}$ and using zero for an absent column, the two projected
+equations are
+\[
+b+(1-\chi_1(2)^{-1})c=0,\qquad b+(1-\chi_2(2)^{-1})c=0 .
+\]
+They give $c=b=0$. Each case contradicts the choice of $d$, proving
+independence on $B$.
+
+Eliminate the coefficients of $C_6,C_{12},C_{30}$ in any finite relation
+by \eqref{eq:small}. The remaining finite relation is supported on $B$ and
+therefore has zero coefficients. This gives the claimed generation of
+relations. The transformation of the three basis columns $C_3,C_4,C_5$
+into $C_6,C_{12},C_{30}$ is invertible over $\QQ$, with inverse
+\[
+ C_3=\tfrac12 C_6,\qquad C_4=C_{12}-\tfrac12 C_6,\qquad
+ C_5=C_{30}-\tfrac12 C_6.
+\]
+The transformed basis is the family for $T$. Common moduli can be enlarged
+to include the denominators used during these substitutions.
+\end{proof}
+
+\section{Gamma identities and the optimal threshold}
+
+Euler reflection gives $\Gp(z)\Gp(1-z)=\pi/\sin(\pi z)$ for $0<z<1$.
+For $z>0$ and a positive integer $m$, Gauss multiplication gives
+\[
+ \prod_{j=0}^{m-1}\Gp(z+j/m)=(2\pi)^{(m-1)/2}m^{1/2-mz}\Gp(mz).
+\]
+We use these formulas \cite[\S5.5]{dlmf} with $m=2,3,5$ in the
+evaluations below. Related evaluations appear in Vid\=unas \cite[\S2]{vidunas}.
+Put
+\[
+ S_j=\sin(j\pi/15),\qquad h_j=\Gp(j/15).
+\]
+The duplication formula at $1/6$ and at $1/30$, followed by reflection, gives
+\begin{equation}\label{eq:dups}
+  g_6=\frac{2^{-1/3}\sqrt3\,g_3^2}{\sqrt\pi},
+  \qquad
+  g_{30}=\frac{2^{14/15}S_7 h_1h_7}{\sqrt\pi}.
+\end{equation}
+Triplication at $1/15$ and $2/15$ and multiplication by five at
+$1/15$ give, after reflection,
+\begin{align*}
+ \frac{h_1}{h_4}
+   &=2\cdot3^{3/10}S_4\,\frac{g_5}{\Gp(2/5)},\\
+ h_2h_7
+   &=2\cdot3^{1/10}S_3\,g_5\Gp(2/5),\\
+ \frac{h_1h_4h_7}{h_2}
+   &=4\cdot5^{1/6}S_5S_2\,g_3^2 .
+\end{align*}
+Their product gives $(h_1h_7)^2=16\cdot3^{2/5}5^{1/6}S_2S_3S_4S_5\,g_3^2g_5^2$.
+Substitution in \eqref{eq:dups} yields
+\begin{equation}\label{eq:thirty}
+ \sqrt\pi\,g_{30}^2=A\,g_6g_5^2,\qquad
+ A=2^{31/5}3^{-1/10}5^{1/6}S_2S_3S_4S_5S_7^2 .
+\end{equation}
+For denominator 12, duplication and triplication at $1/12$ give
+respectively
+\begin{align*}
+  g_{12}\sqrt\pi
+    &=2^{5/6}\sin(5\pi/12)\Gp(5/12)g_6,\\
+  g_{12}\Gp(5/12)
+    &=\sqrt2\,3^{1/4}g_4^2.
+\end{align*}
+Hence
+\begin{equation}\label{eq:twelve}
+  \sqrt\pi\,g_{12}^2=D\,g_6g_4^2,\qquad
+  D=2^{4/3}3^{1/4}\sin(5\pi/12).
+\end{equation}
+The coefficients $2^{-1/3}\sqrt3$, $A$, and $D$ are positive and algebraic.
+Every sine in these coefficients has argument in $(0,\pi)$ and is algebraic
+by its expression in roots of unity. The remaining factors are rational
+powers of positive integers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Li Xiang's criterion to Theorem~\ref{thm:rank}.
+The first identity in \eqref{eq:dups}, followed by \eqref{eq:twelve}
+and \eqref{eq:thirty}, shows that $g_6,g_{12},g_{30}$ are algebraic
+over $k(\pi,g_3,g_4,g_5)$. In the reverse direction, the identities
+express $g_3^2,g_4^2,g_5^2$ in $k(\sqrt\pi,g_6,g_{12},g_{30})$.
+The divisors in these expressions are nonzero since all the Gamma
+arguments are positive. As $\sqrt\pi$ is algebraic over $k(\pi)$,
+the reverse extension is algebraic as well.
+
+Squaring \eqref{eq:thirty} gives \eqref{eq:obstruction}.
+The polynomial $X_\pi X_{30}^4-A^2X_6^2X_5^4$ is nonzero
+because its two monomials have distinct exponent vectors.
+Each tail with starting denominator at most 5 contains the three
+Gamma values in this relation. Independence at starting denominator 6
+follows by restricting the family for $T$ to its $\pi$ and Gamma coordinates.
+\end{proof}
+
+\section{Minimal deletions from the reciprocal family}
+
+Let $K=k(\mathcal L)$ be the field generated over $k$ by the entries of
+$\mathcal L$. Define
+\[
+ E_1=\{2,3,6\},\qquad E_2=\{4,12\},\qquad E_3=\{5,30\},\qquad
+ E=E_1\cup E_2\cup E_3.
+\]
+For a set $S\subseteq\{2,3,4,\ldots\}$, let $r(S)$ count the blocks $E_i$
+that meet $S$, and set $\varepsilon(S)=1$ if some block contains at least two
+elements of $S$, and $\varepsilon(S)=0$ otherwise.
+
+\begin{theorem}\label{thm:deletions}
+For every finite $S\subseteq\{2,3,4,\ldots\}$,
+\[
+   \operatorname{trdeg}_{K}K(g_n:n\in S)
+     = |S\setminus E|+ r(S)+\varepsilon(S).
+\]
+The same formula holds with $K$ replaced by $k$.
+The family $(\mathcal L,(g_n)_{n\in S})$ for an arbitrary $S$ is algebraically
+independent over $k$ exactly when each block contributes at most two elements
+and at most one block contributes two.
+
+Three is the minimum number of deletions from $\{2,3,4,\ldots\}$ that leave
+the retained Gamma values and $\mathcal L$ jointly algebraically independent
+over $k$. Exactly 24 sets attain this minimum. They are the sets
+$R\subseteq E$ whose counts in $(E_1,E_2,E_3)$ are
+$(1,1,1)$, $(2,0,1)$, or $(2,1,0)$.
+\end{theorem}
+
+\begin{proof}
+Reflection at $1/2$ and positivity give $g_2=\sqrt\pi$. Write $q=g_3/g_2$
+and $a=2^{-1/3}\sqrt3$. Equations \eqref{eq:dups}, \eqref{eq:twelve},
+and \eqref{eq:thirty} give the following three blocks of values.
+\[
+\begin{array}{c|c|l}
+\text{block} & \text{denominators} & \text{values in denominator order}\\ \hline
+E_1 & 2,3,6 & g_2,\ qg_2,\ a q^2g_2\\
+E_2 & 4,12  & g_4,\ \sqrt{aD}\,qg_4\\
+E_3 & 5,30  & g_5,\ \sqrt{aA}\,qg_5 .
+\end{array}
+\]
+Theorem~\ref{thm:main} makes $\mathcal L$ algebraically independent over $k$.
+For any additional family, a relation over $K$ can be cleared of denominators
+to give a relation over $k$ with $\mathcal L$ adjoined. Conversely, substituting
+$\mathcal L$ into the coefficients of a nonzero joint relation leaves a nonzero
+polynomial over $K$. Hence Theorem~\ref{thm:main} gives independence over $K$
+of $\pi,g_3,g_4,g_5$ and the $g_n$ with $n\ge2$ outside $E$.
+Since $g_2^2=\pi$, replacing $\pi$ by $g_2$ preserves independence. So does
+replacing $g_3$ by $q$, with inverse $g_3=qg_2$.
+
+Fix a finite $S$ and write $F=K(g_n:n\in S\setminus E)$.
+The selected values in a block are its generator $g_2$, $g_4$, or $g_5$
+times distinct powers of $q$ and constants in $k^\times$. If each occupied
+block contributes one value, these $r(S)$ values are independent over $F(q)$,
+and hence over $F$. If a block contributes at least two values, take their
+ratio in the order that gives a positive power of $q$ times a constant in
+$k^\times$. Thus adjoining $q$ to $K(g_n:n\in S)$ is algebraic. The field over $F$
+is generated by $q$ and the $r(S)$ distinct block generators. These
+$r(S)+1$ elements are independent over $F$. In both cases $F$ has
+transcendence degree $|S\setminus E|$ over $K$, giving the formula.
+The same proof works with $k$ as the base field because the generators
+used above are independent over $K$ and therefore over $k$.
+Comparing the degree with $|S|$ gives the joint independence criterion.
+For infinite $S$, apply the test to every finite subset.
+
+At most four denominators in $E$ can occur in an independent family.
+Consequently, a deletion set of size three must lie in $E$ and leave four
+denominators distributed as two from one block and one from each other
+block. Subtracting these retained counts from $(3,2,2)$ gives the three
+deletion patterns. They contribute respectively $3\cdot2\cdot2=12$,
+$\binom32\cdot2=6$, and $\binom32\cdot2=6$ choices.
+\end{proof}
+
+\begin{corollary}
+Each of $\{3,4,5\}$, $\{2,3,4\}$, and $\{6,12,30\}$ is a minimal deletion set.
+Deleting $\{2,3,4\}$ gives joint algebraic independence of $\mathcal L$ and
+$(g_n)_{n\ge5}$. The thresholds 6 with $\pi$ and 5 for a Gamma tail
+are both optimal, even with the auxiliary family omitted.
+\end{corollary}
+
+\begin{proof}
+Their block counts are respectively $(1,1,1)$, $(2,1,0)$,
+and $(2,1,0)$. For the tail starting at 4, the four denominators
+$4,5,12,30$ give two doubled blocks. Since $\pi=g_2^2$,
+adjoining $\pi$ has the same effect on algebraic independence as adjoining
+$g_2$. With denominator 2 included, the tail starting at 6 has only
+one doubled block and the tail starting at 5 has two. A family indexed
+by all positive denominators must also exclude 1, since $g_1=1$.
+\end{proof}
+
+\section*{Lean formalization}
+
+The Lean module \texttt{OML.ReciprocalGamma} verifies the two joint
+independence assertions, the optimal threshold with $\pi$, and the
+algebraicity of the exchanged triples. It also checks the column rank and
+the description of the rational relation space in Theorem~\ref{thm:rank}.
+The joint independence proofs use Li Xiang's \texttt{FourRows.joint\_iff}
+from FourRows-Lean \cite{fourrows-lean}.
+
+The Lean proof derives Gauss multiplication from Bohr--Mollerup. It proves
+the three small Gamma relations after taking powers, with nonzero algebraic
+coefficients, including the coefficient of the obstruction
+\eqref{eq:obstruction}. It also verifies the finite transcendence-degree
+formula, the classification of the 24 minimal deletion sets, and the
+optimal threshold for the Gamma tail alone. The closed forms of the
+coefficients are evaluated in the manuscript.
+
+\section*{AI use statement}
+The author used OpenAI Codex (GPT-6) to develop the proof from preliminary notes,
+draft and revise the manuscript, and implement and check the Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\emph{Gamma Function}, \href{https://dlmf.nist.gov/5.5}{\S5.5}, formulas (5.5.3) and (5.5.6).
+\bibitem{openai}
+OpenAI,
+\emph{OpenAI Math Lean library},
+\newline
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean}%
+{commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}}.
+\bibitem{vidunas}
+R.~Vid\=unas,
+\emph{Expressions for values of the gamma function},
+Kyushu J. Math. \textbf{59} (2005), 267--283.
+\href{https://arxiv.org/abs/math/0403510v1}{arXiv:math/0403510v1}.
+\bibitem{xiang}
+L.~Xiang,
+\emph{Joint algebraic independence of Gamma values, prime logarithms, odd zeta and even beta values},
+\href{https://arxiv.org/abs/2612.21001v1}{arXiv:2612.21001v1}, 2026.
+\bibitem{fourrows-lean}
+Li Xiang,
+\emph{FourRows-Lean}, 2026.
+\newline
+\href{https://github.com/lixiang90/FourRows-Lean/tree/1ceb706016af0a764a3441417a2f0d84ed5b5110}%
+{commit \texttt{1ceb706016af0a764a3441417a2f0d84ed5b5110}}.
+\end{thebibliography}
+
+\end{document}

@@ -6,6 +6,7 @@ ZETA_BETA_PATCHED_LAKE := lake -f $(ZETA_BETA_PATCHED_CONFIG) -KzetaBetaPatched=
 ZETA_BETA_CHECKS := OML/ZetaBeta/Checks
 
 .PHONY: quick full full-patched all papers paper-ZetaBeta check check-full
+.PHONY: reciprocal-gamma-lean reciprocal-gamma-conditional paper-ReciprocalGamma
 
 quick:
 	lake build ZetaBetaQuick
@@ -27,13 +28,26 @@ full-patched: $(ZETA_BETA_PATCHED_CONFIG)
 	$(ZETA_BETA_PATCHED_LAKE) env lean -DwarningAsError=true $(ZETA_BETA_CHECKS)/Statement.lean
 	$(ZETA_BETA_PATCHED_LAKE) env lean $(ZETA_BETA_CHECKS)/Audit.lean
 
-papers: paper-ZetaBeta
+papers: paper-ZetaBeta paper-ReciprocalGamma
 
 paper-ZetaBeta:
 	$(MAKE) -C ZetaBeta
 
+reciprocal-gamma-lean:
+	lake build reciprocalGamma
+
+reciprocal-gamma-conditional:
+	./scripts/reciprocal-gamma-lean.sh conditional
+
+paper-ReciprocalGamma:
+	mkdir -p .lake/reciprocal-gamma/paper
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.lake/reciprocal-gamma/paper \
+		ReciprocalGamma/paper/reciprocal-gamma-independence.tex
+	cp .lake/reciprocal-gamma/paper/reciprocal-gamma-independence.pdf ReciprocalGamma/paper/
+
 check: quick
 
 check-full: full
+	$(MAKE) reciprocal-gamma-lean
 
 all: papers check-full

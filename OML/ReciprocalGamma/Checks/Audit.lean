@@ -1,0 +1,40 @@
+import OML.ReciprocalGamma
+
+set_option pp.funBinderTypes true
+
+#check ReciprocalGamma.tail_joint
+#check ReciprocalGamma.basis_joint
+#check ReciprocalGamma.tail_pi_independent
+#check ReciprocalGamma.basis_pi_independent
+#check ReciprocalGamma.optimal_start
+#check ReciprocalGamma.polynomial_obstruction
+#check ReciprocalGamma.triples_algebraic
+#check ReciprocalGamma.gamma_rank_over_qbar
+#check ReciprocalGamma.gamma_rank_over_auxiliary
+#check ReciprocalGamma.joint_gamma_set_independent_iff
+#check ReciprocalGamma.three_deletions_joint_iff
+#check ReciprocalGamma.minimalDeletionSets_card
+#check ReciprocalGamma.optimal_gamma_start
+
+#print axioms ReciprocalGamma.matrix_full_rank_tail
+#print axioms ReciprocalGamma.matrix_full_rank_basis
+#print axioms ReciprocalGamma.finite_relations
+#print axioms ReciprocalGamma.tail_joint
+#print axioms ReciprocalGamma.basis_joint
+#print axioms ReciprocalGamma.tail_pi_independent
+#print axioms ReciprocalGamma.basis_pi_independent
+#print axioms ReciprocalGamma.optimal_start
+#print axioms ReciprocalGamma.polynomial_obstruction
+#print axioms ReciprocalGamma.triples_algebraic
+#print axioms ReciprocalGamma.gamma_rank_over_qbar
+#print axioms ReciprocalGamma.gamma_rank_over_auxiliary
+#print axioms ReciprocalGamma.gamma_set_independent_iff
+#print axioms ReciprocalGamma.joint_gamma_set_independent_iff
+#print axioms ReciprocalGamma.minimum_deletions
+#print axioms ReciprocalGamma.three_deletions_joint_iff
+#print axioms ReciprocalGamma.minimalDeletionSets_exact
+#print axioms ReciprocalGamma.minimalDeletionSets_card
+#print axioms ReciprocalGamma.minimalDeletionSets_pattern_counts
+#print axioms ReciprocalGamma.example_deletions
+#print axioms ReciprocalGamma.tail_five_joint
+#print axioms ReciprocalGamma.optimal_gamma_start

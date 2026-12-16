@@ -7,6 +7,7 @@ ZETA_BETA_CHECKS := OML/ZetaBeta/Checks
 
 .PHONY: quick full full-patched all papers paper-ZetaBeta check check-full
 .PHONY: reciprocal-gamma-lean reciprocal-gamma-conditional paper-ReciprocalGamma
+.PHONY: paper-EulerSumFibonacciBases paper-Zlobin2
 
 quick:
 	lake build ZetaBetaQuick
@@ -28,10 +29,16 @@ full-patched: $(ZETA_BETA_PATCHED_CONFIG)
 	$(ZETA_BETA_PATCHED_LAKE) env lean -DwarningAsError=true $(ZETA_BETA_CHECKS)/Statement.lean
 	$(ZETA_BETA_PATCHED_LAKE) env lean $(ZETA_BETA_CHECKS)/Audit.lean
 
-papers: paper-ZetaBeta paper-ReciprocalGamma
+papers: paper-ZetaBeta paper-ReciprocalGamma paper-EulerSumFibonacciBases paper-Zlobin2
 
 paper-ZetaBeta:
 	$(MAKE) -C ZetaBeta
+
+paper-EulerSumFibonacciBases: EulerSumFibonacciBases/paper/fibonacci-generators.tex
+paper-Zlobin2: Zlobin2/paper/zlobin2.tex
+paper-EulerSumFibonacciBases paper-Zlobin2:
+	latexmk -cd -pdf -Werror -halt-on-error -file-line-error -interaction=nonstopmode \
+		-outdir=build $<
 
 reciprocal-gamma-lean:
 	lake build reciprocalGamma

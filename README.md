@@ -53,3 +53,33 @@ $$
 $$
 
 There are 24 possible sets $R$. All deletions lie in the blocks $\{2,3,6\}$, $\{4,12\}$, and $\{5,30\}$, with counts $(1,1,1)$, $(2,0,1)$, or $(2,1,0)$. The optimal starting denominator is 6 with $\pi$ adjoined and 5 for the Gamma tail alone.
+
+## Three Fibonacci Generating Families for Euler Sums
+
+[Paper](EulerSumFibonacciBases/paper/fibonacci-generators.pdf) · [LaTeX source](EulerSumFibonacciBases/paper/fibonacci-generators.tex) · [Build instructions](EulerSumFibonacciBases/README.md)
+
+**Abstract.** We prove that, for every positive weight $w$, each of the three families
+
+$$
+\bigl(\mathrm{Li}_{\mathbf{s}}(1/2)\bigr)_{\mathbf{s}\in B_w},\qquad
+\bigl(\mathrm{Li}_{\mathbf{s}}(-1)\bigr)_{\mathbf{s}\in B_w},\qquad
+\bigl(\mathrm{Le}_{\mathbf{s}}(-1)\bigr)_{\mathbf{s}\in B_w}
+$$
+
+spans the convergent Euler sums of weight $w$ with rational coefficients of odd denominator. Here $B_w$ consists of the compositions of $w$ into ones and twos, and $\mathrm{Li}$ and $\mathrm{Le}$ denote the strict and weak multiple polylogarithms. This proves Zlobin's Conjecture 6 and the spanning parts of Conjectures 4 and 9.
+
+Using Goel's dimension formula or OpenAI's period orbit bound and étale realization comparison, we also obtain the numerical assertions of Conjectures 3, 4, 5 and 9. Together with the earlier proofs of Conjectures 1, 7 and 8 and our disproof of Conjecture 2, these results resolve all nine numbered conjectures in Zlobin's paper.
+
+## Counterexamples to Completeness Conjectures for Alternating Multiple Zeta Values
+
+[Paper](Zlobin2/paper/zlobin2.pdf) · [LaTeX source](Zlobin2/paper/zlobin2.tex) · [Lean and build instructions](Zlobin2/README.md)
+
+**Abstract.** We disprove Zlobin's second conjecture with the weight-eight identity
+
+$$
+\zeta(6,2)=64\sum_{\epsilon,\eta\in\{\pm1\}}\zeta(6,2;\epsilon,\eta).
+$$
+
+An explicit linear functional vanishes on the full level-two double shuffle ideal and takes value $-1020$ on the formal difference. This difference spans the contribution of finite distribution at weight eight, where Blümlein, Broadhurst and Vermaseren found a deficit of one without doubling, as noted by Zhao.
+
+We also disprove the level-two clause of Zhao's published completeness conjecture by separating a weight-eleven duality identity from his standard relations, which include regularized distribution.

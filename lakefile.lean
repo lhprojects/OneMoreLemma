@@ -44,6 +44,10 @@ lean_lib OML.ZetaBeta.Proof where
 
 lean_lib OneMoreLemma
 
+lean_lib Zlobin2 where
+  roots := #[`OML.Zlobin2]
+  leanOptions := #[⟨`autoImplicit, true⟩]
+
 /-- Build the Gamma results with the pinned FourRows dependency configuration. -/
 target reciprocalGamma pkg : Unit := Job.async do
   proc { cmd := "bash", cwd := some pkg.dir,

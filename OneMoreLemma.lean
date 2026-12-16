@@ -1,3 +1,3 @@
 module
 
-public import ZetaBeta
+public import OML.ZetaBeta

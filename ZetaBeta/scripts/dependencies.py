@@ -9,18 +9,18 @@ import shutil
 import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 UPSTREAM = ROOT / ".lake/packages/openai-math"
-ZETA_BETA_PATCH = ROOT / "ZetaBeta/lean/patches/oai-zeta-beta.patch"
+ZETA_BETA_PATCH = ROOT / "ZetaBeta/patches/oai-zeta-beta.patch"
 ZETA_BETA_PATCHED = ROOT / ".lake/zetabeta-full-patched/upstream"
 URL = "https://github.com/openai/math.git"
 REV = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 IMPORT = re.compile(r"^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)", re.M)
-# Each entry gives the source directory and, if applicable, the quick target
+# Each entry gives the Lean module and, if applicable, the quick target
 # whose list is also required by the full target.
 LIBRARIES = {
-    "ZetaBetaQuick": ("ZetaBeta/lean", None),
-    "ZetaBeta": ("ZetaBeta/lean", "ZetaBetaQuick"),
+    "ZetaBetaQuick": ("OML.ZetaBeta.Quick", None),
+    "ZetaBeta": ("OML.ZetaBeta", "ZetaBetaQuick"),
 }
 
 
@@ -30,7 +30,7 @@ def source(module):
 
 def imports(entry, upstream):
     """Follow local and OpenAI imports. Mathlib's cache tool follows its own imports."""
-    seen, mathlib, stack = set(), set(), [entry]
+    seen, mathlib, stack = set(), set(), [LIBRARIES[entry][0]]
     while stack:
         mod = stack.pop()
         if mod in seen:
@@ -42,8 +42,8 @@ def imports(entry, upstream):
         prefix = mod.split(".", 1)[0]
         if prefix == "OAI":
             path = upstream / source(mod)
-        elif prefix in LIBRARIES:
-            path = ROOT / LIBRARIES[prefix][0] / source(mod)
+        elif mod == "OML.ZetaBeta" or mod.startswith("OML.ZetaBeta."):
+            path = ROOT / source(mod)
         else:
             continue  # Lean and other libraries provided by Lake
         if not path.is_file():
@@ -53,7 +53,7 @@ def imports(entry, upstream):
 
 
 def lockfile(entry):
-    return ROOT / LIBRARIES[entry][0] / (entry + ".imports")
+    return ROOT / "ZetaBeta/dependencies" / (entry + ".imports")
 
 
 def write_lock(entry, upstream):

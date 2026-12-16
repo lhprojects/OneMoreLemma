@@ -1,23 +1,21 @@
 module
 
-public import ZetaBeta.GaussianAction
-public import ZetaBeta.Ordered
-public import ZetaBeta.Coordinates
-import ZetaBeta.CatalanLimit
+public import OML.ZetaBeta.GaussianAction
+public import OML.ZetaBeta.Ordered
+public import OML.ZetaBeta.Coordinates
+import OML.ZetaBeta.CatalanLimit
 
-/-! # The Gaussian specialization conditional on three OpenAI theorems -/
+/-! # The Gaussian specialization conditional on two upstream inputs -/
 
 public section
 
 open OAI.NumberTheory.Transcendence
-open OAI.NumberTheory.Transcendence.MixedTate
 
 namespace ZetaBeta
 
-/-- Precisely the three inputs supplied by the full build in ZetaBeta.Proof. -/
+/-- The arithmetic inputs supplied by the full build in ZetaBeta.Proof. -/
 structure OpenAIResults : Prop where
-  kummer : OneKummerTheory
-  velocity : PolylogVelocityTheorem
+  velocity : VelocityAtI weightOnePeriodField
   primeLogs : Exponential.PiAndPrimeLogs
 
 namespace Quick
@@ -28,7 +26,6 @@ include h
 /-- The arithmetic period action separates the polylogarithms at i in every weight. -/
 theorem polylog_independent :
     AlgebraicIndependent (algebraicClosure ℚ ℂ) polylogFamily := by
-  let : OneKummerTheory := h.kummer
   exact independent_of_period_action h.velocity h.primeLogs
 
 /-- Evaluation has zero kernel on the polynomial algebra of the depth-one coordinates. -/

@@ -1,7 +1,7 @@
 module
 
-public import ZetaBeta.Values
-import ZetaBeta.Specialization
+public import OML.ZetaBeta.Values
+import OML.ZetaBeta.Specialization
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 /-! # Real partial sums of the even beta values and Catalan's constant -/

@@ -1,6 +1,6 @@
 module
 
-public import ZetaBeta.GaussianSeries
+public import OML.ZetaBeta.GaussianSeries
 public import OAI.NumberTheory.Transcendence.MixedTate.Dirichlet.Li
 public import OAI.NumberTheory.Transcendence.MixedTate.Dirichlet.Velocity
 import Mathlib.Analysis.Complex.IsIntegral

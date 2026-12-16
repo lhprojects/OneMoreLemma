@@ -1,6 +1,6 @@
 module
 
-public import ZetaBeta.Values
+public import OML.ZetaBeta.Values
 
 /-! # Finite polynomial evaluations in the defining real series -/
 

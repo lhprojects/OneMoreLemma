@@ -1,8 +1,8 @@
 module
 
-public import ZetaBeta.GaussianSeries
+public import OML.ZetaBeta.GaussianSeries
 public import OAI.NumberTheory.Transcendence.Basic
-import ZetaBeta.Specialization
+import OML.ZetaBeta.Specialization
 import Mathlib.Analysis.Complex.IsIntegral
 
 /-! # The nonvanishing conjugation components in each weight -/

@@ -1,6 +1,6 @@
 module
 
-public import ZetaBeta.Proof
+public import OML.ZetaBeta.Proof
 
 /-! # Joint algebraic independence of odd zeta and even beta values -/
 

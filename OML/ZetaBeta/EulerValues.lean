@@ -1,8 +1,8 @@
 module
 
-public import ZetaBeta.Values
-import ZetaBeta.GaussianSeries
-import ZetaBeta.Specialization
+public import OML.ZetaBeta.Values
+import OML.ZetaBeta.GaussianSeries
+import OML.ZetaBeta.Specialization
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 public import OAI.NumberTheory.Transcendence.Shared.TatePi
 

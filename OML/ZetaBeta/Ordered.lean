@@ -1,6 +1,6 @@
 module
 
-public import ZetaBeta.Finite
+public import OML.ZetaBeta.Finite
 
 /-! # Finite polynomial evaluations in the order of the problem statement -/
 

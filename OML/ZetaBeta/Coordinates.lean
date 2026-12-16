@@ -1,9 +1,9 @@
 module
 
-public import ZetaBeta.Values
-public import ZetaBeta.EulerValues
-public import ZetaBeta.Projections
-public import ZetaBeta.WeightOne
+public import OML.ZetaBeta.Values
+public import OML.ZetaBeta.EulerValues
+public import OML.ZetaBeta.Projections
+public import OML.ZetaBeta.WeightOne
 public import Mathlib.Data.PNat.Equiv
 import OAI.NumberTheory.Transcendence.Fields.Pair
 

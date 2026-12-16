@@ -1,6 +1,6 @@
 module
 
-public import ZetaBeta.Values
+public import OML.ZetaBeta.Values
 import Mathlib.Analysis.PSeries
 
 /-!

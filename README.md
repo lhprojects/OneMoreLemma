@@ -72,7 +72,7 @@ Using Goel's dimension formula or OpenAI's period orbit bound and étale realiza
 
 ## Counterexamples to Completeness Conjectures for Alternating Multiple Zeta Values
 
-[Paper](Zlobin2/paper/zlobin2.pdf) · [LaTeX source](Zlobin2/paper/zlobin2.tex) · [Lean and build instructions](Zlobin2/README.md)
+[Paper](Zlobin2/paper/zlobin2-latest.pdf) · [LaTeX source](Zlobin2/paper/zlobin2.tex) · [Versions, Lean and build instructions](Zlobin2/README.md)
 
 **Abstract.** We disprove Zlobin's second conjecture with the weight-eight identity
 
@@ -83,3 +83,5 @@ $$
 An explicit linear functional vanishes on the full level-two double shuffle ideal and takes value $-1020$ on the formal difference. This difference spans the contribution of finite distribution at weight eight, where Blümlein, Broadhurst and Vermaseren found a deficit of one without doubling, as noted by Zhao.
 
 We also disprove the level-two clause of Zhao's published completeness conjecture by separating a weight-eleven duality identity from his standard relations, which include regularized distribution.
+
+Lean 4.34.1 checks the formal proofs of both counterexamples and the BBV dimension comparison through weight eight.

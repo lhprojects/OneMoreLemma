@@ -1,6 +1,7 @@
 import OML.Zlobin2.Words
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Order.Filter.AtTopBot.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -59,6 +60,30 @@ theorem summable62 (s t : Bool) :
 private theorem summable_summand62 (s t : Bool) :
     Summable (fun p : OrderedPairs => summand62 s t p.val) :=
   (summable62 s t).of_norm_bounded (fun _ => le_rfl)
+
+/-- The strict positive pairs with outer index at most `N`. -/
+noncomputable def orderedPairsThrough (N : ℕ) : Finset OrderedPairs :=
+  ((Finset.range (N + 1)) ×ˢ (Finset.range (N + 1))).preimage Subtype.val
+    Subtype.val_injective.injOn
+
+@[simp] theorem mem_orderedPairsThrough (N : ℕ) (p : OrderedPairs) :
+    p ∈ orderedPairsThrough N ↔ p.val.1 ≤ N := by
+  have hp := p.property.2
+  simp only [orderedPairsThrough, Finset.mem_preimage, Finset.mem_product, Finset.mem_range]
+  omega
+
+/-- The absolutely convergent value agrees with the increasing outer cutoff
+used to specify evaluation in the manuscript. -/
+theorem tendsto_value62_outer_cutoff (s t : Bool) :
+    Filter.Tendsto (fun N => ∑ p ∈ orderedPairsThrough N, summand62 s t p.val)
+      Filter.atTop (nhds (value62 s t)) := by
+  have hmono : Monotone orderedPairsThrough := by
+    intro a b hab p hp
+    exact (mem_orderedPairsThrough _ _).mpr ((mem_orderedPairsThrough _ _).mp hp |>.trans hab)
+  have hcofinal := hmono.tendsto_atTop_finset fun p => ⟨p.val.1, by simp⟩
+  have hsum : HasSum (fun p : OrderedPairs => summand62 s t p.val) (value62 s t) :=
+    (summable_summand62 s t).hasSum
+  exact hsum.comp hcofinal
 
 private def evenPairs : Set OrderedPairs := {p | Even p.val.1 ∧ Even p.val.2}
 

@@ -92,6 +92,13 @@ theorem polynomialExtension_of_head_ne (b a : α) (χ : List α → K) (w : List
   ext n
   cases n <;> simp [deletedValue]
 
+theorem polynomialExtension_parameter (b : α) (χ : List α → K)
+    (hunit : χ [] = 1) (hb : χ [b] = 0) : polynomialExtension b χ [b] = X := by
+  ext n
+  cases n with
+  | zero => simp [deletedValue, hb, coeff_X]
+  | succ n => cases n <;> simp [deletedValue, hunit, factorialScale, coeff_X]
+
 theorem polynomialExtension_derivative (b : α) (χ : List α → K) (a : α) (w : List α) :
     (polynomialExtension b χ (a :: w)).derivative =
       if a = b then polynomialExtension b χ w else 0 := by
@@ -130,11 +137,12 @@ private theorem eq_of_derivative_eval_zero [IsAddTorsionFree K] (p q : K[X])
 /-- The leading-letter deletion rule and the constant term determine a multiplicative
 polynomial extension for either recursive product. The merge branch cannot produce the
 distinguished letter. -/
-theorem polynomialExtension_product [IsAddTorsionFree K] (b : α) (χ : List α → K)
+theorem polynomialExtension_product_on [IsAddTorsionFree K] (b : α) (χ : List α → K)
     (merge : Option (α → α → α)) (hm : ∀ f ∈ merge, ∀ a c, f a c ≠ b)
+    (domain : List α → Prop) (tail : ∀ a w, domain (a :: w) → domain w)
     (hunit : χ [] = 1)
-    (hmul : ∀ u v, ((products merge u v).map χ).sum = χ u * χ v)
-    (u v : List α) :
+    (hmul : ∀ u v, domain u → domain v → ((products merge u v).map χ).sum = χ u * χ v)
+    (u v : List α) (hu : domain u) (hv : domain v) :
     ((products merge u v).map (polynomialExtension b χ)).sum =
       polynomialExtension b χ u * polynomialExtension b χ v := by
   cases u with
@@ -144,8 +152,10 @@ theorem polynomialExtension_product [IsAddTorsionFree K] (b : α) (χ : List α 
     | nil => simp [products_nil_right, hunit]
     | cons c v =>
       apply eq_of_derivative_eval_zero
-      · have hl := polynomialExtension_product b χ merge hm hunit hmul u (c :: v)
-        have hr := polynomialExtension_product b χ merge hm hunit hmul (a :: u) v
+      · have hl := polynomialExtension_product_on b χ merge hm domain tail hunit hmul
+          u (c :: v) (tail a u hu) hv
+        have hr := polynomialExtension_product_on b χ merge hm domain tail hunit hmul
+          (a :: u) v hu (tail c v hv)
         rw [products_cons, List.map_append, List.map_append, List.sum_append, List.sum_append,
           derivative_add, derivative_add, derivative_mul]
         simp only [List.map_map, Function.comp_def, sum_delete_derivative,
@@ -159,11 +169,22 @@ theorem polynomialExtension_product [IsAddTorsionFree K] (b : α) (χ : List α 
             rw [ite_eq_right (hm f (by simp) a c)]
         rw [hmerged, add_zero]
         by_cases ha : a = b <;> by_cases hc : c = b <;> simp [ha, hc]
-      · rw [eval_mul, polynomialExtension_eval_zero, polynomialExtension_eval_zero, ← hmul]
+      · rw [eval_mul, polynomialExtension_eval_zero, polynomialExtension_eval_zero,
+          ← hmul _ _ hu hv]
         simpa [List.map_map, Function.comp_def] using
           (List.sum_map_hom (products merge (a :: u) (c :: v))
             (polynomialExtension b χ) (evalRingHom (0 : K))).symm
 termination_by u.length + v.length
+
+theorem polynomialExtension_product [IsAddTorsionFree K] (b : α) (χ : List α → K)
+    (merge : Option (α → α → α)) (hm : ∀ f ∈ merge, ∀ a c, f a c ≠ b)
+    (hunit : χ [] = 1)
+    (hmul : ∀ u v, ((products merge u v).map χ).sum = χ u * χ v)
+    (u v : List α) :
+    ((products merge u v).map (polynomialExtension b χ)).sum =
+      polynomialExtension b χ u * polynomialExtension b χ v :=
+  polynomialExtension_product_on b χ merge hm (fun _ => True) (by simp) hunit
+    (fun u v _ _ => hmul u v) u v trivial trivial
 
 end PolynomialCharacter
 

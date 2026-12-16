@@ -90,9 +90,9 @@ theorem regularizedWord_shuffle (u v : Word) :
   exact polynomialExtension_product distinguishedLetter dualWord none (by simp)
     dualWord_nil dualWord_shuffle u v
 
-private theorem deleted_encode (j : ℕ) (u : List Block) :
-    deletedValue distinguishedLetter dualWord j (encode u) =
-      deletedValue distinguishedIndex (dualWord ∘ encode) j u := by
+private theorem deleted_encode (χ : Word → Dual) (j : ℕ) (u : List Block) :
+    deletedValue distinguishedLetter χ j (encode u) =
+      deletedValue distinguishedIndex (χ ∘ encode) j u := by
   induction j generalizing u with
   | zero => rfl
   | succ j ih =>
@@ -195,7 +195,7 @@ theorem dualCharacter_distribution_ne_zero : dualCharacter distributionDifferenc
 with a signed letter. -/
 def RegularizationWord (w : Word) : Prop := w = [] ∨ EndsInSign w
 
-private theorem regularizationWord_tail (a : Letter) (w : Word)
+theorem regularizationWord_tail (a : Letter) (w : Word)
     (h : RegularizationWord (a :: w)) : RegularizationWord w := by
   rcases h with he | he
   · contradiction
@@ -203,8 +203,8 @@ private theorem regularizationWord_tail (a : Letter) (w : Word)
     | last => exact Or.inl rfl
     | cons _ ht => exact Or.inr ht
 
-private theorem regularizationWord_single_shuffle (w : Word) (hw : RegularizationWord w)
-    (t : Word) (ht : t ∈ shuffle [distinguishedLetter] w) : RegularizationWord t := by
+theorem regularizationWord_single_shuffle (w : Word) (hw : RegularizationWord w)
+    (t : Word) (ht : t ∈ shuffle [Letter.sign false] w) : RegularizationWord t := by
   induction w generalizing t with
   | nil =>
     simp [products_nil_right] at ht
@@ -221,14 +221,61 @@ private theorem regularizationWord_single_shuffle (w : Word) (hw : Regularizatio
         omega
       · exact Or.inr (.cons _ he)
 
-private theorem merge_ne_distinguished (f : Block → Block → Block) (hf : f ∈ some mergeBlock)
-    (a c : Block) : f a c ≠ distinguishedIndex := by
+theorem merge_ne_distinguished (f : Block → Block → Block) (hf : f ∈ some mergeBlock)
+    (a c : Block) : f a c ≠ (0, false) := by
   have he : mergeBlock = f := by simpa using hf
   subst f
   intro he
   have hn := congrArg Prod.fst he
   change a.1 + c.1 + 1 = 0 at hn
   omega
+
+/-- Two shuffle polynomial characters on the regularization domain agree if they
+agree on the unit, the parameter and all admissible words. -/
+theorem shufflePolynomialCharacter_unique (F G : Word → Dual[X])
+    (hunit : F [] = G [])
+    (hparameter : F [distinguishedLetter] = G [distinguishedLetter])
+    (hadmissible : ∀ w, AdmissibleWord w → F w = G w)
+    (hF : ∀ u v, RegularizationWord u → RegularizationWord v →
+      ((shuffle u v).map F).sum = F u * F v)
+    (hG : ∀ u v, RegularizationWord u → RegularizationWord v →
+      ((shuffle u v).map G).sum = G u * G v)
+    (w : Word) (hw : RegularizationWord w) : F w = G w := by
+  let : IsAddTorsionFree Dual[X] := .of_module_rat _
+  apply multiplicativeExtension_unique distinguishedLetter none (by simp) RegularizationWord
+    (regularizationWord_tail _) regularizationWord_single_shuffle F G
+    (fun u hu => hF _ u (Or.inr (.last _)) hu)
+    (fun u hu => hG _ u (Or.inr (.last _)) hu) hparameter _ w hw
+  intro u hu hzero
+  cases u with
+  | nil => exact hunit
+  | cons a u =>
+    have hne : a ≠ distinguishedLetter := by
+      intro he
+      simp [leadingCopies, he] at hzero
+    exact hadmissible _ ⟨hu.resolve_left (by simp), by simpa using hne⟩
+
+/-- Two stuffle polynomial characters agree if they agree on the unit, the parameter
+and all admissible sequences. -/
+theorem stufflePolynomialCharacter_unique (F G : List Block → Dual[X])
+    (hunit : F [] = G [])
+    (hparameter : F [distinguishedIndex] = G [distinguishedIndex])
+    (hadmissible : ∀ u, AdmissibleBlocks u → F u = G u)
+    (hF : ∀ u v, ((stuffle u v).map F).sum = F u * F v)
+    (hG : ∀ u v, ((stuffle u v).map G).sum = G u * G v)
+    (u : List Block) : F u = G u := by
+  let : IsAddTorsionFree Dual[X] := .of_module_rat _
+  apply multiplicativeExtension_unique distinguishedIndex (some mergeBlock) merge_ne_distinguished
+    (fun _ => True) (by simp) (by simp) F G
+    (fun u _ => hF _ u) (fun u _ => hG _ u) hparameter _ u trivial
+  intro w _ hzero
+  cases w with
+  | nil => exact hunit
+  | cons a w =>
+    have hne : a ≠ distinguishedIndex := by
+      intro he
+      simp [leadingCopies, he] at hzero
+    exact hadmissible _ hne
 
 /-- The shuffle extension is forced on its entire domain by its original values and
 the indeterminate assigned to the divergent singleton. -/
@@ -238,21 +285,11 @@ theorem regularizedWord_shuffle_unique (G : Word → Dual[X])
     (hG_product : ∀ u v, RegularizationWord u → RegularizationWord v →
       ((shuffle u v).map G).sum = G u * G v)
     (w : Word) (hw : RegularizationWord w) : G w = regularizedWord w := by
-  let : IsAddTorsionFree Dual[X] := .of_module_rat _
-  apply multiplicativeExtension_unique distinguishedLetter none (by simp) RegularizationWord
-    (regularizationWord_tail _) regularizationWord_single_shuffle G regularizedWord
-    (fun u hu => hG_product _ u (Or.inr (.last _)) hu)
-    (fun u _ => regularizedWord_shuffle _ u)
-    (hG_parameter.trans regularizedWord_parameter.symm) _ w hw
-  intro u hu hzero
-  cases u with
-  | nil => simpa [regularizedWord] using hG_unit
-  | cons a u =>
-    have hne : a ≠ distinguishedLetter := by
-      intro he
-      simp [leadingCopies, he] at hzero
-    have ha : AdmissibleWord (a :: u) := ⟨hu.resolve_left (by simp), by simpa using hne⟩
-    rw [hG_admissible _ ha, regularizedWord_admissible _ ha]
+  exact shufflePolynomialCharacter_unique G regularizedWord
+    (by simpa [regularizedWord] using hG_unit)
+    (hG_parameter.trans regularizedWord_parameter.symm)
+    (fun u hu => (hG_admissible u hu).trans (regularizedWord_admissible u hu).symm)
+    hG_product (fun u v _ _ => regularizedWord_shuffle u v) w hw
 
 /-- The stuffle extension is forced on the signed block sequences by the same data. -/
 theorem regularizedWord_stuffle_unique (G : List Block → Dual[X])
@@ -260,41 +297,38 @@ theorem regularizedWord_stuffle_unique (G : List Block → Dual[X])
     (hG_admissible : ∀ u, AdmissibleBlocks u → G u = C (dualWord (encode u)))
     (hG_product : ∀ u v, ((stuffle u v).map G).sum = G u * G v)
     (u : List Block) : G u = regularizedWord (encode u) := by
-  let : IsAddTorsionFree Dual[X] := .of_module_rat _
-  apply multiplicativeExtension_unique distinguishedIndex (some mergeBlock) merge_ne_distinguished
-    (fun _ => True) (by simp) (by simp) G (regularizedWord ∘ encode)
-    (fun u _ => hG_product _ u)
-    (fun u _ => regularizedWord_stuffle _ u)
-    (hG_parameter.trans regularizedWord_parameter.symm) _ u trivial
-  intro u _ hzero
-  cases u with
-  | nil => simpa [regularizedWord, encodeFrom] using hG_unit
-  | cons a u =>
-    have hne : a ≠ distinguishedIndex := by
-      intro he
-      simp [leadingCopies, he] at hzero
-    have ha : AdmissibleBlocks (a :: u) := hne
-    exact (hG_admissible _ ha).trans
-      (regularizedWord_admissible _ ((admissible_encode_iff _).mpr ha)).symm
+  exact stufflePolynomialCharacter_unique G (regularizedWord ∘ encode)
+    (by simpa [regularizedWord, encodeFrom] using hG_unit)
+    (hG_parameter.trans regularizedWord_parameter.symm)
+    (fun v hv => (hG_admissible v hv).trans
+      (regularizedWord_admissible _ ((admissible_encode_iff _).mpr hv)).symm)
+    hG_product regularizedWord_stuffle u
 
 /-- The formal power series for exp(T*u), with T the polynomial indeterminate
 and u the power-series indeterminate. -/
 noncomputable def parameterExponential : PowerSeries Dual[X] :=
   PowerSeries.rescale X (PowerSeries.exp Dual[X])
 
-/-- The operator acting on the polynomial coefficients is the identity for this
-character and satisfies the defining exponential-series equation of Zhao. -/
-theorem zhao_identity_operator :
+/-- A zero correction exponent makes the identity operator satisfy Zhao's
+defining exponential-series equation. -/
+theorem identityOperator_of_zeroCorrection (A : PowerSeries Dual) (hA : A = 0) :
     (PowerSeries.mk fun n => (LinearMap.id : Dual[X] →ₗ[Dual] Dual[X])
       (PowerSeries.coeff n parameterExponential)) =
-        PowerSeries.subst (PowerSeries.map C zhaoCorrection) (PowerSeries.exp Dual[X]) *
+        PowerSeries.subst (PowerSeries.map C A) (PowerSeries.exp Dual[X]) *
           parameterExponential := by
-  rw [zhaoCorrection_eq_zero, map_zero, PowerSeries.subst_zero_eq_C_constantCoeff,
+  rw [hA, map_zero, PowerSeries.subst_zero_eq_C_constantCoeff,
     PowerSeries.constantCoeff_exp]
   simp
   apply PowerSeries.ext
   intro n
   simp
+
+theorem zhao_identity_operator :
+    (PowerSeries.mk fun n => (LinearMap.id : Dual[X] →ₗ[Dual] Dual[X])
+      (PowerSeries.coeff n parameterExponential)) =
+        PowerSeries.subst (PowerSeries.map C zhaoCorrection) (PowerSeries.exp Dual[X]) *
+          parameterExponential :=
+  identityOperator_of_zeroCorrection _ zhaoCorrection_eq_zero
 
 /-- The two canonical polynomial regularizations of the dual-number character
 coincide, and the character separates the distribution difference. -/
@@ -308,5 +342,95 @@ theorem zhao_regularized_witness :
   ⟨regularizedWord, regularizedWord ∘ encode, regularizedWord_shuffle, regularizedWord_stuffle,
     regularizedWord_admissible, fun _ => rfl, by simp [regularizedWord],
     regularizedWord_parameter, zhaoCorrection_eq_zero, dualCharacter_distribution_ne_zero⟩
+
+/-- The unit has value one and each nonempty word has the value of the functional
+times the square-zero variable. -/
+noncomputable def dualFunctionalValue (ℓ : WordSpace →ₗ[ℚ] ℚ) (w : Word) : Dual :=
+  if w = [] then 1 else TrivSqZeroExt.inr (ℓ (basis w))
+
+private theorem dualFunctionalValue_product {α : Type*}
+    (ℓ : WordSpace →ₗ[ℚ] ℚ) (word : List α → Word)
+    (unit_word : word [] = []) (nonempty_word : ∀ u, u ≠ [] → word u ≠ [])
+    (merge : Option (α → α → α)) (u v : List α)
+    (h : u ≠ [] → v ≠ [] → ℓ (wordSum ((products merge u v).map word)) = 0) :
+    ((products merge u v).map (dualFunctionalValue ℓ ∘ word)).sum =
+      dualFunctionalValue ℓ (word u) * dualFunctionalValue ℓ (word v) := by
+  by_cases hu : u = []
+  · subst u
+    simp [products.eq_1, dualFunctionalValue, unit_word]
+  by_cases hv : v = []
+  · subst v
+    cases u <;> simp [products_nil_right, products.eq_1, dualFunctionalValue, unit_word]
+  rw [dualFunctionalValue, ite_eq_right (nonempty_word _ hu),
+    dualFunctionalValue, ite_eq_right (nonempty_word _ hv), TrivSqZeroExt.inr_mul_inr]
+  have hs : ((products merge u v).map (dualFunctionalValue ℓ ∘ word)).sum =
+      TrivSqZeroExt.inr (ℓ (wordSum ((products merge u v).map word))) := by
+    simp only [wordSum, map_list_sum, List.map_map]
+    change _ = (TrivSqZeroExt.inrHom ℚ ℚ)
+      ((List.map (ℓ ∘ basis ∘ word) (products merge u v)).sum)
+    rw [map_list_sum, List.map_map]
+    congr 1
+    apply List.map_congr_left
+    intro t ht
+    have htne : t ≠ [] := fun he => empty_not_mem_products merge _ _ hu (he ▸ ht)
+    simp [dualFunctionalValue, nonempty_word _ htne]
+  rw [hs, h hu hv]
+  rfl
+
+/-- Polynomial regularization for an arbitrary functional as in Lemma 2 of the
+manuscript. The two polynomial extensions agree and the exponent of the correction
+series vanishes. -/
+theorem dualFunctional_regularization (ℓ : WordSpace →ₗ[ℚ] ℚ)
+    (hdepth : ∀ n s, ℓ (basis (encode [(n, s)])) = 0)
+    (hshuffle : ∀ u v, RegularizationWord u → RegularizationWord v →
+      u ≠ [] → v ≠ [] → ℓ (wordSum (shuffle u v)) = 0)
+    (hstuffle : ∀ u v : List Block, u ≠ [] → v ≠ [] →
+      ℓ (wordSum ((stuffle u v).map encode)) = 0) :
+    ∃ (F : Word → Dual[X]) (G : List Block → Dual[X]),
+      (∀ u v, RegularizationWord u → RegularizationWord v →
+        ((shuffle u v).map F).sum = F u * F v) ∧
+      (∀ u v, ((stuffle u v).map G).sum = G u * G v) ∧
+      (∀ w, AdmissibleWord w → F w = C (dualFunctionalValue ℓ w)) ∧
+      (∀ u, G u = F (encode u)) ∧ F [] = 1 ∧ F [distinguishedLetter] = X ∧
+      (PowerSeries.mk fun n => if 2 ≤ n then
+        algebraMap ℚ Dual (((-1 : ℚ) ^ n) / n) *
+          dualFunctionalValue ℓ (encode [(n - 1, false)]) else 0) = 0 := by
+  let χ := dualFunctionalValue ℓ
+  let F := polynomialExtension distinguishedLetter χ
+  let G := polynomialExtension distinguishedIndex (χ ∘ encode)
+  let : IsAddTorsionFree Dual := .of_module_rat _
+  have hunit : χ [] = 1 := by simp [χ, dualFunctionalValue]
+  have hχdepth (n : ℕ) (s : Bool) : χ (encode [(n, s)]) = 0 := by
+    have hne := (encode_ne_nil false [(n, s)]).mpr (by simp)
+    simp [χ, dualFunctionalValue, hne, hdepth]
+  refine ⟨F, G, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro u v hu hv
+    apply polynomialExtension_product_on distinguishedLetter χ none (by simp)
+      RegularizationWord regularizationWord_tail hunit _ u v hu hv
+    intro a b ha hb
+    exact dualFunctionalValue_product ℓ id rfl (fun _ h => h) none a b
+      (by simpa [shuffle] using hshuffle a b ha hb)
+  · exact polynomialExtension_product distinguishedIndex (χ ∘ encode) (some mergeBlock)
+      merge_ne_distinguished hunit (fun u v =>
+        dualFunctionalValue_product ℓ encode rfl (fun _ => (encode_ne_nil false _).mpr)
+          (some mergeBlock) u v (hstuffle u v))
+  · intro w hw
+    cases w with
+    | nil => simp [F, χ]
+    | cons a w =>
+      apply polynomialExtension_of_head_ne
+      intro he
+      exact hw.2 (by simp [he])
+  · intro u
+    apply Polynomial.ext
+    intro j
+    simp [F, G, deleted_encode]
+  · simp [F, hunit]
+  · exact polynomialExtension_parameter _ _ hunit (hχdepth 0 false)
+  · apply PowerSeries.ext
+    intro n
+    simp only [PowerSeries.coeff_mk, map_zero]
+    change (if 2 ≤ n then _ * χ (encode [(n - 1, false)]) else 0) = 0
+    simp [hχdepth]
 
 end Zlobin2

@@ -48,6 +48,9 @@ Bl\"umlein, Broadhurst and Vermaseren found a deficit of one without doubling
 We also disprove the level-two clause of Zhao's published completeness
 conjecture \cite[Conjecture~6.1]{Zhao2010} by separating a weight-eleven duality
 identity from his standard relations, which include regularized distribution.
+
+Lean~4.34.1 checks the formal proofs of both counterexamples and the BBV
+dimension comparison through weight eight.
 \end{abstract}
 
 \maketitle
@@ -166,7 +169,7 @@ contains this word with coefficient \(i!j!\). Indeed, its initial run of \(b\)'s
 
 Thus in each weight the expressions give a triangular change from the word basis, ordered by the sum of the two run lengths, with nonzero diagonal. Multiplication by either shuffle variable adds one to the corresponding shuffle exponent. This identifies \(H\) with a polynomial algebra over \(H^0\) in \(b,x_0\), for the shuffle product. All generators of \(\J\) lie in \(H^0\). In the polynomial algebra their ideal consists of polynomials with coefficients in \(\J_0\). Taking the constant term in \(b,x_0\) proves the contraction. Restricting to \(H^1\) gives the shuffle polynomial extension in \(b\) alone, using the same basis with \(j=0\).
 
-For stuffle use \(b^{*i}*v\). In signed list notation, a leading \(b\) is a positive index of exponent one. Every merge has exponent at least two. To have \(i\) leading \(b\)'s, all \(i\) singleton inputs must occur before the first index of \(v\), since that index is different from \(b\) when \(v\ne1\). The coefficient of \(b^iv\) is therefore \(i!\), and every other output has a shorter leading run. The same triangular argument proves that \((H^1,*)\) is a polynomial extension of \((H^0,*)\) in \(b\).
+For stuffle use \(b^{*i}*v\). In signed list notation, \(b\) is a positive index of exponent one, and every merge has exponent at least two. Inserting a singleton \(b\) into a word with \(k\) initial copies of \(b\) gives \(k+1\) copies of the prepended word. All other terms have at most \(k\) initial copies. Starting with an admissible or empty \(v\) and iterating, the coefficient of \(b^iv\) is \(i!\), and every other term has a shorter initial run. The same triangular argument proves that \((H^1,*)\) is a polynomial extension of \((H^0,*)\) in \(b\).
 \end{proof}
 
 Since \(Z\) is a shuffle homomorphism on \(H^0\) and kills both families, the lemma gives \(\J\cap H^0\subseteq\ker Z\). A polynomial relation among numerical values can be expanded by shuffle into a linear combination of words in \(H^0\). This is the formulation of Zlobin's conjecture used here. It asserts the equality \(\ker Z=\J\cap H^0\).
@@ -457,13 +460,14 @@ Closure now applies to both brackets in \eqref{eq:zhao-F}. Depth adds under each
 
 \subsection{Cancellation of the distribution difference}
 
-The maps \(p,i\) preserve the Ihara brackets. For \(p\), one has \(p\tau=p\), so application to \(\partial_S(b)\) or \(\partial_S(c)\) gives \([y,p(S)]\). For \(i\), application to \(\partial_S(c)\) gives zero and application to \(\partial_S(b)\) gives \([y,i(S)]\). Both derivations kill the zero letter and its image. The rules on letters extend by the Leibniz rule.
+For \(\rho=p,i\), one has \(\rho\partial_S=\partial_{\rho(S)}\rho\). To see this, check the letters and use the Leibniz rule. Both sides vanish on \(a\) and agree on \(b\), with value \([y,\rho(S)]\). On \(c\), the two sides give \([y,p(S)]\) for \(p\), since \(p\tau=p\), and zero for \(i\), since \(i(c)=0\). As \(\rho\) also preserves concatenation, it preserves the Ihara bracket.
 
-In the cubic, \(i(G)=8A\), as only the first two commutators survive. For \(p(G)\), terms containing two \(a\)'s contribute \(4(8-6)[x,[x,y]]\), and those containing one \(a\) contribute \(2(8+1-5)[[x,y],y]\). The terms with \([c,b]\) vanish. Therefore \(p(G)=i(G)=8A\). For a homogeneous binary \(Q\) of degree \(n\),
+In the notation \(A=U+V\) of \eqref{eq:polynomials}, the two projections of the cubic are
 \[
- p(\widetilde Q)=2^n Q,\qquad i(\widetilde Q)=Q .
+ i(G)=8A,\qquad
+ p(G)=4(8-6)U+2(8+1-5)V=8A.
 \]
-Using the homomorphism property for brackets gives
+Only the first two commutators survive under \(i\). Under \(p\) the terms with \([c,b]\) vanish, and the factors \(4\) and \(2\) come from the terms with two and one copies of \(a\), respectively. Also \(p(\widetilde Q)=2^nQ\) and \(i(\widetilde Q)=Q\) for any homogeneous binary \(Q\) of degree \(n\), since \(p\) maps both \(a\) and \(b+c\) to twice the corresponding binary letter and \(i\) maps each to the corresponding binary letter. By bracket preservation and bilinearity,
 \[
  (p-i)M_{11}=8(2^8-1)C_{11}=2040C_{11},\qquad
  (p-i)\widetilde C_{11}=(2^{11}-1)C_{11}=2047C_{11}.
@@ -478,7 +482,7 @@ The coefficient needed for \(u\) is
 \begin{equation}\label{eq:xyxy}
  \coeff{P}{xyxy^5}=4.
 \end{equation}
-Only the one-\(x\) parts of \(A,B\) can contribute. Set \(E_0=x\) and \(E_{j+1}=[E_j,y]\). In \eqref{eq:polynomials} the one-\(x\) parts are \(E_2\) and \(2E_4\), respectively. The commutator term of \(P\) contributes zero, since the first three letters of the target already contain two \(x\)'s. In \(\partial_{E_j}(E_k)\) for \((j,k)=(4,2),(2,4)\), a term of \(E_k\) starting with \(y\) can yield a word starting with \(x\) only by differentiating that leading \(y\). This puts a block \([y,E_j]\) with just one \(x\) in the first \(j+2\) positions. Thus only the term \(xy^k\) of \(E_k\) can contribute. In it the first \(y\) can be replaced by a block beginning \(yx\), with coefficient \(1+j\) from \([y,E_j]=yE_j-E_jy\). The second \(y\) can be replaced by a block beginning \(x\), with coefficient \(-1\). These coefficients follow from \(\coeff{E_j}{xy^j}=1\) and \(\coeff{E_j}{yxy^{j-1}}=-j\) in the binomial expansion of \(E_j\). Differentiating any later \(y\) leaves the third letter equal to \(y\). This gives \(2(4-2)=4\) in \eqref{eq:xyxy}.
+Only the one-\(x\) parts of \(A,B\) can contribute. Write \(E_j=[E_{j-1},y]\) with \(E_0=x\). The one-\(x\) parts are \(E_2\) and \(2E_4\). The commutator term gives zero, since the first factor has length at least three and contains only one \(x\), while the target starts with \(xyx\). In \(\partial_{E_j}(E_k)\), for \((j,k)=(4,2),(2,4)\), a term beginning with \(y\) could start with \(x\) after differentiation only by replacing its initial \(y\). This would give at most one \(x\) in the first \(j+2\) letters. Thus only \(xy^k\) can contribute. Its first two \(y\)'s are the only possible replacement positions, since a later replacement preserves the prefix \(xyy\). The inserted block is \([y,E_j]=-E_{j+1}\). Its coefficients on \(yxy^{j}\) and \(xy^{j+1}\) are \(j+1\) and \(-1\), respectively, by the binomial expansion of \(E_{j+1}\). The two positions contribute \(j\) in total. Subtracting the two derivation terms gives \(2(4-2)=4\).
 
 In \(M_{11}\) only the part \(G_0=[c,[c,b]]-7[[c,b],b]\) of \(G\) without \(a\) can contribute to \(u\). Since \(\tau\widetilde P=\widetilde P\), on the subalgebra in \(b,c\) the derivation \(\partial_{\widetilde P}\) equals \(T\mapsto[T,\widetilde P]\), by agreement on the generators. This cancels \([\widetilde P,G_0]\) with \(\partial_{\widetilde P}(G_0)\), leaving the coefficient in \(-\partial_{G_0}(\widetilde P)\).
 
@@ -560,7 +564,7 @@ At weight \(n\), the matrix has one column for each admissible word of weight \(
 
 For every unordered admissible pair \(u,v\) of total weight \(n\), with repetition allowed, insert a row for \(T_{u*v}-q_u q_v\). If at least one of \(u,v\) has depth one, insert the analogous row for shuffle. For each admissible \(v\) of weight \(n-1\), insert the word row for \(D(v)\), with zero product columns. In a product row, the first part lists the coefficients of the output words and the second part is the coefficient vector of \(-q_u q_v\) in the lower-variable monomials. The recursions \eqref{eq:shuffle-rec} and \eqref{eq:stuffle-rec} give every word coefficient. The product columns can also be enumerated as the union of the supports of the \(q_u q_v\). In fact every lower-variable monomial splits into one selected variable and a complementary monomial. The lower-weight word images span the complementary weight, since every product in \(C\) can be expanded as a linear combination of words using \eqref{eq:c-stuffle}. Thus the monomial appears in some product support.
 
-Let \(N\) be the number of columns. Every row is a relation on the spanning columns of \(C_n\). We reduce the matrix modulo the Mersenne primes \(2^{61}-1\) and \(2^{31}-1\) \cite[entries 8 and 9]{MersennePrimes}. Over both fields the ranks are equal to the number \(r\) in Table~\ref{tab:ranks}. Rational denominators are invertible in both fields. A nonzero \(r\)-row, \(r\)-column minor after reduction is the reduction of a nonzero rational minor. Hence the rank over \(\Q\) is at least \(r\), and
+Let \(N\) be the number of columns. Every row is a relation on the spanning columns of \(C_n\). For the upper bound, keep only the word columns other than the selected variables of weight \(n\). This block has integer entries, since the lower-weight substitutions occur only in the product columns. Elimination modulo \(2^{31}-1\) gives full column rank \(r\), as listed in Table~\ref{tab:ranks}. The resulting nonzero minor also gives \(r\) independent rows over \(\Q\) in the full matrix. Therefore
 \begin{equation}\label{eq:upper-dim}
  \dim_{\Q} C_n\le N-r .
 \end{equation}
@@ -590,7 +594,7 @@ Let \(N\) be the number of columns. Every row is a relation on the spanning colu
 A matching lower bound requires a model of \emph{all} the equations, including the shuffles omitted from the matrix. The following steps produce and check that model. Appendix~\ref{sec:reproduce} gives additional arithmetic details.
 
 \begin{enumerate}
-\item Choose the free coordinates to be the selected weight-\(n\) word variables and all product columns. In each modular matrix, row reduction gives \(N-r\) free coordinates. Restriction from the nullspace to the chosen coordinates is a bijection, as checked by elimination. Normalize its basis so that each nullspace vector has one chosen coordinate equal to \(1\) and the other chosen coordinates equal to \(0\). The values of a word in these vectors are the residues of its proposed polynomial coefficients.
+\item Reduce the full matrix modulo \(2^{61}-1\) and \(2^{31}-1\) \cite[entries 8 and 9]{MersennePrimes}. The denominators of the lower-weight products are invertible in both fields. Choose the free coordinates to be the selected weight-\(n\) word variables and all product columns. In each field, elimination checks that restriction of the nullspace to these \(N-r\) coordinates is a bijection. Normalize its basis so that each nullspace vector has one chosen coordinate equal to \(1\) and the other chosen coordinates equal to \(0\). The values of a word in these vectors are the residues of its proposed polynomial coefficients.
 
 \item Lift each pair of modular residues to a rational candidate. Combine the two residues by the Chinese remainder theorem, then use Euclidean division to find a fraction with the combined residue. This step only proposes the coefficients of \(q_w\). The next step checks them as rational numbers.
 
@@ -665,7 +669,7 @@ In the coefficient array the value at \(x^5yxy\) is \(4\). The calculation exhau
 
 \subsection{Weight eleven}
 
-Expand \eqref{eq:zhao-F} by concatenation and the three-letter derivation to obtain the \(3^{11}\) coefficients of \(F\). Comparing the two projections term by term gives agreement at all \(2^{11}\) binary words. The pairings on \(u,v\) are \(57316,0\), both by word expansion and by encoding the signed indices in \eqref{eq:six-term}. The recursions \eqref{eq:shuffle-rec} and \eqref{eq:stuffle-rec} give an independent test of the product identities. In each split \(j+(11-j)\) with \(1\le j\le10\), the number of ordered shuffle input pairs is \(3^j3^{11-j}\). For stuffle, each input of weight \(k\) is any word ending in a sign letter, giving \(2\cdot3^{k-1}\) choices. The ten splits therefore give \(1{,}771{,}470\) shuffle pairings and \(787{,}320\) stuffle pairings, all zero. All other total weights give zero by homogeneity.
+Expand \eqref{eq:zhao-F} by concatenation and the three-letter derivation to obtain the \(3^{11}\) coefficients of \(F\). Comparing the two projections term by term gives agreement at all \(2^{11}\) binary words. The pairings on \(u,v\) are \(57316,0\), both by word expansion and by encoding the signed indices in \eqref{eq:six-term}. The recursions \eqref{eq:shuffle-rec} and \eqref{eq:stuffle-rec} give an independent test of the product identities. In each split \(j+(11-j)\) with \(1\le j\le10\), the number of ordered shuffle input pairs is \(3^j3^{11-j}\). For stuffle, each input of weight \(k\) is any word ending in a sign letter, giving \(2\cdot3^{k-1}\) choices. The ten splits therefore give \(1{,}771{,}470\) shuffle pairings and \(787{,}320\) stuffle pairings, all zero. In either check, commutativity also allows the enumeration to use only \(1\le j\le5\). Each pair has a unique ordering by weight because the total weight is odd. All other total weights give zero by homogeneity.
 
 \section{The finite quotient and the Data Mine comparison}\label{sec:reproduce}
 
@@ -684,14 +688,14 @@ Given this residue \(r_0\) and \(M=p_1p_2\), run the Euclidean algorithm on \((M
 
 \subsubsection{The equations before doubling}
 
-The 2002 Lille paper cited by BBV takes the ideal for stuffle in its list alphabet. On \(H^0\), the ideals for the two products agree. Indeed \(a*b-a\shprod b\) lies in the span of the finite differences in \eqref{eq:generators} for \(a,b\in H^0\), by bilinearity and the common unit. If an ideal for either product contains all these differences, multiplication of its elements by that product and subtraction of a finite difference show it is stable under the other product. This proves equality of the two admissible ideals with the mixed generators included. For the full stuffle algebra \(H^1\), Lemma~\ref{lem:contraction} gives the polynomial extension in \(b\); taking its constant term gives the same contraction argument as for shuffle. Thus the two full constructions give the same ideal of admissible relations \cite[Theorem~3.3, eq.~(11) and \S3.4]{Lille2002}.
+The 2002 Lille paper cited by BBV takes the ideal for stuffle in its list alphabet. For \(u,v\in H^0\), the difference \(u*v-u\shprod v\) lies in the span of the finite generators in \eqref{eq:generators}, by bilinearity and the common unit. An ideal containing those generators for either product is therefore closed under the other product on \(H^0\). The two ideals generated by the finite and mixed comparisons inside \(H^0\) coincide. In the full stuffle algebra \(H^1\), Lemma~\ref{lem:contraction} identifies the extension with a polynomial algebra in \(b\). Taking its constant term recovers the admissible ideal. Thus the full shuffle and stuffle ideals have the same contraction to \(H^0\) \cite[Theorem~3.3, eq.~(11) and \S3.4]{Lille2002}.
 
 BBV use \(dt/(1+t)\) for the negative letter in their iterated integrals \cite[eqs.~(2.3)--(2.4), arXiv v2 PDF pp.~4--5]{BBV}. Our negative letter has form \(-dt/(1+t)\). For an admissible integral word \(w\) with \(k\) negative letters, the values at \(1\) satisfy
 \[
  H_{\rm BBV}(w)=(-1)^k Z(w).
 \]
 The same sign conversion holds for every word of \(H^1\) when the integrals are stopped at \(0<t<1\). This allows the mixed comparison to be converted before the divergent terms cancel, as in Appendix~\ref{sec:evaluation}.
-Their solver converts these integral words to strict sums, with summation indices strictly decreasing, before applying stuffle, then converts back. With both doubling loops removed, inspection of the driver shows three equation families. It enumerates all stuffles of admissible inputs and finite shuffles with a depth-one input. When the single divergent letter occurs in a shuffle, the solver calculates the product by stuffle. The difference is \(D(v)\) up to the overall choice of sign. The weight-eight counts \(4{,}230\), \(1{,}931\) and \(972\) are the three equation counts of Table~\ref{tab:ranks} \cite[arXiv v2 PDF pp.~5, 26, 29--30 and 32]{BBV}, \cite[driver lines 105--276 and solver lines 111--185]{BBVcode}.
+Their solver converts these integral words to strict sums, with summation indices strictly decreasing, before applying stuffle, then converts back. With both doubling loops removed, the driver enumerates all stuffles of admissible inputs and finite shuffles with a depth-one input. When the single divergent letter occurs in a shuffle, the solver calculates the product by stuffle. The difference is \(D(v)\) up to the overall choice of sign. We traced the input pairs and the equations before elimination and checked each word coefficient after sign conversion. The three families have \(4{,}230\), \(1{,}931\) and \(972\) equations, as in Table~\ref{tab:ranks}. The traced run gives the same master expression as the untraced run \cite[arXiv v2 PDF pp.~5, 26, 29--30 and 32]{BBV}, \cite[driver lines 105--276 and solver lines 111--185]{BBVcode}.
 
 \subsubsection{Isolating the one doubling equation}
 
@@ -714,7 +718,7 @@ Thus the single equation eliminates that coordinate.
 We also ran the public driver with only the \((6,2)\) equation retained. We filtered the ordinary doubling loop to keep the single word \((0,0,0,0,0,1,0,1)\) and deleted the generalized doubling loop. In each output, the first expression for \texttt{FF} lists the reductions. After removing whitespace, that expression, containing all \(2{,}916\) reductions, is identical for the filtered run, the unfiltered run and the published log. The separate comparison against the rational model translates signs to the series convention of \eqref{eq:encoding} and checks each polynomial coefficient with exact fractions \cite[driver lines 277--346, solver lines 190--209 and the weight-eight log]{BBVcode}.
 
 \section*{AI assistance}
-OpenAI Codex was used for literature searches, for developing and checking the mathematical arguments, for drafting and editing the manuscript, and for formalizing the weight-eight counterexample in Lean.
+OpenAI Codex was used for literature searches, for developing and checking the mathematical arguments, for drafting and editing the manuscript, and for developing the Lean formalization of the results.
 
 \begin{thebibliography}{99}
 

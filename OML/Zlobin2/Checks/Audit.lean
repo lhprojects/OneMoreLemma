@@ -1,6 +1,36 @@
-import OML.Zlobin2
-
-#print axioms Zlobin2.weightEight_counterexample
-#print axioms Zlobin2.zlobin_conjecture_two_false
-#print axioms Zlobin2.evaluation_kernel_ne_ideal
-#print axioms Zlobin2.zhao_distribution_counterexample
+import OML.Zlobin2.ZhaoNumericalComparison
+import OML.Zlobin2.BBVDimensions
+import OML.Zlobin2.BBVReductions
+import OML.Zlobin2.BBVSigns
+import OML.Zlobin2.FORMTrace
+import OML.Zlobin2.IharaPrimitiveExamples
+#print axioms Zlobin2.weightEight_counterexample_for_outerEvaluation
+#print axioms Zlobin2.ShuffleAlgebra.regularizationPolynomialEquiv
+#print axioms Zlobin2.StuffleAlgebra.fullComparisonIdeals_contracted_eq
+#print axioms Zlobin2.dualFunctional_regularization
+#print axioms Zlobin2.numericalZhaoComparison
+#print axioms Zlobin2.numericalZhaoDistribution
+#print axioms Zlobin2.zhaoPreprint_numerical_counterexample
+#print axioms Zlobin2.zhaoStandard_numerical_counterexample
+#print axioms Zlobin2.bbvRestrictionEquiv
+#print axioms Zlobin2.bbvFullDimensions
+#print axioms Zlobin2.bbvLowerDistributionVanishing
+#print axioms Zlobin2.bbvWeightEightDistribution
+#print axioms Zlobin2.bbvWeightEightAfterDistribution
+#print axioms Zlobin2.bbvWeightEightProductDimension
+#print axioms Zlobin2.bbvWeightEightDistributionAndProductDimensions
+#print axioms Zlobin2.bbvPublished_reduction_in_quotient
+#print axioms Zlobin2.formTrace_family_counts
+#print axioms Zlobin2.formTrace_input_coverage
+#print axioms Zlobin2.formTrace_row_coefficient
+#print axioms Zlobin2.separator_primitive_shuffle
+#print axioms Zlobin2.separator_primitive_harmonic
+#print axioms Zlobin2.cubicCorrected_primitive
+#print axioms Zlobin2.weightEleven_primitive_harmonic
+#check Zlobin2.weightEight_counterexample_for_outerEvaluation
+#check Zlobin2.zhaoPreprint_numerical_counterexample
+#check Zlobin2.zhaoStandard_numerical_counterexample
+#check Zlobin2.bbvWeightEightDistributionAndProductDimensions
+#check Zlobin2.formTrace_family_counts
+#check Zlobin2.formTrace_input_coverage
+#check Zlobin2.formTrace_row_coefficient

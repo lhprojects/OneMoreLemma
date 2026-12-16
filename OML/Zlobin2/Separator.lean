@@ -137,6 +137,29 @@ termination_by blockWeight u
 decreasing_by
   all_goals (simp_all only [blockWeight, List.map_cons, List.sum_cons]; omega)
 
+theorem blockWeight_of_mem_compositions {n : ℕ} {u : List ℕ} (h : u ∈ compositions n) :
+    blockWeight u = n := by
+  induction n generalizing u with
+  | zero =>
+    have he : u = [] := by simpa [compositions] using h
+    simp [he, blockWeight]
+  | succ n ih =>
+    rw [compositions] at h
+    rcases List.mem_append.mp h with h | h
+    · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp h
+      have hw := ih hv
+      change 0 + 1 + blockWeight v = n + 1
+      omega
+    · obtain ⟨v, hv, he⟩ := List.mem_filterMap.mp h
+      cases v with
+      | nil => simp [increaseHead] at he
+      | cons a v =>
+        cases he
+        have hw := ih hv
+        change a + 1 + blockWeight v = n at hw
+        change a + 1 + 1 + blockWeight v = n + 1
+        omega
+
 def coefficientSum (ws : List BinaryWord) : ℤ := (ws.map coefficient).sum
 
 private def checkSum (coeffs : CoefficientTree) (ws : List BinaryWord) : ℤ :=

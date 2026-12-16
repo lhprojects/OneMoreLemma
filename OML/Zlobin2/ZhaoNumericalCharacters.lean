@@ -317,23 +317,23 @@ noncomputable def standardNumericalSpecialization (h : NumericalZhaoComparison)
 
 theorem standardNumericalSpecialization_not_injective (h : NumericalZhaoComparison)
     (hd : NumericalZhaoDistribution)
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     ¬ Function.Injective (standardNumericalSpecialization h hd) := by
   let r : ShuffleAlgebra.admissibleAlgebra :=
     ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩
   intro hInj
   have hr : standardNumericalSpecialization h hd (zhaoStandardModelClass r) = 0 :=
     outerWordEvaluation_dualityDifference_eq_zero
-  exact dualityDifference_class_ne_zero_of_checks hs ht
+  exact dualityDifference_class_ne_zero_of_vanishing hs ht
     (hInj (by simpa only [map_zero] using hr))
 
 /-- The complex specialization of the standard-model quotient inherits the
 nonzero kernel element of its real specialization. -/
 theorem standardComplexSpecialization_not_injective (h : NumericalZhaoComparison)
     (hd : NumericalZhaoDistribution)
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     ¬ Function.Injective ((IsScalarTower.toAlgHom ℚ ℝ ℂ).comp
       (standardNumericalSpecialization h hd)) := by
   intro hInj

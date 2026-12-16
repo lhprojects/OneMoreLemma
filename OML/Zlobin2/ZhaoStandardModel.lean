@@ -35,9 +35,18 @@ private theorem weightElevenCharacterWord_sum (ws : List Word) (h : [] ∉ ws) :
       Int.cast_add]
     apply TrivSqZeroExt.ext <;> simp
 
-/-- The shuffle character identity follows from the five integer shuffle checks. -/
+/-- The weight-eleven separator vanishes on products of nonempty shuffle words. -/
+def WeightElevenShuffleVanishing : Prop :=
+  ∀ (u v : Word), u ≠ [] → v ≠ [] → ((shuffle u v).map weightElevenCoefficient).sum = 0
+
+/-- The harmonic projection vanishes on products of nonempty signed block words. -/
+def WeightElevenStuffleVanishing : Prop :=
+  ∀ (u v : List Block), u ≠ [] → v ≠ [] →
+    (((stuffle u v).map encode).map weightElevenCoefficient).sum = 0
+
+/-- The shuffle character identity follows from vanishing on nonempty shuffle products. -/
 theorem weightElevenCharacterWord_shuffle
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hcheck : WeightElevenShuffleVanishing)
     (u v : Word) :
     ((shuffle u v).map weightElevenCharacterWord).sum =
       weightElevenCharacterWord u * weightElevenCharacterWord v := by
@@ -50,12 +59,12 @@ theorem weightElevenCharacterWord_shuffle
   rw [weightElevenCharacterWord_nonempty u hu, weightElevenCharacterWord_nonempty v hv,
     TrivSqZeroExt.inr_mul_inr,
     weightElevenCharacterWord_sum _ (empty_not_mem_products none _ _ hu),
-    weightEleven_shuffle_of_short_checks hcheck u v hu hv]
+    hcheck u v hu hv]
   simp
 
-/-- The stuffle character identity follows from the five integer stuffle checks. -/
+/-- The stuffle character identity follows from vanishing on nonempty stuffle products. -/
 theorem weightElevenCharacterWord_stuffle
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hcheck : WeightElevenStuffleVanishing)
     (u v : List Block) :
     ((stuffle u v).map (weightElevenCharacterWord ∘ encode)).sum =
       weightElevenCharacterWord (encode u) * weightElevenCharacterWord (encode v) := by
@@ -73,7 +82,7 @@ theorem weightElevenCharacterWord_stuffle
   rw [weightElevenCharacterWord_nonempty _ ((encode_ne_nil false u).mpr hu),
     weightElevenCharacterWord_nonempty _ ((encode_ne_nil false v).mpr hv),
     TrivSqZeroExt.inr_mul_inr, ← List.map_map, weightElevenCharacterWord_sum _ hm,
-    weightEleven_stuffle_of_short_checks hcheck u v hu hv]
+    hcheck u v hu hv]
   simp
 
 private theorem weightElevenCharacter_wordSum (ws : List Word) :
@@ -82,7 +91,7 @@ private theorem weightElevenCharacter_wordSum (ws : List Word) :
   rfl
 
 private theorem weightElevenCharacter_shuffleProduct
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hcheck : WeightElevenShuffleVanishing)
     (p q : WordSpace) :
     weightElevenCharacter (shuffleProduct p q) = weightElevenCharacter p * weightElevenCharacter q := by
   have hs (w : Word) (c : ℚ) : Finsupp.single w c = c • basis w := by
@@ -105,14 +114,14 @@ private theorem weightElevenCharacter_shuffleProduct
 open scoped ShuffleAlgebra in
 /-- The ordinary shuffle character extends multiplicatively to the whole word algebra. -/
 noncomputable def weightElevenShuffleHom
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true) :
+    (hcheck : WeightElevenShuffleVanishing) :
     WordSpace →ₐ[ℚ] Dual :=
   AlgHom.ofLinearMap weightElevenCharacter weightElevenCharacterWord_nil
     (weightElevenCharacter_shuffleProduct hcheck)
 
 theorem weightElevenCharacter_comparison
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing)
     (u v : List Block) : weightElevenCharacter (comparison u v) = 0 := by
   rw [comparison, map_sub, weightElevenCharacter_wordSum, weightElevenCharacter_wordSum,
     List.map_map, weightElevenCharacterWord_stuffle ht, weightElevenCharacterWord_shuffle hs, sub_self]
@@ -121,8 +130,8 @@ open scoped ShuffleAlgebra in
 /-- The model kills the convergent and mixed comparisons, including their products
 with arbitrary elements of the full shuffle algebra. -/
 theorem weightElevenCharacter_fullIdeal
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing)
     {p : WordSpace} (hp : p ∈ ShuffleAlgebra.fullIdeal) : weightElevenCharacter p = 0 := by
   have h : ShuffleAlgebra.fullIdeal ≤ RingHom.ker (weightElevenShuffleHom hs).toRingHom := by
     apply Ideal.span_le.mpr
@@ -158,7 +167,7 @@ theorem weightElevenRegularizedWord_encode (u : List Block) :
   simp [weightElevenRegularizedWord, deletedValue_encode_weightEleven]
 
 theorem weightElevenRegularizedWord_shuffle
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hcheck : WeightElevenShuffleVanishing)
     (u v : Word) :
     ((shuffle u v).map weightElevenRegularizedWord).sum =
       weightElevenRegularizedWord u * weightElevenRegularizedWord v := by
@@ -167,7 +176,7 @@ theorem weightElevenRegularizedWord_shuffle
     weightElevenCharacterWord_nil (weightElevenCharacterWord_shuffle hcheck) u v
 
 theorem weightElevenRegularizedWord_stuffle
-    (hcheck : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hcheck : WeightElevenStuffleVanishing)
     (u v : List Block) :
     ((stuffle u v).map (weightElevenRegularizedWord ∘ encode)).sum =
       weightElevenRegularizedWord (encode u) * weightElevenRegularizedWord (encode v) := by
@@ -197,7 +206,7 @@ theorem weightElevenCharacterWord_depth_one (n : ℕ) (s : Bool) :
 
 open scoped ShuffleAlgebra in
 theorem weightElevenShuffleHom_normalized_unique
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
     (g : WordSpace →ₐ[ℚ] Dual)
     (h : ∀ x : ShuffleAlgebra.admissibleAlgebra, g x.val = weightElevenCharacter x.val)
     (hp : g (basis [.sign false]) = 0) (hz : g (basis [.zero]) = 0) :
@@ -257,7 +266,7 @@ noncomputable def zhaoDistributionRelation (w : BinaryWord) : WordSpace :=
 
 open scoped ShuffleAlgebra BigOperators in
 theorem weightElevenCharacter_kills_distribution
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
     (w : BinaryWord) : weightElevenCharacter (zhaoDistributionRelation w) = 0 := by
   let f := weightElevenShuffleHom hs
   have hf (x : WordSpace) : f x = weightElevenCharacter x := rfl
@@ -290,8 +299,8 @@ noncomputable def zhaoNormalizedComparisonIdeal : Ideal WordSpace :=
 
 open scoped ShuffleAlgebra in
 theorem weightElevenCharacter_kills_normalizedComparisonIdeal
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing)
     {p : WordSpace} (hp : p ∈ zhaoNormalizedComparisonIdeal) : weightElevenCharacter p = 0 := by
   have h : zhaoNormalizedComparisonIdeal ≤ RingHom.ker (weightElevenShuffleHom hs).toRingHom := by
     apply sup_le
@@ -313,8 +322,8 @@ theorem weightElevenCharacter_kills_normalizedComparisonIdeal
 open scoped ShuffleAlgebra in
 /-- Factor the witness through the quotient by the normalized comparison ideal. -/
 noncomputable def weightElevenNormalizedComparisonHom
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     WordSpace ⧸ zhaoNormalizedComparisonIdeal →ₐ[ℚ] Dual :=
   Ideal.Quotient.liftₐ zhaoNormalizedComparisonIdeal (weightElevenShuffleHom hs)
     (fun _ hp => weightElevenCharacter_kills_normalizedComparisonIdeal hs ht hp)
@@ -426,18 +435,17 @@ theorem dualityDifference_mem_admissibleSpace : dualityDifference ∈ admissible
 
 open scoped ShuffleAlgebra in
 theorem dualityDifference_outside_normalizedComparisonIdeal
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     dualityDifference ∉ zhaoNormalizedComparisonIdeal := by
   intro h
   exact weightElevenCharacter_difference_ne_zero
     (weightElevenCharacter_kills_normalizedComparisonIdeal hs ht h)
 
-/-- The two regularized characters and their nonzero witness, conditional on
-the finite integer checks for the two products. -/
-theorem weightEleven_regularized_witness_of_checks
-    (hshuffle : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (hstuffle : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+/-- The two regularized characters and their nonzero witness, from the two product vanishing identities. -/
+theorem weightEleven_regularized_witness_of_vanishing
+    (hshuffle : WeightElevenShuffleVanishing)
+    (hstuffle : WeightElevenStuffleVanishing) :
     ∃ (F : Word → Dual[X]) (G : List Block → Dual[X]),
       (∀ u v : Word, ((shuffle u v).map F).sum = F u * F v) ∧
       (∀ u v : List Block, ((stuffle u v).map G).sum = G u * G v) ∧
@@ -449,5 +457,17 @@ theorem weightEleven_regularized_witness_of_checks
     weightElevenRegularizedWord_admissible, fun _ => rfl, by simp [weightElevenRegularizedWord],
     weightElevenRegularizedWord_parameter, weightElevenRegularizationExponent_eq_zero,
     weightElevenCharacter_difference_ne_zero⟩
+
+theorem weightEleven_regularized_witness_of_checks
+    (hshuffle : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (hstuffle : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    ∃ (F : Word → Dual[X]) (G : List Block → Dual[X]),
+      (∀ u v : Word, ((shuffle u v).map F).sum = F u * F v) ∧
+      (∀ u v : List Block, ((stuffle u v).map G).sum = G u * G v) ∧
+      (∀ w, AdmissibleWord w → F w = C (weightElevenCharacterWord w)) ∧
+      (∀ u, G u = F (encode u)) ∧ F [] = 1 ∧ F [.sign false] = X ∧
+      weightElevenRegularizationExponent = 0 ∧ weightElevenCharacter dualityDifference ≠ 0 :=
+  weightEleven_regularized_witness_of_vanishing (weightEleven_shuffle_of_short_checks hshuffle)
+    (weightEleven_stuffle_of_short_checks hstuffle)
 
 end Zlobin2

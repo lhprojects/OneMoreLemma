@@ -362,8 +362,8 @@ open scoped ShuffleAlgebra in
 /-- Zhao's universal factorization property for the dual-number target forces
 noninjectivity of any compatible numerical specialization. -/
 theorem zhaoStandard_not_injective_of_universal
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true)
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing)
     {U : Type*} [CommRing U] [Algebra ℚ U]
     {K : Type*} [CommRing K] [Algebra ℚ K]
     (standard : ShuffleAlgebra.admissibleAlgebra →ₐ[ℚ] U) (numerical : U →ₐ[ℚ] K)
@@ -373,7 +373,7 @@ theorem zhaoStandard_not_injective_of_universal
     (hNumerical : ∀ x : ShuffleAlgebra.admissibleAlgebra,
       numerical (standard x) = realMap (outerWordEvaluation x.val)) : ¬ Function.Injective numerical := by
   let r : ShuffleAlgebra.admissibleAlgebra := ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩
-  obtain ⟨lift, hlift⟩ := hUniversal (weightElevenStandardCharacterOfChecks hs ht)
+  obtain ⟨lift, hlift⟩ := hUniversal (weightElevenStandardCharacterOfVanishing hs ht)
   intro hInj
   have hz : numerical (standard r) = 0 := by
     rw [hNumerical]
@@ -386,16 +386,23 @@ theorem zhaoStandard_not_injective_of_universal
   exact weightElevenCharacter_difference_ne_zero he.symm
 
 open scoped ShuffleAlgebra in
-theorem dualityDifference_class_ne_zero_of_checks
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+theorem dualityDifference_class_ne_zero_of_vanishing
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     zhaoStandardModelClass ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩ ≠ 0 := by
-  let M := ZhaoLevelTwoTarget.ofCharacter (weightElevenStandardCharacterOfChecks hs ht)
+  let M := ZhaoLevelTwoTarget.ofCharacter (weightElevenStandardCharacterOfVanishing hs ht)
   let r : ShuffleAlgebra.admissibleAlgebra := ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩
   intro h
   have hv := M.lift_class r
   change zhaoStandardModelClass r = 0 at h
   rw [h, map_zero] at hv
   exact weightElevenCharacter_difference_ne_zero hv.symm
+
+theorem dualityDifference_class_ne_zero_of_checks
+    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    zhaoStandardModelClass ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩ ≠ 0 :=
+  dualityDifference_class_ne_zero_of_vanishing
+    (weightEleven_shuffle_of_short_checks hs) (weightEleven_stuffle_of_short_checks ht)
 
 end Zlobin2

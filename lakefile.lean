@@ -46,7 +46,12 @@ lean_lib OneMoreLemma
 
 lean_lib Zlobin2 where
   roots := #[`OML.Zlobin2]
-  globs := #[.one `OML.Zlobin2, .submodules `OML.Zlobin2]
+  globs := #[.one `OML.Zlobin2, .one `OML.Zlobin2.Checks.Audit]
+  leanOptions := #[⟨`autoImplicit, true⟩]
+
+lean_lib Zlobin2IntegerReview where
+  roots := #[`OML.Zlobin2.WeightElevenProductChecks]
+  globs := #[.one `OML.Zlobin2.WeightElevenProductChecks]
   leanOptions := #[⟨`autoImplicit, true⟩]
 
 /-- Build the Gamma results with the pinned FourRows dependency configuration. -/

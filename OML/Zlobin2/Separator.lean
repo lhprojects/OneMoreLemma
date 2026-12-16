@@ -106,6 +106,28 @@ theorem mem_binaryWords (w : BinaryWord) : w ∈ binaryWords w.length := by
   | nil => simp [binaryWords]
   | cons b w ih => cases b <;> simp [binaryWords, List.mem_map, ih]
 
+private theorem binaryWord_support_checks :
+    (binaryWords 8).all (fun w =>
+      (coefficientTable.get w.reverse == -coefficientTable.get w) &&
+        (if (w.filter id).length < 2 then coefficientTable.get w == 0 else true)) = true := by
+  decide +kernel
+
+theorem coefficient_reverse (w : BinaryWord) : coefficient w.reverse = -coefficient w := by
+  by_cases h : w.length = 8
+  · have hm : w ∈ binaryWords 8 := by simpa only [h] using mem_binaryWords w
+    have hc := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp binaryWord_support_checks w hm)).1
+    simpa only [coefficient, List.length_reverse, h, ite_true, coefficients_eq] using beq_iff_eq.mp hc
+  · simp [coefficient, h]
+
+theorem coefficient_eq_zero_of_depth_lt_two (w : BinaryWord) (hw : (w.filter id).length < 2) :
+    coefficient w = 0 := by
+  by_cases h : w.length = 8
+  · have hm : w ∈ binaryWords 8 := by simpa only [h] using mem_binaryWords w
+    have hc := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp binaryWord_support_checks w hm)).2
+    rw [ite_eq_left hw] at hc
+    simpa only [coefficient, h, ite_true, coefficients_eq] using beq_iff_eq.mp hc
+  · simp [coefficient, h]
+
 private def increaseHead : List ℕ → Option (List ℕ)
   | [] => none
   | n :: u => some ((n + 1) :: u)

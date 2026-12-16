@@ -177,9 +177,9 @@ theorem ZhaoLevelTwoStandardCharacter.liftedDistribution
 
 /-- The character used in the paper satisfies the two regularized product laws
 and distribution, once the finite arithmetic checks have been discharged. -/
-noncomputable def weightElevenStandardCharacterOfChecks
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+noncomputable def weightElevenStandardCharacterOfVanishing
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     ZhaoLevelTwoStandardCharacter Dual where
   value := (weightElevenShuffleHom hs).comp ShuffleAlgebra.admissibleAlgebra.val
   shuffleSeries := weightElevenShuffleHom hs
@@ -290,5 +290,11 @@ noncomputable def ZhaoLevelTwoTarget.standardModelQuotientEquiv (M : ZhaoLevelTw
       (Ideal.Quotient.mk zhaoStandardModelIdeal x)) = _
   rw [Ideal.quotientEquivAlgOfEq_mk]
   exact Ideal.quotientKerAlgEquivOfSurjective_mk (f := M.character.value) hSurj x
+
+noncomputable def weightElevenStandardCharacterOfChecks
+    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
+    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) : ZhaoLevelTwoStandardCharacter Dual :=
+  weightElevenStandardCharacterOfVanishing
+    (weightEleven_shuffle_of_short_checks hs) (weightEleven_stuffle_of_short_checks ht)
 
 end Zlobin2

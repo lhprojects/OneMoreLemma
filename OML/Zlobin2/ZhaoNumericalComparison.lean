@@ -241,11 +241,11 @@ quotient and belongs to the kernel of its complex numerical specialization. -/
 theorem zhaoStandard_numerical_counterexample :
     let r := zhaoStandardModelClass ⟨dualityDifference, dualityDifference_mem_admissibleSpace⟩
     r ≠ 0 ∧ zhaoStandardNumerical r = 0 := by
-  exact ⟨dualityDifference_class_ne_zero_of_checks weightElevenShuffleChecks weightElevenStuffleChecks,
+  exact ⟨dualityDifference_class_ne_zero_of_vanishing weightEleven_shuffle_vanishes_structural weightEleven_stuffle_vanishes_structural,
     by simp [outerWordEvaluation_dualityDifference_eq_zero]⟩
 
 theorem zhaoStandard_numerical_not_injective : ¬ Function.Injective zhaoStandardNumerical :=
   zhaoStandardComplexSpecialization_of_comparison numericalZhaoComparison
-    weightElevenShuffleChecks weightElevenStuffleChecks
+    weightEleven_shuffle_vanishes_structural weightEleven_stuffle_vanishes_structural
 
 end Zlobin2

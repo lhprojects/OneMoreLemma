@@ -27,6 +27,9 @@ import OML.Zlobin2.IharaPrimitiveExamples
 #print axioms Zlobin2.separator_primitive_harmonic
 #print axioms Zlobin2.cubicCorrected_primitive
 #print axioms Zlobin2.weightEleven_primitive_harmonic
+#print axioms Zlobin2.Ihara.wordCoefficient_separatorPolynomial
+#print axioms Zlobin2.weightEleven_shuffle_vanishes_structural
+#print axioms Zlobin2.weightEleven_stuffle_vanishes_structural
 #check Zlobin2.weightEight_counterexample_for_outerEvaluation
 #check Zlobin2.zhaoPreprint_numerical_counterexample
 #check Zlobin2.zhaoStandard_numerical_counterexample

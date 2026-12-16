@@ -27,6 +27,21 @@ def monomialCoproduct (merge : Option (α → α → α)) :
           if c = f a b then monomialCoproduct merge w u' v' else 0
         | _, _, _ => 0)
 
+theorem monomialCoproduct_nil (merge : Option (α → α → α)) (u v : List α) :
+    monomialCoproduct merge [] u v = if u = [] ∧ v = [] then 1 else 0 := rfl
+
+theorem monomialCoproduct_cons (merge : Option (α → α → α)) (c : α) (w u v : List α) :
+    monomialCoproduct merge (c :: w) u v =
+      (match u with
+        | [] => 0
+        | a :: u' => if c = a then monomialCoproduct merge w u' v else 0) +
+      (match v with
+        | [] => 0
+        | b :: v' => if c = b then monomialCoproduct merge w u v' else 0) +
+      (match merge, u, v with
+        | some f, a :: u', b :: v' => if c = f a b then monomialCoproduct merge w u' v' else 0
+        | _, _, _ => 0) := rfl
+
 private theorem count_prepend_cons (a c : α) (w : List α) (ws : List (List α)) :
     (ws.map (a :: ·)).count (c :: w) = if c = a then ws.count w else 0 := by
   induction ws with

@@ -302,8 +302,8 @@ theorem numericalZhaoDistribution : NumericalZhaoDistribution := by
 The numerical comparison of the two regularized products is the remaining
 analytical input for the complex specialization. -/
 theorem zhaoStandardComplexSpecialization_of_comparison (h : NumericalZhaoComparison)
-    (hs : (List.range 5).all (fun j => weightElevenCheckShuffleSplit (j + 1)) = true)
-    (ht : (List.range 5).all (fun j => weightElevenCheckStuffleSplit (j + 1)) = true) :
+    (hs : WeightElevenShuffleVanishing)
+    (ht : WeightElevenStuffleVanishing) :
     ¬ Function.Injective ((IsScalarTower.toAlgHom ℚ ℝ ℂ).comp
       (standardNumericalSpecialization h numericalZhaoDistribution)) :=
   standardComplexSpecialization_not_injective h numericalZhaoDistribution hs ht

@@ -58,3 +58,8 @@ lean_lib Zlobin2IntegerReview where
 target reciprocalGamma pkg : Unit := Job.async do
   proc { cmd := "bash", cwd := some pkg.dir,
          args := #["scripts/reciprocal-gamma-lean.sh", "full"] }
+
+lean_lib EulerFibonacci where
+  roots := #[`OML.EulerFibonacci]
+  globs := #[.one `OML.EulerFibonacci, .submodules `OML.PolylogDepth,
+    .submodules `OML.MultiplePolylogarithms]

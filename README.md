@@ -56,7 +56,7 @@ There are 24 possible sets $R$. All deletions lie in the blocks $\{2,3,6\}$, $\{
 
 ## Three Fibonacci Generating Families for Euler Sums
 
-[Paper](EulerSumFibonacciBases/paper/fibonacci-generators.pdf) · [LaTeX source](EulerSumFibonacciBases/paper/fibonacci-generators.tex) · [Build instructions](EulerSumFibonacciBases/README.md)
+[Paper](EulerSumFibonacciBases/paper/fibonacci-generators.pdf) · [LaTeX source](EulerSumFibonacciBases/paper/fibonacci-generators.tex) · [Lean formalization of numerical spanning and build instructions](EulerSumFibonacciBases/README.md)
 
 **Abstract.** We prove that, for every positive weight $w$, each of the three families
 

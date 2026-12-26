@@ -88,53 +88,41 @@ Lean 4.34.1 checks the formal proofs of both counterexamples and the BBV dimensi
 
 ## Shifted Pell Equations with Small Radicals
 
-[Paper](HaiWalsh/paper/shifted-pell-small-radicals.pdf) · [LaTeX source](HaiWalsh/paper/shifted-pell-small-radicals.tex) · [Lean declarations and build instructions](HaiWalsh/README.md)
+[Paper](HaiWalsh/paper/shifted-pell-small-radicals-latest.pdf) · [LaTeX source](HaiWalsh/paper/shifted-pell-small-radicals.tex) · [Versions, Lean and build instructions](HaiWalsh/README.md)
 
-**Abstract.** We study the shifted Pell equation
-
-$$
- x^2-1=(y^2+\varepsilon q)(bz^k+s)^2,
-$$
-
-where $q,b$ are positive integers, $s$ is an integer, $\varepsilon=\pm1$, and
-$D=y^2+\varepsilon q>0$. Put $M_0=2+|s|+\operatorname{rad}(b)/\sqrt b$,
-where $\operatorname{rad}$ is the product of the distinct prime divisors.
-For any positive nonsquare $D$, every solution of
-$x^2-1=D(bz^k+s)^2$ with $x>1$ and $z,k\ge2$ has Pell index
-$m\ll\log(D+M_0)/\log\lambda_1$, where $\lambda_1$ is the
-fundamental Pell unit. For $D=y^2+\varepsilon q$ and $y\ge1$,
-we prove
+**Abstract.** We study the integer solutions of the shifted Pell equations
 
 $$
- \max(x,y,bz^k)\le (q+M_0)^A
- \qquad\text{if }m\notin\{1,2,3,5\},
+ x^2-1=(y^2+\varepsilon q)(bz^k+s)^2,\qquad \varepsilon=\pm1.
 $$
 
-for an absolute constant $A$. All four exclusions are necessary.
-Outside $(q,\varepsilon)=(1,-1)$, only $m=1$ must be excluded.
-When $b$ is powerful, the height bound is uniform over all such
-multipliers.
+Shorey and Stewart obtained bounds for each fixed discriminant.
+We allow the discriminant $y^2+\varepsilon q>0$ and the exponent
+$k$ to vary together. For positive integers $q,b$ and an
+integer $s$, we prove that outside four explicit families all
+solutions with $x>1$, $y\ge1$ and $z,k\ge2$ satisfy
 
-For the two equations $x^2-1=(y^2+1)(z^2\pm1)^2$ left open by
-Hai and Walsh, we give, to our knowledge, the first proof that each
-has only finitely many positive integer solutions with $x>1$
-outside $z^2\pm1=2y$. We exclude both shifts at Pell indices four
-and five.
-We also obtain joint finiteness for the four
-equations $x^2-1=(y^2\pm1)(z^k\pm1)^2$ with independent signs and
-all $k\ge2$, outside $z^k\pm1=2y$ and the additional family
-$z^k=4y^2$ when both signs are minus. In particular,
-$x^2-1=(y^2-1)(z^3+1)^2$ has only finitely many solutions
-outside $z^3+1=2y$.
+$$
+ \max(x,y,z^k)\le (2+q+b+|s|)^A
+$$
 
-For $\operatorname{rad}(w)\le B w^\theta$, $0\le\theta<1$, we determine a
-sharp threshold for polynomial height bounds at each Pell index
-and shift. Below the threshold the bound is polynomial in $2+q+|s|+B$.
-At the threshold we construct unbounded families at fixed offset,
-sign, shift, and index.
-The proof uses the moving binary form estimate proved as Theorem B
-in OpenAI's December 2026 preprint and an elementary unit argument
-for $q\nmid4y^2$. For $s=0$, the same bounds follow from ordinary
-$abc$.
+for an absolute constant $A$. Thus for fixed $q,b,s$ there
+are only finitely many solutions outside the four families.
 
-The Lean proofs of the uniform bounds and the Hai–Walsh finiteness result assume the rational specialization of Theorem B. The classification through index five assumes six facts about curve points. Lean checks the complete proofs of the sharpness constructions and the zero-shift appendix. [Paper statements and Lean declarations](HaiWalsh/README.md#paper-theorems-and-lean-declarations)
+For $q=b=1$ and $s=\pm1$, we determine every solution,
+including those with $z=1$. For all four sign choices and
+every $k\ge3$, each solution satisfies $z^k+s=2y$ or, when
+$\varepsilon=s=-1$, $z^k=4y^2$. For $k=2$ the same list
+holds with exactly one exception, Walsh's solution
+
+$$
+ (x,y,z)=(2177,4,23)\qquad\text{for }(\varepsilon,s)=(1,-1).
+$$
+
+This settles both equations left open by Hai and Walsh in 2010.
+
+We also extend the polynomial bound to integers with small radical
+in place of $bz^k$ and prove that the threshold for the radical
+is sharp.
+
+Lean 4.34.1 checks the complete proofs of the zero-shift bounds, the sharpness constructions and the classification at Pell index two for the two Hai–Walsh equations. For general shifts, the Lean proofs of the uniform bounds assume the rational specialization of OpenAI's Theorem B. To derive the complete solution lists, Lean still assumes spectral estimates, arithmetic results, the outcomes of finite computations and results about points on curves. [Lean proofs and remaining hypotheses](HaiWalsh/README.md#paper-theorems-and-lean-declarations)

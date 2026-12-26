@@ -52,7 +52,7 @@ theorem repeated_root_weighted_low_degree_of_cube_bound {d : ℕ} (h : 0 < d) (h
   obtain ⟨j, hj⟩ := he
   omega
 
-/-- The nonzero square-factor case of the degree-two equation in Section 5. -/
+/-- The nonzero square-factor case of the degree-two equation in Section 6. -/
 theorem degree_two_square_factor_bound {t z c h s : ℤ}
     (ht : 0 < t) (hz : 0 < z) (hc : 0 < c)
     (he : t ^ 2 - (c * z) ^ 2 = 1 + h * s) (hne : 1 + h * s ≠ 0) :

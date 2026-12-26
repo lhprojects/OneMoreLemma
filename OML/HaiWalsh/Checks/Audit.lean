@@ -62,3 +62,77 @@ import OML.HaiWalsh
 #print axioms HaiWalsh.fifth_plus_residue_line_exclusion
 #print axioms HaiWalsh.fifth_plus_remaining_disk_tangents
 #print axioms HaiWalsh.fifth_minus_differential_residue
+
+-- The square cases in Section 8 and the calculation in Appendix B.
+#check HaiWalsh.positive_shift_W_neighbor_exclusions
+#check HaiWalsh.negative_shift_W_neighbor_exclusions
+#check HaiWalsh.index_two_minus_curve_points
+#check HaiWalsh.index_two_plus_curve_impossible
+#check HaiWalsh.index_two_solution_iff
+#check HaiWalsh.haiWalsh_index_bound_of_exact_spectral_data
+#check HaiWalsh.positive_shift_classification_of_exact_spectral_data
+#check HaiWalsh.negative_shift_classification_of_exact_spectral_data
+#check HaiWalsh.haiWalsh_fixed_parameter_uniqueness_of_exact_spectral_data
+
+#print axioms HaiWalsh.positive_shift_W_neighbor_exclusions
+#print axioms HaiWalsh.negative_shift_W_neighbor_exclusions
+#print axioms HaiWalsh.index_two_minus_curve_points
+#print axioms HaiWalsh.index_two_plus_curve_impossible
+#print axioms HaiWalsh.index_two_solution_iff
+#print axioms HaiWalsh.haiWalsh_index_bound_of_exact_spectral_data
+#print axioms HaiWalsh.positive_shift_classification_of_exact_spectral_data
+#print axioms HaiWalsh.negative_shift_classification_of_exact_spectral_data
+#print axioms HaiWalsh.haiWalsh_fixed_parameter_uniqueness_of_exact_spectral_data
+
+-- The odd-prime case below a square in Appendices H and I.
+#check HaiWalsh.DiscriminantMinus.second_four_ne_power
+#check HaiWalsh.DiscriminantMinus.odd_index_classification_from_bennett
+#check HaiWalsh.DiscriminantMinus.odd_exponent_index_five_from_bennett
+#check HaiWalsh.DiscriminantMinus.large_height_cutoff_of_spectral
+#check HaiWalsh.DiscriminantMinus.even_index_bound_from_cutoff
+#check HaiWalsh.DiscriminantMinus.small_even_large_prime_estimate
+#check HaiWalsh.DiscriminantMinus.small_even_low_prime_estimate_of_coefficients
+#check HaiWalsh.DiscriminantMinus.even_index_exclusion_of_low_prime_coefficients
+#check HaiWalsh.oddPrimeMinusClassification_of_cutoff
+
+#print axioms HaiWalsh.DiscriminantMinus.second_four_ne_power
+#print axioms HaiWalsh.DiscriminantMinus.odd_index_classification_from_bennett
+#print axioms HaiWalsh.DiscriminantMinus.odd_exponent_index_five_from_bennett
+#print axioms HaiWalsh.DiscriminantMinus.large_height_cutoff_of_spectral
+#print axioms HaiWalsh.DiscriminantMinus.even_index_bound_from_cutoff
+#print axioms HaiWalsh.DiscriminantMinus.small_even_large_prime_estimate
+#print axioms HaiWalsh.DiscriminantMinus.small_even_low_prime_estimate_of_coefficients
+#print axioms HaiWalsh.DiscriminantMinus.even_index_exclusion_of_low_prime_coefficients
+#print axioms HaiWalsh.oddPrimeMinusClassification_of_cutoff
+
+-- The odd-prime case above a square in Appendices G and I–M.
+#check HaiWalsh.oddPlusIndexBound_of_exact_local_sums
+#check HaiWalsh.odd_plus_coprime_degree_of_coefficients
+#check HaiWalsh.odd_plus_height_spectral_data_of_place_observations
+#check HaiWalsh.odd_plus_prime_cutoff_of_height
+#check HaiWalsh.odd_plus_sieve_of_bounded_rows
+#check HaiWalsh.odd_cube_three_disk_of_integral_data
+#check HaiWalsh.odd_cube_other_disk_of_last_division_data
+#check HaiWalsh.oddPlusClassificationInputs_of_appendices
+#check HaiWalsh.odd_prime_plus_classification
+
+#print axioms HaiWalsh.oddPlusIndexBound_of_exact_local_sums
+#print axioms HaiWalsh.odd_plus_coprime_degree_of_coefficients
+#print axioms HaiWalsh.odd_plus_height_spectral_data_of_place_observations
+#print axioms HaiWalsh.odd_plus_prime_cutoff_of_height
+#print axioms HaiWalsh.odd_plus_sieve_of_bounded_rows
+#print axioms HaiWalsh.odd_cube_three_disk_of_integral_data
+#print axioms HaiWalsh.odd_cube_other_disk_of_last_division_data
+#print axioms HaiWalsh.oddPlusClassificationInputs_of_appendices
+#print axioms HaiWalsh.odd_prime_plus_classification
+
+-- The reduction to the square and odd-prime cases in Sections 8 and 9.
+#check HaiWalsh.unit_offset_at_ordinate_one
+#check HaiWalsh.plusDiscriminantSquareClassification_of_exact_spectral_data
+#check HaiWalsh.even_exponent_classification_of_square_cases
+#check HaiWalsh.all_exponent_classification
+
+#print axioms HaiWalsh.unit_offset_at_ordinate_one
+#print axioms HaiWalsh.plusDiscriminantSquareClassification_of_exact_spectral_data
+#print axioms HaiWalsh.even_exponent_classification_of_square_cases
+#print axioms HaiWalsh.all_exponent_classification

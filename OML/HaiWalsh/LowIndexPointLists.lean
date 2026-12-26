@@ -1,7 +1,8 @@
 import OML.HaiWalsh.Indices
 
 /-! The reduction of the fourth and fifth Pell indices to the rational point
-lists used in the manuscript. -/
+lists used in the earlier low-index proof. The classification in Section 8
+uses the disk exclusions in UnifiedDiskClassification instead. -/
 
 namespace HaiWalsh
 

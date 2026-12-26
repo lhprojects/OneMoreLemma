@@ -8,7 +8,7 @@ namespace HaiWalsh
 
 open Real UniqueFactorizationMonoid
 
-/-- The two families for unit offset and weight in Section 6. -/
+/-- The two families for unit offset and weight in Section 7. -/
 def UnitOffsetFamily (x y v s ε : ℤ) (z k : ℕ) : Prop :=
   (v = 2 * y ∧ x = 2 * y ^ 2 + ε) ∨
     (ε = -1 ∧ s = -1 ∧ (z : ℤ) ^ k = 4 * y ^ 2 ∧ x = 4 * y ^ 3 - 3 * y)

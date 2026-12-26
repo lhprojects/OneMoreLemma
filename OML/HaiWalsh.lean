@@ -8,3 +8,5 @@ import OML.HaiWalsh.RadicalThresholdPellFamily
 import OML.HaiWalsh.RadicalThresholdSharpness
 import OML.HaiWalsh.ChabautyLocalIntegral
 import OML.HaiWalsh.ChabautyResidueTests
+import OML.HaiWalsh.AllExponentAppendixInputs
+import OML.HaiWalsh.DiscriminantMinusSpectralCutoff

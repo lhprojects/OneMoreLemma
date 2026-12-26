@@ -1,0 +1,64 @@
+import OML.HaiWalsh
+
+#check HaiWalsh.weighted_pell_theorem_from_moving_forms
+#check HaiWalsh.small_radical_height_exact_from_moving_forms
+#check HaiWalsh.haiWalsh_finite_from_moving_forms
+#check HaiWalsh.unit_offset_weighted_finite
+#check HaiWalsh.fixed_discriminant_finite
+#check HaiWalsh.zero_shift_weighted_pell_height
+
+#print axioms HaiWalsh.weighted_pell_theorem_from_moving_forms
+#print axioms HaiWalsh.small_radical_height_exact_from_moving_forms
+#print axioms HaiWalsh.haiWalsh_finite_from_moving_forms
+#print axioms HaiWalsh.unit_offset_weighted_finite
+#print axioms HaiWalsh.fixed_discriminant_finite
+#print axioms HaiWalsh.zero_shift_weighted_pell_height
+
+#check HaiWalsh.uniform_pell_index_and_height_from_moving_forms
+#check HaiWalsh.sharp_index_height_from_moving_forms
+#check HaiWalsh.weighted_index_height_from_moving_forms
+#check HaiWalsh.powerful_weights_finite_outside_indices
+#check HaiWalsh.haiWalsh_through_index_five
+#check HaiWalsh.squarefree_radical_exponent_at_threshold
+#check HaiWalsh.double_root_radical_exponent_at_threshold
+
+#print axioms HaiWalsh.uniform_pell_index_and_height_from_moving_forms
+#print axioms HaiWalsh.sharp_index_height_from_moving_forms
+#print axioms HaiWalsh.weighted_index_height_from_moving_forms
+#print axioms HaiWalsh.powerful_weights_finite_outside_indices
+#print axioms HaiWalsh.haiWalsh_through_index_five
+#print axioms HaiWalsh.squarefree_radical_exponent_at_threshold
+#print axioms HaiWalsh.double_root_radical_exponent_at_threshold
+
+#check HaiWalsh.weighted_square_sharpness
+#check HaiWalsh.haiWalsh_exception_at_index_two
+
+#print axioms HaiWalsh.weighted_square_sharpness
+#print axioms HaiWalsh.haiWalsh_exception_at_index_two
+
+#check HaiWalsh.radical_threshold_sharpness
+#check HaiWalsh.degree_zero_unbounded_at_negative_shift
+#check HaiWalsh.degree_zero_impossible_at_nonnegative_shift
+
+#print axioms HaiWalsh.radical_threshold_sharpness
+#print axioms HaiWalsh.degree_zero_unbounded_at_negative_shift
+#print axioms HaiWalsh.degree_zero_impossible_at_nonnegative_shift
+
+#check HaiWalsh.chabauty_local_integral_ne_zero
+#print axioms HaiWalsh.chabauty_local_integral_ne_zero
+
+#check HaiWalsh.fourth_minus_affine_residue_points
+#check HaiWalsh.fifth_plus_affine_residue_points
+#check HaiWalsh.fifth_minus_affine_residue_points
+#check HaiWalsh.fourth_index_differential_residue
+#check HaiWalsh.fifth_plus_residue_line_exclusion
+#check HaiWalsh.fifth_plus_remaining_disk_tangents
+#check HaiWalsh.fifth_minus_differential_residue
+
+#print axioms HaiWalsh.fourth_minus_affine_residue_points
+#print axioms HaiWalsh.fifth_plus_affine_residue_points
+#print axioms HaiWalsh.fifth_minus_affine_residue_points
+#print axioms HaiWalsh.fourth_index_differential_residue
+#print axioms HaiWalsh.fifth_plus_residue_line_exclusion
+#print axioms HaiWalsh.fifth_plus_remaining_disk_tangents
+#print axioms HaiWalsh.fifth_minus_differential_residue

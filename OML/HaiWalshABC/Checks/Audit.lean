@@ -1,0 +1,9 @@
+import OML.HaiWalshABC
+
+#check HaiWalsh.ordinaryABC_from_openai
+#check HaiWalsh.fixedFormConsequence_from_openai
+#check HaiWalsh.zero_shift_corollary_from_openai
+
+#print axioms HaiWalsh.ordinaryABC_from_openai
+#print axioms HaiWalsh.fixedFormConsequence_from_openai
+#print axioms HaiWalsh.zero_shift_corollary_from_openai

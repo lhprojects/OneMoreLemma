@@ -1,0 +1,1481 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=1.15in,headsep=0.24in]{geometry}
+\usepackage[hidelinks,pdfauthor={Hao Liang},
+  pdftitle={Shifted Pell equations with small radicals}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{indexheight}{Uniform index and height bounds}
+\newtheorem*{weightedindex}{Corollary for weighted powers}
+\DeclareMathOperator{\rad}{rad}
+
+\title{Shifted Pell equations with small radicals}
+\author{Hao Liang}
+% The dedicatory slot places the version date in the title block in amsart.
+\dedicatory{\textup{December 26, 2026}}
+
+\begin{document}
+\begin{abstract}
+We study the shifted Pell equation
+\[
+ x^2-1=(y^2+\varepsilon q)(bz^k+s)^2,
+\]
+where \(q,b\) are positive integers, \(s\) is an integer, \(\varepsilon=\pm1\), and
+\(D=y^2+\varepsilon q>0\). Put \(M_0=2+|s|+\rad(b)/\sqrt b\),
+where \(\rad\) is the product of the distinct prime divisors.
+For any positive nonsquare \(D\), every solution of
+\(x^2-1=D(bz^k+s)^2\) with \(x>1\) and \(z,k\ge2\) has Pell index
+\(m\ll\log(D+M_0)/\log\lambda_1\), where \(\lambda_1\) is the
+fundamental Pell unit. For \(D=y^2+\varepsilon q\) and \(y\ge1\),
+we prove
+\[
+ \max(x,y,bz^k)\le (q+M_0)^A
+ \qquad\text{if }m\notin\{1,2,3,5\},
+\]
+for an absolute constant \(A\). All four exclusions are necessary.
+Outside \((q,\varepsilon)=(1,-1)\), only \(m=1\) must be excluded.
+When \(b\) is powerful, the height bound is uniform over all such
+multipliers.
+
+For the two equations \(x^2-1=(y^2+1)(z^2\pm1)^2\) left open by
+Hai and Walsh, we give, to our knowledge, the first proof that each
+has only finitely many positive integer solutions with \(x>1\)
+outside \(z^2\pm1=2y\). We exclude both shifts at Pell indices four
+and five.
+We also obtain joint finiteness for the four
+equations \(x^2-1=(y^2\pm1)(z^k\pm1)^2\) with independent signs and
+all \(k\ge2\), outside \(z^k\pm1=2y\) and the additional family
+\(z^k=4y^2\) when both signs are minus. In particular,
+\(x^2-1=(y^2-1)(z^3+1)^2\) has only finitely many solutions
+outside \(z^3+1=2y\).
+
+For \(\rad(w)\le B w^\theta\), \(0\le\theta<1\), we determine a
+sharp threshold for polynomial height bounds at each Pell index
+and shift. Below the threshold the bound is polynomial in \(2+q+|s|+B\).
+At the threshold we construct unbounded families at fixed offset,
+sign, shift, and index.
+The proof uses the moving binary form estimate proved as Theorem B
+in OpenAI's December 2026 preprint and an elementary unit argument
+for \(q\nmid4y^2\). For \(s=0\), the same bounds follow from ordinary
+\(abc\).
+\end{abstract}
+\maketitle
+\markboth{Shifted Pell equations with small radicals}{Shifted Pell equations with small radicals}
+
+\section{Introduction}
+
+Hai and Walsh \cite[p.~131]{hai-walsh} asked for the integer solutions of
+\[
+ x^2-1=(y^2+1)(z^2+s)^2,\qquad x>1,\quad y,z>0,\quad s\in\{-1,1\}.
+\]
+The elementary family is given by \(z^2+s=2y\). Walsh later recorded
+the solution \((x,y,z,s)=(2177,4,23,-1)\)
+\cite[problem 017:17]{walsh2017}.
+We allow arbitrary discriminant offsets, integer shifts, and exponents,
+as well as a fixed multiplier of the perfect power.
+
+\begin{indexheight}
+Fix \(0\le\theta<1\). Let \(D\) be a positive nonsquare integer,
+\(s\) an integer, and \(B\ge1\). Consider \(x^2-1=D(w+s)^2\) in
+integers \(x>1\), \(w\ge2\) with \(\rad(w)\le B w^\theta\).
+Put \(M_0=2+|s|+B\) and \(v=|w+s|\), and let
+\(m\) be the index of \(x+v\sqrt D\) in the powers of the fundamental
+unit \(\lambda_1\). There is a constant \(A_\theta\) depending only
+on \(\theta\) with the following properties.
+\begin{enumerate}
+\item[(1)] For every such \(D\) and every solution,
+\[
+ \max(\lambda_1^m,w)\le(D+M_0)^{A_\theta}.
+\]
+In particular \(m\ll_\theta\log(D+M_0)/\log\lambda_1\).
+\item[(2)] If \(D=y^2+\varepsilon q\) with integers \(y,q\ge1\) and
+\(\varepsilon=\pm1\), set \(d_0=2m-1\) except when
+\((q,\varepsilon)=(1,-1)\), in which case \(d_0=m-1\).
+Set \(\kappa=2\) for the exceptional shift
+\((q,\varepsilon)=(1,-1)\), \(m>1\) odd, and \(s=(-1)^{(m-1)/2}\).
+Otherwise put \(\kappa=1\). Then
+\[
+ \max(x,y,w,v)\le(q+M_0)^{A_\theta}
+ \qquad\text{when }(1-\theta)d_0>\kappa.
+\]
+For each fixed \((q,\varepsilon,m,s)\) with \(d_0>0\), this threshold
+is sharp. At \(\theta=1-\kappa/d_0\) there is a fixed \(B\) and an
+unbounded family with these parameters. If \(d_0=0\), unbounded
+families exist at \(\theta=0\) for \(s\le-1\), and there are no
+solutions for \(s\ge0\).
+\end{enumerate}
+\end{indexheight}
+
+\begin{weightedindex}
+For \(w=bz^k\) with \(b\ge1\) and \(z,k\ge2\) integers, take
+\(\theta=1/2\) and \(M_0=2+|s|+\rad(b)/\sqrt b\) in both bounds,
+after enlarging the absolute constant. The height bound in (2) holds
+outside \(m\in\{1,2,3,5\}\). For \((q,\varepsilon)\ne(1,-1)\),
+only \(m=1\) is excluded. In the case \((q,\varepsilon)=(1,-1)\),
+\(m=1\) is relevant only for \(s\le-1\), and \(m=5\) only for \(s=1\).
+In particular, at fixed \(q,s\) there are finitely many solutions
+outside the indices in (2), jointly over all powerful multipliers \(b\),
+both signs, and all exponents. Each of the indices \(1,2,3,5\) admits an
+unbounded family with \(q,b,s,k,\varepsilon\) fixed and \(b\) powerful.
+\end{weightedindex}
+
+The next theorem describes the exceptional families for fixed
+\(q,b,s\) explicitly.
+
+\begin{theorem}\label{thm:weighted}
+Fix positive integers \(q,b\) and an integer \(s\). Consider the solutions
+\begin{equation}\label{eq:weighted}
+ x^2-1=(y^2+\varepsilon q)(bz^k+s)^2,\qquad \varepsilon\in\{-1,1\},
+\end{equation}
+in integers \(x>1\), \(y\ge1\), and \(z,k\ge2\). Put
+\(D=y^2+\varepsilon q\) and \(v=|bz^k+s|\), and require \(D>0\).
+There are finitely many solutions, jointly in \(\varepsilon\) and
+\(k\), outside the following families.
+\begin{enumerate}
+\item[(i)] If \(q=1\), \(\varepsilon=-1\), and \(v=1\), then \(x=y\).
+\item[(ii)] If \(v=2y/q\), then \(x=2y^2/q+\varepsilon\).
+\item[(iii)] Suppose \(\varepsilon=-1\) and \(q=h^2\) for a positive integer \(h\).
+  Put \(t=2y/h\) and require \(t\in\mathbb Z\). The equations
+  \[
+   t^2-hbz^k=1+hs,\qquad x=(t^3-3t)/2
+  \]
+  give a family when \(1+hs=0\), or when \(k=2\) and \(hb\) is nonsquare.
+\item[(iv)] Suppose \(q=1\), \(\varepsilon=-1\), \(s=1\), \(k=2\), and
+  \(b=b_0c^2\) with \(b_0>1\) squarefree and \(c\) a positive integer.
+  For a positive integer \(u\), the family has
+  \[
+   4y^2-b_0u^2=3,\qquad cz=2yu,\qquad x=16y^5-20y^3+5y.
+  \]
+\end{enumerate}
+For each solution \(v>0\) and \(D\) is nonsquare. Let
+\(\lambda_1\) be the least unit of norm one greater than one
+in \(\mathbb Z[\sqrt D]\). The Pell index \(m\ge1\) is defined by
+\(x+v\sqrt D=\lambda_1^m\). There is an absolute constant \(A\)
+such that each remaining solution satisfies
+\[
+ \max(x,y,z^k,v)\le(2+q+b+|s|)^A,\qquad
+ \max(m,k)\le A\log(2+q+b+|s|).
+\]
+\end{theorem}
+
+The small-radical theorem in Section~\ref{sec:smallrad} is more general
+than Theorem~\ref{thm:weighted}. It replaces \(bz^k\) by an integer
+\(w\) satisfying \(\rad(w)\le B w^\theta\) for a fixed
+\(\theta<1\), where \(\rad(w)\) is the product of the distinct primes
+dividing \(w\). We use the moving binary form estimate proved in
+OpenAI's preprint \cite[Theorem B and \S\S14--16]{openaiabc}.
+Its first application bounds the size of the Pell coefficient
+\(v=|w+s|\) in terms of \(y\) and the parameters.
+An elementary unit argument then either bounds \(y\) or forces
+\(q\mid 4y^2\). These steps apply to both signs of \(\varepsilon\).
+In the divisibility range the Pell coefficients are explicit
+polynomials, whose degrees are bounded by the first estimate.
+Their roots determine which low degrees are exceptional for each sign.
+For a coefficient of degree \(d\), let \(r\) count the distinct roots
+after the shift. The second application bounds the polynomial parameter
+when \(r-1>\theta d\). Section~\ref{sec:applications} specializes these
+bounds to the Hai--Walsh equation and to other examples, including a
+fixed-discriminant finiteness result of Shorey and Stewart.
+Appendix~\ref{app:zeroshift} derives the bounds at \(s=0\) directly
+from ordinary \(abc\).
+
+Lean verifies the uniform index and height bounds, the weighted-power
+and small-radical bounds of Theorems~\ref{thm:weighted} and~\ref{thm:rad},
+and the finiteness of exceptions in the Hai--Walsh equation, taking the
+rational specialization of Theorem B as an explicit hypothesis. Lean
+checks the complete proof of the zero-shift bounds in
+Corollary~\ref{cor:zeroshift}, using the public Lean proofs of ordinary
+\(abc\) and the Belyi polynomial construction \cite{openaiabc}. It also
+checks the complete proofs of the unbounded families that show
+sharpness of the radical threshold and the exceptional indices.
+
+\section{The moving quartic and a divisibility criterion}
+\label{sec:quartic}
+
+Fix integers \(q\ge1\) and \(s\), a sign \(\varepsilon\in\{-1,1\}\),
+and real numbers \(B\ge1\) and \(0\le\theta<1\). Let \(x>1\),
+\(y\ge1\), and \(w\ge2\) be integers, put
+\(D=y^2+\varepsilon q>0\) and \(v=|w+s|\), and suppose
+\[
+ x^2-Dv^2=1,\qquad \rad(w)\le B w^\theta,\qquad
+ M=2+q+|s|+B.
+\]
+We write \(\ll_\theta\) and \(O_\theta\) for bounds with constants
+depending only on \(\theta\).
+When \(w+s<0\), both \(w\) and \(v\) are bounded by \(|s|\).
+The identity
+\[
+ (x-yv)(x+yv)=1+\varepsilon qv^2
+\]
+then bounds \(x+yv\) by \(1+qv^2\) whenever the right side is nonzero,
+because the other factor is a nonzero integer. Since \(v\ge1\), this
+bounds \(x\) and \(y\) by a power of \(M\). A zero on the right requires
+\(q=v=1\) and \(\varepsilon=-1\), and then \(x=y\).
+The value \(w+s=0\) forces \(x=1\). We now assume \(v=w+s>0\).
+
+Let \(F\) be a primitive squarefree integral binary form of degree
+\(R\ge3\), let \(t\ge1\) be an integer with \(F(t,1)\ne0\), and
+fix a real \(\eta>0\). Over \(\mathbb Q\),
+\cite[Theorem B, eq.~(1)]{openaiabc} gives
+\begin{equation}\label{eq:height}
+ (R-2-\eta)\log t
+ \le \log\rad(|F(t,1)|)+C_{R,\eta}(1+\log\|F\|_\infty)
+\end{equation}
+Here \(\|F\|_\infty\) is the maximum coefficient magnitude and
+\(C_{R,\eta}>0\) depends only on \(R,\eta\). The heights
+of \([t:1]\) and of the primitive coefficient vector are respectively
+\(\log t\) and \(\log\|F\|_\infty\). Both tuples are primitive at every
+prime, so a prime contributes to the truncated count exactly when it
+divides \(F(t,1)\). The field discriminant term vanishes over
+\(\mathbb Q\).
+
+In the variables \(A,W\), use the degree-four form
+\[
+ F(A,W)=W(A-sW)(DA^2+W^2).
+\]
+Its coefficient of \(AW^3\) is \(1\), so the coefficient vector is
+primitive. The quadratic factor has two simple roots and is nonzero
+at both zeros of the linear factors, since \(D>0\) and \(Ds^2+1>0\).
+At \([v:1]\) the value is \((v-s)(Dv^2+1)=wx^2>0\).
+As \(\rad(x^2)=\rad(x)\le x\), we have
+\[
+ \log\rad(F(v,1))\le\log x+\log B+\theta\log w.
+\]
+Since \(v\ge1\) and \(D+1\le(y+q+1)^2\), the Pell equation gives
+\(x\le(y+q+1)v\). Also \(w=v-s\le(1+|s|)v\le Mv\), and
+\(\|F\|_\infty=D\max(1,|s|)\le DM\).
+Insert these bounds into \eqref{eq:height} with \(R=4\) and
+\(\eta=(1-\theta)/2\). Subtracting the terms in \(\log v\) gives
+\[
+ (1-\theta-\eta)\log v
+ \le \log(y+q+1)+\log B+\theta\log M
+      +C_{4,\eta}(1+\log D+\log M).
+\]
+The coefficient on the left is positive, and \(D\le(y+q+1)^2\).
+Using \(y+q+1\le (2y)M\) now gives
+\begin{equation}\label{eq:logv}
+ \log v\ll_\theta\bigl(\log(2y)+\log M\bigr).
+\end{equation}
+As \(y\) varies, \(D=y^2+\varepsilon q\) changes even for fixed \(q,s\).
+The coefficient term in \eqref{eq:height} allows the same constant in
+\eqref{eq:logv} throughout this range. When \(y<M\) the estimate
+bounds \(v\), and the preceding
+inequalities for \(w\) and \(x\) bound them by powers of \(M\) as well.
+
+\begin{lemma}\label{lem:unit}
+Let \(y,q,x,v\) be integers with \(y\ge q\ge2\), \(x>1\), and \(v>0\).
+Let \(D=y^2+\varepsilon q\) with \(\varepsilon\in\{-1,1\}\) and suppose
+that \(x^2-Dv^2=1\).
+Set
+\[
+ \lambda=x+v\sqrt D,\qquad
+ \beta=\frac{y+\sqrt D}{\sqrt q},\qquad \gamma=\beta^2.
+\]
+If \(N\ge0\) is an integer with \(\beta^{-1}\le\lambda/\gamma^N\le\beta\)
+and \(y>5q^{2N}\), then \(q\mid4y^2\).
+\end{lemma}
+
+\begin{proof}
+The equation with \(v>0\) implies that \(D\) is nonsquare.
+Indeed, for square \(D\) the two positive integer factors
+\(x-v\sqrt D\) and \(x+v\sqrt D\) would have product one,
+which would force \(v=0\).
+Write \(u=y+\sqrt D\), \(\bar u=y-\sqrt D\), and
+\(\tau=\lambda/\gamma^N\). The norm of an element is its product
+with its conjugate. Since \(u\bar u=-\varepsilon q\) and \(\lambda\)
+has norm one, the element \(\alpha=\lambda\bar u^{2N}\) has norm
+\(q^{2N}\). Write \(\alpha=X+V\sqrt D\) with \(X,V\in\mathbb Z\).
+Using \(\bar u^2=q/\gamma\) gives \(\alpha=q^N\tau\), so its conjugate
+is \(q^N/\tau\). The hypothesis on \(\tau\) puts both conjugates in
+\((0,q^N\beta]\), and their sum is \(2X>0\).
+Their difference is \(2V\sqrt D\). Since \(D\ge y^2-q\ge y^2/2\),
+\[
+ |V|\le\frac{q^N\beta}{2\sqrt D}\le 2q^{N-1/2}.
+\]
+If \(V\ne0\), then \(X+y|V|\ge y\), whereas
+\[
+ |(X-y|V|)(X+y|V|)|=|q^{2N}+\varepsilon qV^2|
+ \le5q^{2N}<y .
+\]
+The integer \(X-y|V|\) must vanish, and the norm identity then gives
+\(-\varepsilon qV^2=q^{2N}\). This forces \(\varepsilon=-1\) and
+\(N\ge1\), since \(qV^2\ge q>1\). We obtain \(|V|=q^N/\sqrt q\),
+so \(\alpha/q^N=(y\pm\sqrt D)/\sqrt q\), which is \(\beta\) or
+\(\beta^{-1}\) because \(y^2-D=q\). Thus \(\lambda^2\) is
+\(\gamma^{2N+1}\) or \(\gamma^{2N-1}\). If \(V=0\), then \(X=q^N\)
+and \(\lambda=\gamma^N\), with \(N\ge1\) since \(\lambda>1\).
+In both cases
+\(\lambda^2=\gamma^j\) for a positive integer \(j\).
+
+Put \(T_0=\gamma+\gamma^{-1}=4y^2/q+2\varepsilon\), using
+\(\gamma=u^2/q\) and \(\gamma^{-1}=\bar u^2/q\). Define polynomials
+in the indeterminate \(T\) by \(C_0(T)=2\), \(C_1(T)=T\), and
+\(C_{j+2}(T)=T C_{j+1}(T)-C_j(T)\). For \(j\ge1\), \(C_j\) is
+monic of degree \(j\) and evaluating the recurrence at \(T_0\) gives
+\[
+ C_j(T_0)=\gamma^j+\gamma^{-j}
+ =\lambda^2+\lambda^{-2}=(\lambda+\lambda^{-1})^2-2=4x^2-2,
+\]
+where the last equality uses the norm-one equation for \(\lambda\).
+Write a rational root \(p_*/q_*\) of any monic integral polynomial of
+degree \(j\) in lowest terms with \(q_*>0\). Clearing denominators
+gives \(q_*\mid p_*^j\), hence \(q_*=1\). Apply this to
+\(C_j(T)-(4x^2-2)\) to see that \(T_0\)
+is an integer and gives \(q\mid4y^2\).
+\end{proof}
+
+Assume \(y\ge M\) and \(q\nmid4y^2\), so \(q\ge2\) and \(y\ge q\).
+In Lemma~\ref{lem:unit}, \(\gamma\ge y^2/q\ge y\).
+Since \(\lambda<2x\le2(y+q+1)v\), \eqref{eq:logv} gives
+\(\log\lambda\ll_\theta\log y\). Take a nonnegative integer \(N\)
+nearest to \(\log\lambda/\log\gamma\). Then
+\(\left|\log(\lambda/\gamma^N)\right|\le (\log\gamma)/2=\log\beta\),
+and the bound on \(\log\lambda\) shows that \(N\) is bounded solely
+in terms of \(\theta\). The contrapositive of Lemma~\ref{lem:unit} gives
+\(y\le5q^{2N}\). Since \(q\le M\), this bounds \(y\) by a power
+of \(M\) with exponent depending only on \(\theta\). Equation~\eqref{eq:logv}
+then bounds \(v\), and the bounds on \(x\) and \(w\) give the same conclusion
+for those variables.
+
+\section{Pell coefficients in the divisibility range}
+\label{sec:coeff}
+
+We now describe the polynomials used when \(q\mid4y^2\). Write \(T\)
+for the indeterminate and \(U_j(T)\) for the Chebyshev polynomial
+of the second kind of index \(j\ge0\)
+\cite[\S18.9(i)]{dlmf}, with \(U_0=1\), \(U_1=2T\), and
+\(U_{j+2}=2T U_{j+1}-U_j\). Write \(S_j(T)=U_j(T/2)\).
+The recurrence gives degree \(j\) and leading coefficient \(2^j\) for
+\(U_j\), and gives a monic integral polynomial \(S_j\) with
+\(S_j(-T)=(-1)^j S_j(T)\).
+
+We write the coefficient \(v\) of \(\sqrt D\) in the form
+\(hv=P_d(t)\), where \(h,t\) are positive integers and \(P_d\) is
+an integer polynomial of degree \(d\). The index \(n\) will be the
+exponent in the unit group used to obtain \(P_d\).
+
+\subsection*{Unit offsets}
+
+Suppose \(q=1\), and set \(h=1\) and \(t=y\). The positive
+integer Pell solutions for nonsquare \(D>0\) are the positive powers
+of the least unit of norm one greater than one in \(\mathbb Z[\sqrt D]\)
+\cite[Theorem 5.3]{conrad}. Thus in this case \(n\) is the Pell
+index \(m\) of Theorem~\ref{thm:weighted}. Since \(x=\sqrt{1+Dv^2}\),
+the unit \(x+v\sqrt D\) increases with \(v>0\). The fundamental unit
+therefore has the smallest positive second coordinate.
+For \(\varepsilon=-1\), the unit \(y+\sqrt{y^2-1}\) is fundamental
+because its second coordinate is \(1\), the least positive integer.
+Write its \(j\)-th power as \(x_j+v_j\sqrt D\). The unit
+\(u=y+\sqrt D\) satisfies \(u^2-2yu+1=0\). Taking
+second coordinates gives \(v_0=0\), \(v_1=1\), and
+\(v_{j+2}=2yv_{j+1}-v_j\). Thus \(v_n=U_{n-1}(y)\) and
+\(P_d=U_{n-1}\), with \(d=n-1\).
+For \(\varepsilon=1\), the unit \((y+\sqrt{y^2+1})^2\) has norm
+one and second coordinate \(2y\). If \(0<v<2y\), then
+\(v^2<2yv\) and \((yv)^2<1+(y^2+1)v^2<(yv+1)^2\), so this
+unit is fundamental. Define polynomials by \(W_0=0\), \(W_1=1\),
+and \(W_{j+2}=2T W_{j+1}+W_j\). Since \(u=y+\sqrt D\) satisfies
+\(u^2-2yu-1=0\), the second coordinate of its \(j\)-th power is
+\(W_j(y)\). For the \(n\)-th power of the fundamental norm-one
+unit we therefore have \(v=W_{2n}(y)\) and \(P_d=W_{2n}\).
+The recurrence gives \(\deg W_j=j-1\) for \(j\ge1\), so \(d=2n-1\).
+For the minus sign, multiplication by the fundamental unit gives
+\(v_{n+1}=x_n+yv_n\ge yv_n\) and \(v_1=1\).
+For the plus sign \(W_{j+1}(y)\ge 2yW_j(y)\) for \(j\ge1\)
+by the recurrence and nonnegativity. These inequalities give
+\(v\ge y^d\) at \(y\ge2\) in both cases.
+The case of degree zero is \(v=1\) with \(\varepsilon=-1\).
+
+\subsection*{Offsets of magnitude at least two}
+
+Suppose \(q\ge2\) and \(q\mid4y^2\). Write \(q=a h^2\) with
+\(a\) a positive squarefree integer and \(h\) a positive integer.
+If \(p\) is prime, let \(\operatorname{ord}_p\) denote the exponent
+of \(p\) in a positive integer and put
+\(j=\operatorname{ord}_p(h)\) and \(e=\operatorname{ord}_p(a)\in\{0,1\}\).
+Then \(2\operatorname{ord}_p(2y)\ge2j+e\) holds exactly when
+\(\operatorname{ord}_p(2y)\ge j+e\). Thus \(q\mid4y^2\) is
+equivalent to \(ah\mid2y\).
+Set \(t=2y/(ah)\), which is a positive integer, and put
+\(\Delta=(at)^2+4\varepsilon a\). Since \(D=h^2\Delta/4\) and
+\(D\) is positive and nonsquare, \(\Delta\) is as well. Define
+\(\ell=(at+\sqrt\Delta)/2\), with conjugate
+\(\bar\ell=(at-\sqrt\Delta)/2\). The identity
+\(\ell^2-at\ell-\varepsilon a=0\) gives
+\(\mathbb Z[\ell]=\mathbb Z+\mathbb Z\ell\). An element \(K+V\ell\)
+has the form \((X+V\sqrt\Delta)/2\) with \(X=2K+atV\).
+Thus \(X,V\in\mathbb Z\) describe an element of this order exactly
+when \(X\equiv atV\pmod2\). We claim that its least unit of norm
+one greater than one is
+\[
+ u=\begin{cases}
+ \ell & a=1,\ \varepsilon=-1,\\
+ \ell^2/a=t\ell+\varepsilon & \text{otherwise}.
+ \end{cases}
+\]
+The norm of \(\ell\) is \(-\varepsilon a\), so both candidates have
+norm one. They are positive, and their respective differences from
+their conjugates are \(\sqrt\Delta\) and \(t\sqrt\Delta\). Thus each
+exceeds its reciprocal and is greater than one. For any norm-one
+unit \(\xi=(X+V\sqrt\Delta)/2>1\) of this order, we have
+\(X=\xi+\xi^{-1}>0\) and \(V=(\xi-\xi^{-1})/\sqrt\Delta>0\).
+This numerator strictly increases with \(\xi\). In the first case
+the positive numerator \(V=1\) is minimal.
+In the other cases put \(Y=at\). The candidate has numerator \(V=t\).
+If a norm-one element of this order with \(X,V>0\) had \(V<t\), then
+\(X^2=Y^2V^2+4\varepsilon aV^2+4\).
+For the plus sign, \(4aV^2+4<4YV+4\), so \(X^2\) lies strictly
+between \((YV)^2\) and \((YV+2)^2\). For the minus sign in this
+case \(a\ge2\). Thus \(4aV^2>4\) and \(YV\ge2\), and
+\(X^2-(YV-2)^2=4V(Y-aV)>0\). This puts \(X^2\) strictly
+between \((YV-2)^2\) and \((YV)^2\).
+Neither case is consistent with \(X\equiv YV\pmod2\).
+The inverse of a norm-one element is its conjugate, which belongs to
+the same order. Dividing a positive norm-one unit greater than one by
+the largest power of \(u\) that does not exceed it gives a norm-one
+element in \([1,u)\). Minimality of \(u\) forces the quotient to equal one.
+
+For \(n\ge0\), write \(u^n=(X_n+V_n\sqrt\Delta)/2\). The integer
+Pell unit \(x+v\sqrt D\) has numerators \(2x,hv\), which satisfy
+the parity condition because \(at h=2y\). Hence it lies in this
+order and equals one of the powers \(u^n\) with \(n\ge1\).
+Conversely, for \(n\ge1\), \(h\mid V_n\)
+implies that \(atV_n\) is even, so \(X_n\) is even. We then obtain
+the integer Pell solution \((x,v)=(X_n/2,V_n/h)\). This auxiliary
+index \(n\) may differ from the index \(m\) in \(\mathbb Z[\sqrt D]\).
+Write \(\tau=u+\bar u\) for the trace of \(u\). The equation
+\(u^2-\tau u+1=0\) gives
+\(V_{n+2}=\tau V_{n+1}-V_n\). The initial values are \(V_0=0\) and
+\(V_1=1\) or \(t\), respectively. Thus \(P_d(t)=V_n=hv\), with
+\begin{equation}\label{eq:coeff}
+ P_d(T)=\begin{cases}
+ S_{n-1}(T),& a=1,\ \varepsilon=-1,\ d=n-1,\\
+ T U_{n-1}\bigl((aT^2+2\varepsilon)/2\bigr),
+    &\text{otherwise},\ d=2n-1 .
+ \end{cases}
+\end{equation}
+The traces are \(t\) and \(at^2+2\varepsilon\), respectively.
+The degrees follow from the monicity of \(S_{n-1}\), applied at
+\(T\) in the first case and \(aT^2+2\varepsilon\) in the second.
+In the first case \(h\ge2\), so \(h\nmid V_1=1\) and the
+constant polynomial gives no integer Pell solution.
+If \(y\ge M\), then \(q\le y\), and the first coordinate of \(u\)
+is at least \(\sqrt y\). In the first case it is \(y/h\), where
+\(h\le\sqrt q\le\sqrt y\). Otherwise it is \(2y^2/q+\varepsilon\ge2y-1\).
+For \(n\ge1\), multiplying \(u^n\) by \(u\) gives
+\(2V_{n+1}=X_nV_1+X_1V_n\ge X_1V_n\), since both terms are positive.
+Since \(V_1\ge1\), this yields \(V_n\ge y^{(n-1)/2}\) and
+\(v=V_n/h\ge y^{(n-2)/2}\). For \(y\ge M\), \eqref{eq:logv}
+gives \(\log v\ll_\theta\log y\). Comparing with either
+\(v\ge y^d\) for \(q=1\) or \(v\ge y^{(n-2)/2}\) and \(d\le2n-1\)
+for \(q\ge2\) bounds \(d\) solely in terms of \(\theta\).
+
+\section{The squarefree part and the radical bound}
+\label{sec:smallrad}
+
+\begin{lemma}\label{lem:roots}
+Let \(s\in\mathbb Z\), and let \(h\) and \(P_d\) be as in
+Section~\ref{sec:coeff}, with \(d\ge1\). Then \(P_d-hs\) is squarefree except
+when \(q=1\), \(\varepsilon=-1\), \(d\) is even, and \(s=(-1)^{d/2}\).
+In that case \(0\) is its unique multiple root and has multiplicity two.
+\end{lemma}
+
+\begin{proof}
+The identity \(U_d(\cos\phi)\sin\phi=\sin((d+1)\phi)\)
+\cite[eq.~18.5.2]{dlmf} gives the \(d\) distinct roots
+\(\cos(j\pi/(d+1))\), \(1\le j\le d\). Rolle's theorem
+\cite[\S4.4]{openstax} gives a root of the derivative between each
+consecutive pair. These \(d-1\) roots exhaust the degree of the
+derivative, so they are all simple and lie in \((-1,1)\).
+Let \(i=\sqrt{-1}\). For \(q=1\) and the plus sign, the recurrences
+give \(W_{d+1}(iT)=i^d U_d(T)\). For \(q\ge2\) in the second case of
+\eqref{eq:coeff}, define \(G_0(T)=0\), \(G_1(T)=1\), and
+\(G_{j+2}(T)=T G_{j+1}(T)+\varepsilon G_j(T)\). Put
+\(\rho=\ell/\sqrt a\) and \(\rho'=\bar\ell/\sqrt a\).
+Then \(\rho+\rho'=\sqrt a\,t\) and \(\rho\rho'=-\varepsilon\).
+The quotient \((\rho^j-(\rho')^j)/(\rho-\rho')\) satisfies the
+recurrence of \(G_j\) at the argument \(\sqrt a\,t\). As
+\(u=\rho^2\) and \(\rho-\rho'=\sqrt\Delta/\sqrt a\), we get
+\(V_n=a^{-1/2}G_{2n}(\sqrt a\,t)\). This computation holds for all
+sufficiently large real \(t\), so it gives a polynomial identity
+with \(2n=d+1\). The recurrence of \(U_d\) gives
+\(G_{d+1}(T)=U_d(T/2)\) for \(\varepsilon=-1\) and
+\(G_{d+1}(T)=i^d U_d(T/(2i))\) for \(\varepsilon=1\). Hence
+\[
+ P_d(T)=
+ \begin{cases}
+ a^{-1/2}U_d(\sqrt a\,T/2)&\varepsilon=-1,\\
+ a^{-1/2}i^d U_d(\sqrt a\,T/(2i))&\varepsilon=1 .
+ \end{cases}
+\]
+In the plus cases \(d\) is odd. The derivative roots lie on the
+imaginary axis, and an odd real polynomial takes only purely
+imaginary values there. No nonzero real shift is a critical value.
+The zero shift is separable by the distinct roots of \(U_d\).
+
+For the minus cases, rescaling the variable and multiplying by a
+nonzero constant reduces \(P_d-hs\) to \(U_d-c\). Here \(c=s\) for
+\(q=1\), \(c=hs\) for \(q\ge2\) and \(a=1\), and
+\(c=\sqrt a\,hs\) for \(q\ge2\) and \(a>1\). In all cases
+\(L=c^2\) is an integer. The case \(c=0\) has only simple roots,
+and the case \(d=1\) has degree one. Suppose now that \(c\ne0\),
+\(d>1\), and \(t_0\) is a repeated root of \(U_d-c\). The derivative
+vanishes at \(t_0\), so \(t_0=\cos\phi\) for some \(0<\phi<\pi\).
+Put \(j=d+1\). Evaluating the sine identity and its derivative
+with respect to \(\phi\), and using \(U_d'(t_0)=0\), gives
+\[
+ \sin(j\phi)=c\sin\phi,\qquad j\cos(j\phi)=c\cos\phi.
+\]
+Squaring these equalities and using
+\(\sin^2(j\phi)+\cos^2(j\phi)=1\) gives
+\(1=L(1-t_0^2)+L t_0^2/j^2\). Hence
+\begin{equation}\label{eq:critical}
+ 4t_0^2=\frac{4j^2(L-1)}{L(j^2-1)}.
+\end{equation}
+Since \(S_d(2t_0)=U_d(t_0)=c\), the even polynomial
+\(S_d(T)^2-L\) vanishes at \(2t_0\). Its coefficients are integral
+and its leading coefficient is one. Equivalently, \(4t_0^2\) is a
+root of a monic integral polynomial, so it is an integer by the
+rational root argument in Lemma~\ref{lem:unit}.
+Because \(|t_0|<1\), that integer is less than four. For \(L\ge4\),
+the right side of \eqref{eq:critical} exceeds \(4(L-1)/L\ge3\).
+Values \(L\in\{2,3\}\) can occur only in the third minus case
+\(c=\sqrt a\,hs\), where \(d\) is odd. Since \(d>1\), we have
+\(j\ge4\), and the right side of \eqref{eq:critical} exceeds two
+and is at most \(128/45<3\). Both ranges contradict the integrality
+of \(4t_0^2\). This leaves \(L=1\), which forces \(t_0=0\).
+For \(q\ge2\), the nonzero shift has \(L\ge4\) if \(a=1\) and
+\(L=qs^2\ge2\) if \(a>1\). Hence \(L=1\) occurs only for \(q=1\),
+and the recurrence \(U_{j+2}(0)=-U_j(0)\) gives the condition
+\(d\) even and \(s=U_d(0)=(-1)^{d/2}\). In this case \(U_d\) is
+even, so \(0\) is a root of its derivative. That root is simple by
+the Rolle argument, which gives multiplicity exactly two in \(U_d-s\).
+\end{proof}
+
+\begin{theorem}\label{thm:rad}
+Fix \(0\le\theta<1\). For integers \(q\ge1\), \(s\), and
+\(\varepsilon=\pm1\), and real \(B\ge1\), consider
+\[
+ x^2-1=(y^2+\varepsilon q)(w+s)^2,\qquad
+ \rad(w)\le B w^\theta,
+\]
+in integers \(x>1,\ y\ge1,\ w\ge2\) with \(y^2+\varepsilon q>0\).
+Set aside the family \(q=1\), \(\varepsilon=-1\), and
+\(|w+s|=1\). When \(w+s>0\) and \(q\mid4y^2\), also set aside
+the positive degrees \(d\) of Section~\ref{sec:coeff} for which
+\(r-1\le\theta d\), where \(r\) is the degree of the squarefree part
+of \(P_d-hs\). Then
+\[
+ \max(x,y,w,|w+s|)\le(2+q+|s|+B)^{A_\theta}
+\]
+for a constant \(A_\theta\) depending only on \(\theta\).
+\end{theorem}
+
+\begin{proof}
+Put \(M=2+q+|s|+B\) and \(v=|w+s|\). Section~\ref{sec:quartic}
+treats \(w+s<0\), \(y<M\), and the range \(q\nmid4y^2\).
+In the remaining range \(v=w+s>0\), \(y\ge M\), and \(q\mid4y^2\).
+Use the positive integers \(h,t\) and the coefficient polynomial
+\(P_d\) from Section~\ref{sec:coeff}, so \(P_d(t)=hv\).
+The degree-zero case is the family already set aside, so \(d\ge1\). Set
+\(f=P_d-hs\), which satisfies \(f(t)=hw>0\). By Lemma~\ref{lem:roots}
+the only possible multiple factor of \(f\) is a double factor at zero.
+Take \(p=f\) if \(f\) is squarefree and \(p=f/T\) in the double-root
+case. Then \(p\) is squarefree, its degree is \(r=d\) or \(r=d-1\),
+and its value at \(t\ge1\) is a nonzero integer divisor of \(hw\).
+
+For polynomials \(F,G\), write \(\|F\|_1\) for the sum of the
+magnitudes of the coefficients of \(F\), so \(\|FG\|_1\le\|F\|_1\|G\|_1\).
+The second-coordinate recurrences in Section~\ref{sec:coeff} have
+the form \(Q_{j+2}=LQ_{j+1}\pm Q_j\) with initial values \(0,1\)
+or \(0,T\). The coefficients \(L\) are \(2T\) for the unit offsets
+and \(T\) or \(aT^2+2\varepsilon\) for the larger offsets. Hence
+\(\|L\|_1\le a+2\), using \(a=1\) for \(q=1\). If two consecutive
+norms are at most \(K\), then the next is at most \((a+2)K+K\).
+The number of steps is bounded in
+terms of \(\theta\) and \(a\le q\le M\). Subtraction of \(hs\)
+adds at most \(h|s|\le M^2\) to the norm. Thus \(\|f\|_1\) is
+bounded by a power of \(M\) depending only on \(\theta\). We have
+\(\|p\|_\infty\le\|f\|_1\), since dividing by \(T\) leaves the sum
+of the coefficient magnitudes unchanged. As \(t\ge1\), we also have
+\(w=f(t)/h\le\|f\|_1t^d\). Therefore
+\begin{equation}\label{eq:polyheight}
+ \log\|p\|_\infty\ll_\theta\log M,\qquad
+ \log w\le d\log t+O_\theta(\log M).
+\end{equation}
+
+For the degrees retained in the theorem, \(r-1>\theta d\), so
+\(r\ge2\). Let \(p_0\) be \(p\) divided by the positive greatest
+common divisor of its coefficients. The integral form
+\(W^{r+1}p_0(A/W)\) is primitive and squarefree of degree \(r+1\).
+Indeed \(W^r p_0(A/W)\) has the simple affine roots of \(p_0\),
+and the leading coefficient of \(p_0\) is nonzero, so the extra
+factor \(W\) contributes one distinct root at infinity. At \([t:1]\)
+the form takes the nonzero value \(p_0(t)\), which divides \(hw\).
+Its count in \eqref{eq:height} is consequently at most
+\[
+ \log\rad(h w)\le\log h+\log B+\theta\log w .
+\]
+The coefficient norm of the form is \(\|p_0\|_\infty\le\|p\|_\infty\).
+The positive margins \(r-1-\theta d\) range over a finite set because
+the possible degrees are bounded in terms of \(\theta\) and
+\(r\in\{d,d-1\}\). Choose \(\eta>0\) smaller than half of every
+positive margin. Using \eqref{eq:polyheight} and \eqref{eq:height}
+with \(R=r+1\) then gives
+\[
+ (r-1-\eta-\theta d)\log t\ll_\theta\log M .
+\]
+The coefficient on the left has a positive lower bound depending
+only on \(\theta\), so \(t\) is bounded by a power of \(M\).
+Since \(y=t\) or
+\(y=aht/2\) with \(ah\le q\), the same holds for \(y\).
+Equation~\eqref{eq:logv} then bounds \(v\), and the preceding
+inequalities for \(x\) and \(w\) give the asserted height bound.
+\end{proof}
+
+For fixed \(q,s,\varepsilon\), the bounded auxiliary index \(n\) leaves
+only finitely many choices of \(p_0\). For those forms, the fixed-form
+consequence of ordinary \(abc\) in \eqref{eq:fixedform} suffices in
+the second step. The coefficient-height term of \eqref{eq:height}
+is what bounds the constant when \(q,s\) also vary. The exponents in
+the resulting height bounds depend on the constants in Theorem B.
+
+\section{Proof of the uniform index and height bounds}
+
+\begin{proof}[Proof of the uniform index and height bounds]
+For part (1), we have \(\lambda_1^m=x+v\sqrt D<2x\) and
+\(x\le\sqrt{D+1}v\). It suffices to bound \(v\) and \(w\).
+When \(w+s<0\), both \(w\) and \(v\) are bounded by \(|s|\).
+The case \(w+s=0\) forces \(x=1\). When \(v=w+s>0\), the quartic
+of Section~\ref{sec:quartic} has coefficient norm \(D\max(1,|s|)\)
+and evaluates to \(wx^2\). Apply \eqref{eq:height} with
+\(\eta=(1-\theta)/2\) and use \(w\le(1+|s|)v\). This gives
+\[
+ (1-\theta-\eta)\log v
+ \le\tfrac12\log(D+1)+\log B+\theta\log(1+|s|)
+   +C_{4,\eta}\bigl(1+\log D+\log\max(1,|s|)\bigr).
+\]
+In both cases \(\log v,\log w\ll_\theta\log(D+M_0)\), as required.
+
+For part (2), a solution in the degree-zero exclusion of
+Theorem~\ref{thm:rad} has \(d_0=0\). At positive degree \(d\),
+Lemma~\ref{lem:roots} gives \(r=d+1-\kappa\). In the unit-offset
+case \(d=d_0\). For \(q\ge2\), the fundamental integer Pell unit
+lies in the auxiliary order and is a positive power \(u^e\) of its
+fundamental unit, so the auxiliary index is \(n=em\). In the scaled
+branch \(d=2n-1\ge d_0\). In the negative square-offset branch,
+\(u\) has second numerator \(1\), which is not divisible by \(h\ge2\).
+Thus \(e\ge2\) and \(d=n-1\ge d_0\) in that branch as well.
+Consequently \((1-\theta)d_0>\kappa\) implies \(r-1>\theta d\),
+so the height bound follows from Theorem~\ref{thm:rad}.
+
+To prove sharpness, take \(y=qT\) with \(T\) a sufficiently large
+positive integer. Outside \((q,\varepsilon)=(1,-1)\), the fundamental
+integer unit has coordinates \(2qT^2+\varepsilon,\,2T\).
+For a larger offset, the auxiliary parameter in
+Section~\ref{sec:coeff} is \(t=2hT\). The auxiliary fundamental
+unit in the scaled branch has numerator \(t\), divisible by \(h\).
+In the negative square-offset branch its numerator is \(1\), while
+its square has numerator \(t\), so the square is fundamental in
+the integer order. The coefficient at index \(m\) is therefore
+\(2T U_{m-1}(2qT^2+\varepsilon)\). For
+\((q,\varepsilon)=(1,-1)\) it is \(U_{m-1}(T)\).
+Subtract \(s\) from this coefficient to obtain \(f(T)\), an integral
+polynomial of degree \(d_0\) with positive leading coefficient.
+
+If \(\kappa=2\), then \(T^2\mid f(T)\) as polynomials.
+Taking \(T=2^j\) gives \(\rad(f(T))\le2 f(T)/T^2\).
+If \(\kappa=1\), the polynomial is squarefree and has a simple
+root modulo some prime \(p\). We use Schur's prime-divisor argument
+\cite[Theorem 2]{murtythain}. Clear denominators in a
+Bézout identity for \(f,f'\) to obtain a nonzero integer \(R\)
+in their integral polynomial ideal. Choose an integer \(a\) with
+\(F=f(a)\ne0\) and let \(P\) be the product of primes dividing
+\(FR\). The nonconstant integer polynomial
+\(f(a+FPJ)/F\) takes values congruent to \(1\) modulo every prime
+dividing \(P\). A prime divisor of a value of magnitude greater
+than one thus divides a value of \(f\) and does not divide \(R\).
+This gives a simple root, which lifts by Hensel's lemma
+\cite[Theorem 2.1 and Remark 2.4]{conradhensel}. If \(T_j\) is a lift modulo \(p^j\),
+then \(f(T_j+c p^j)\equiv f(T_j)+c p^j f'(T_j)\pmod{p^{j+1}}\)
+gives a lift modulo \(p^{j+1}\). Choose a representative \(T\)
+of the root modulo \(p^j\) with \(p^j\le T<2p^j\). Then
+\(\rad(f(T))\le p f(T)/p^j\le2p f(T)/T\).
+Taking \(w=f(T)\) and the first coordinate of the same Pell power
+gives the claimed families, since \(w\) grows as a positive constant
+times \(T^{d_0}\). If \(d_0=0\), then \(v=1\). We can take
+\(w=1-s\) for \(s\le-1\), while \(s\ge0\) would force \(w\le1\).
+\end{proof}
+
+\begin{proof}[Proof of the corollary for weighted powers]
+For the weighted statement, \(\rad(bz^k)\le\rad(b)z\le\rad(b)\sqrt{w/b}\).
+Take \(B=\max(1,\rad(b)/\sqrt b)\) and absorb the maximum into
+the absolute constant. If \(b\) is powerful then \(\rad(b)\le\sqrt b\).
+For fixed \(q,s\) the bound outside the listed indices then controls
+\(b\le w\) and \(k\le\log w/\log 2\) as well as \(x,y,z\).
+
+To see sharpness, take \(q=b=1\) and \(k=2\). For \(s=1\) and
+odd \(z\ge3\), set \(y=(z^2+1)/2\). The coefficient \(2y=z^2+1\)
+occurs at \(m=1\) for \(\varepsilon=1\) and at \(m=2\) for
+\(\varepsilon=-1\). For \(\varepsilon=s=-1\), take \(z=2y\)
+with \(y\ge2\). The coefficient \(4y^2-1=z^2-1\) occurs at \(m=3\).
+All of these values \(w=z^2\) are powerful.
+For \(m=5\), take \(q=1\), \(\varepsilon=-1\), \(s=1\), \(k=2\),
+and \(b=13^3\). Define integers \(R_j,U_j\) by
+\[
+ R_j+U_j\sqrt{13}=(4+\sqrt{13})(649+180\sqrt{13})^j .
+\]
+The norm is \(3\). The second factor is \(1\) modulo four and is
+\(-1-2\sqrt{13}\) modulo \(13\). In the latter reduction
+\((\sqrt{13})^2=0\), so \(U_j\equiv(-1)^j(1+8j)\pmod{13}\).
+Take \(j\equiv8\pmod{13}\). Then \(4\mid R_j\) and \(13\mid U_j\),
+so \(y=R_j/2\) and \(z=R_jU_j/13\) are integers.
+The norm equation gives \(bz^2=13R_j^2U_j^2=4y^2(4y^2-3)\).
+Thus \(bz^2+1=U_4(y)\), the fifth coefficient on the minus side.
+The corresponding first Pell coordinate gives the solution, and \(y\)
+is unbounded along this progression.
+\end{proof}
+
+\section{The low degrees for weighted powers}
+\label{sec:weighted-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+Put \(w=bz^k\), \(v=|w+s|\), and \(M=2+q+b+|s|\).
+If \(v=0\), the equation gives \(x=1\). If \(D\) is a square,
+\((x-v\sqrt D)(x+v\sqrt D)=1\) has positive integer factors and
+forces \(v=0\). Thus every solution has a positive Pell coefficient
+and a nonsquare \(D\), so the fundamental unit and positive index
+are defined by the Pell parametrization \cite[Theorem 5.3]{conrad}.
+Since \(k\ge2\),
+\(\rad(w)=\rad(bz)\le\rad(b)\rad(z)\le b z\le b w^{1/k}\). This
+allows Theorem~\ref{thm:rad} with \(B=b\) and \(\theta=1/2\) if
+\(k=2\), or \(\theta=1/3\) if \(k\ge3\). Case (i) is the family
+with \(q=1\), \(\varepsilon=-1\) and \(v=1\), including the
+degree-zero polynomial. When \(P_d-hs\) is squarefree, the condition
+\(r-1\le\theta d\) becomes \(d(1-\theta)\le1\). This leaves
+\(d=1,2\) for \(k=2\) and \(d=1\) for \(k\ge3\). In the
+repeated-root case the condition becomes \(d(1-\theta)\le2\).
+Only even degrees occur there, so this leaves \(d=2,4\) for \(k=2\)
+and \(d=2\) for \(k\ge3\), all with \(q=1\) and \(\varepsilon=-1\).
+
+In degree one the Pell unit is \((y+\sqrt D)^2/q\). This is seen
+by taking \(n=1\) in the scaled case of \eqref{eq:coeff} or
+\(n=2\) for a negative square offset. The same choices apply to
+the corresponding unit offsets. Expanding the unit gives second
+coordinate \(2y/q\) and first coordinate \(2y^2/q+\varepsilon\),
+as in (ii). The norm directly verifies each integral member of (ii).
+
+Degree two occurs only for a negative square offset \(q=h^2\).
+Put \(t=2y/h\) and use the cube of \((t+\sqrt{t^2-4})/2\).
+Its coefficient in the integer Pell equation is \(v=(t^2-1)/h\)
+and its first coordinate is \((t^3-3t)/2\). The equation
+\(h(bz^k+s)=t^2-1\) is equivalent to \(t^2-hbz^k=1+hs\).
+Conversely, an integral member of (iii) has \(t>2\) since \(y>h\).
+The displayed equation gives \(bz^k+s=(t^2-1)/h>0\), and the
+norm of the cube verifies the Pell equation. The zero right side
+in \(t^2-hbz^k=1+hs\) gives the first case of (iii).
+For nonzero right side, Lemma~\ref{lem:roots} gives a squarefree
+shifted polynomial, so
+only \(k=2\) needs to be treated. If \(hb\) is nonsquare, this is
+also (iii). If \(hb\) is square, then
+\[
+ (t-\sqrt{hb}\,z)(t+\sqrt{hb}\,z)=1+hs\ne0.
+\]
+The first factor has absolute value at least one, so
+\(t+\sqrt{hb}\,z\le|1+hs|\). As \(h\le\sqrt q\), this bounds
+\(t,z\) by a power of \(M\) with \(B=b\). The formulas for \(x,y,v\)
+then bound those coordinates as well.
+
+The remaining degree-four case has \(q=1\), \(\varepsilon=-1\),
+\(s=1\), and \(k=2\). There \(b z^2=U_4(y)-1=4y^2(4y^2-3)\).
+Write \(b=b_0 c^2\) with \(b_0\) squarefree and \(c>0\). For every
+prime \(p\), the divisibility \((2y)^2\mid b_0(cz)^2\) gives
+\(2\operatorname{ord}_p(2y)\le1+2\operatorname{ord}_p(cz)\),
+so \(\operatorname{ord}_p(2y)\le\operatorname{ord}_p(cz)\). Thus
+\(2y\mid cz\), and we can put \(u=cz/(2y)\). We obtain
+\(4y^2-b_0 u^2=3\). If \(b_0=1\), the factorization
+\((2y-u)(2y+u)=3\) has positive factors with \(2y+u\ge5\), which
+is impossible.
+If \(b_0>1\), we obtain (iv). Conversely, the two equations for
+\(y,u,z\) in (iv) imply \(bz^2=4y^2(4y^2-3)\). The first and
+second coordinates of the fifth power of \(y+\sqrt{y^2-1}\) are
+\(16y^5-20y^3+5y\) and \(U_4(y)=bz^2+1\), which proves the
+Pell equation for these members.
+
+Outside these families, the bounds for \(\theta=1/2,1/3\) from
+Theorem~\ref{thm:rad} and the degree-two factorization together
+bound \(x,y,w,v\) by a single power of \(M\). We have
+\(2^k\le z^k\le w\). Write the fundamental integer Pell unit as
+\(\lambda_1=x_1+v_1\sqrt D\) with \(x_1>1\) and \(v_1>0\),
+so \(\lambda_1>2\). Therefore \(2^m<\lambda_1^m=x+v\sqrt D<2x\).
+These inequalities give the index and exponent bounds after
+increasing the absolute constant. For fixed \(q,b,s\), the height
+bound ranges over finitely many \(x,y,z\), and the logarithmic
+bound ranges over finitely many \(k\). This gives finiteness
+jointly in the two signs and all exponents.
+\end{proof}
+
+\section{Applications}
+\label{sec:applications}
+
+\subsection*{The Hai--Walsh equation}
+
+Set \(q=b=1\), \(\varepsilon=1\), \(k=2\), and \(s=\pm1\).
+For \(z\ge2\), we have \(v=z^2+s>0\) and may take \(B=1\) for
+\(w=z^2\). Part (1) bounds the Pell index uniformly as \(y\) varies.
+Part (2), with \(\varepsilon=1\), excludes only \(m=1\) from the
+height bound. Hence in each shift the solutions with \(m\ge2\) are
+finite. At \(m=1\), the coefficient is \(2y\), giving
+\(z^2+s=2y\) and \(x=2y^2+1\), exactly family (ii) in
+Theorem~\ref{thm:weighted}. For \(z=1\), the shift \(s=-1\)
+gives \(x=1\). When \(s=1\), we have \((x-2y)(x+2y)=5\), so
+the positive factors are \(1,5\), giving the elementary solution
+\((x,y)=(3,1)\).
+
+Walsh's example \((2177,4,23,-1)\) occurs at \(m=2\).
+For \(y=4\), the fundamental unit is \(33+8\sqrt{17}\), whose
+square is \(2177+528\sqrt{17}\), and \(23^2-1=528\).
+The polynomial bound applies to the exceptions for both shifts.
+Their number and complete list remain undetermined.
+Appendix~\ref{app:index-four} rules out both shifts at indices four
+and five.
+
+Lean verifies Walsh's solution \((2177,4,23,-1)\) and proves the
+congruence arguments that rule out the positive shift at indices two
+and four. For the classification through index five, Lean takes six
+point lists as hypotheses. They give the integral points on the curves
+for the negative shift at index two, both shifts at index three, the
+negative shift at index four, and both shifts at index five. Lean
+proves that these lists imply the classification through index five.
+
+\subsection*{Enumeration at a given Pell index}
+
+At any fixed \(m\ge2\), the two searches are for integral points on
+\[
+ z^2=W_{2m}(y)-1 \quad (s=1),\qquad
+ z^2=W_{2m}(y)+1 \quad (s=-1).
+\]
+Each polynomial on the right is squarefree of degree \(2m-1\ge3\)
+by Lemma~\ref{lem:roots}. Thus at least three roots contribute
+multiplicity quotients \(2/\gcd(2,1)=2\) in the hypothesis of
+Bérczes et al.~\cite[Theorem 2.1(i)]{berczes2025}.
+Take the number field to be \(\mathbb Q\), allow only the infinite
+place, and take the multiplier in their theorem to be \(1\).
+Their explicit bound on \(\log y\) gives a finite range for \(y\)
+for each \(m,s\). Even at \(m=2\), the right-hand side of their
+height bound contains the factor \(432^{6480}>10^{17000}\)
+\cite[eq.~(2.8)]{berczes2025}. The direct search in \(y\) using
+that bound would require exponentiating the height bound.
+For each \(y\) in the resulting range, compute \(W_{2m}(y)\)
+by the recurrence in Section~\ref{sec:coeff} and test \(W_{2m}(y)-s\)
+for being a positive square using an integer square root. If it is
+a square, its root is \(z\), and the first coordinate of the
+\(m\)-th power of \(2y^2+1+2y\sqrt{y^2+1}\) gives \(x\).
+This enumerates all solutions for the specified index and shift.
+One can discard some candidates before computing a square root.
+The fundamental unit has trace \(4y^2+2\), so its coefficients
+\(V_m=W_{2m}(y)\) satisfy \(V_{m+2}=(4y^2+2)V_{m+1}-V_m\)
+with \(V_0=0\) and \(V_1=2y\). Induction gives
+\(V_m\equiv2my\pmod8\), since \(4y^2\cdot2(m+1)y\) is
+divisible by eight. The square \(V_m-s\) is odd, and every odd
+square is \(1\) modulo eight. Thus \(my\equiv1\pmod4\) for \(s=1\)
+and \(my\equiv0\pmod4\) for \(s=-1\).
+
+For \(s=1\), every prime divisor of \(y\) and of \(m\) is \(1\)
+modulo four. To see this, note that \(V_d\mid V_m\) whenever
+\(d\mid m\). Raising the \(d\)-th Pell unit to the power \(m/d\)
+gives a coefficient of \(\sqrt D\) in which every term is divisible
+by \(V_d\). All odd prime divisors of \(V_m=z^2+1\) are
+\(1\) modulo four, because \(z\) has order four modulo any such
+prime. Since \(my\equiv1\pmod4\), both \(y\) and \(m\) are odd.
+Taking \(d=1\) gives \(2y\mid V_m\) and hence \(y\equiv1\pmod4\),
+with every prime divisor of \(y\) also \(1\) modulo four.
+For any prime \(p\mid m\), the congruence
+\(V_p/2\equiv py\pmod4\) shows that the quotient is odd.
+All its prime divisors divide \(V_m\), so \(V_p/2\equiv1\pmod4\).
+It follows that \(p\equiv1\pmod4\).
+
+A numerical upper bound on the index would make this procedure a
+complete enumeration. To see the precise input needed, put
+\(C=C_{4,1/4}\) in \eqref{eq:height}. For this equation the moving
+quartic in Section~\ref{sec:quartic} has coefficient norm \(D=y^2+1\)
+and value \(z^2x^2\) at \([v:1]\). Write \(t=\log(2y)\).
+Since \(v=W_{2m}(y)\ge(2y)^{2m-1}\ge2y\), we have
+\[
+ \frac{x}{v}\le y+\frac{1}{2y},
+ \qquad
+ \frac{z}{\sqrt v}\le \sqrt{1+\frac{1}{2y}}.
+\]
+The first inequality follows from \(x^2/v^2=y^2+1+1/v^2\)
+and the second from \(z^2/v=1-s/v\). The product of the two bounds
+is at most \(y(3/2)^{3/2}<2y\). Thus the quartic inequality yields
+\[
+ \tfrac74\log v\le\tfrac32\log v+t+C(1+\log D).
+\]
+The bound \(D\le2y^2\) gives \(1+\log D\le(1+1/\log 2)t\).
+If \(y\ge2\), then \(eD\le(5e/4)y^2<4y^2\) gives \(1+\log D\le2t\).
+Subtracting \(\tfrac32\log v\) and using \(\log v\ge(2m-1)t\)
+now gives
+\[
+ 2m-1\le4+4C(1+1/\log 2),
+ \qquad
+ 2m-1\le4+8C\quad\text{if }y\ge2 .
+\]
+An explicit upper estimate for \(C\) would therefore suffice to
+choose the last index to check. Theorem B does not give an effective
+error constant \cite[p.~4]{openaiabc}. The stopping index in this
+argument is consequently unspecified.
+
+\subsection*{Unit offsets and arbitrary exponents}
+
+Taking \(q=b=1\) in Theorem~\ref{thm:weighted} covers
+\[
+ x^2-1=(y^2+\varepsilon)(z^k+s)^2,
+ \qquad \varepsilon,s\in\{-1,1\},\qquad z,k\ge2,
+\]
+with independent signs and \(y^2+\varepsilon>0\). Here
+\(v=z^k+s\ge3\), which excludes family (i), and \(b=1\) excludes
+family (iv). Family (ii) gives \(z^k+s=2y\) and \(x=2y^2+\varepsilon\).
+In family (iii), \(h=b=1\), so \(hb\) is a square and the only
+possibility is \(1+s=0\) with \(\varepsilon=-1\). This gives
+\(z^k=4y^2\) and \(x=4y^3-3y\). In full, the families are
+\[
+\begin{array}{ccl}
+ \varepsilon & s & \text{Families set aside}\\
+ \hline
+ +1 & +1 & z^k+1=2y,\quad x=2y^2+1\\
+ +1 & -1 & z^k-1=2y,\quad x=2y^2+1\\
+ -1 & +1 & z^k+1=2y,\quad x=2y^2-1\\
+ -1 & -1 & z^k-1=2y,\quad x=2y^2-1\\
+    &    & z^k=4y^2,\quad x=4y^3-3y .
+\end{array}
+\]
+Every solution outside these families satisfies the same absolute
+bounds, simultaneously for all four sign choices and all \(k\ge2\).
+At \(k=2\), the first two rows are the remaining Hai--Walsh equations.
+For the last two rows with \(k=2\), the earlier theorem of Hai and Walsh
+shows that the displayed families exhaust the solutions
+\cite[Theorem 1.1]{hai-walsh}.
+For \(\varepsilon=1\) and any \(k\ge2\), the quartic argument above
+gives a stronger bound as the exponent increases. Indeed,
+\(z/v^{1/k}\le(1+1/(2y))^{1/k}\), and multiplying by \(x/v\)
+again gives a bound of \(2y\). The quartic value is \(z^k x^2\),
+whose radical is at most \(xz\). Thus
+\[
+ (3/4-1/k)(2m-1)\le 1+C(1+1/\log 2),
+\]
+with right side \(1+2C\) when \(y\ge2\). The error constant
+\(C=C_{4,1/4}\) is the same for all \(k\).
+
+For \(\varepsilon=s=1\) and \(2^a\mid k\) with \(a\ge1\),
+the prime-divisor restriction strengthens to \(1\bmod 2^{a+1}\)
+for both \(y\) and \(m\). Indeed, every odd prime dividing
+\(v=z^k+1\) sees \(z^{k/2^a}\) of order \(2^{a+1}\).
+Moreover \(v\) has exactly one factor of two, since \(2y\mid v\)
+forces \(z\) odd. Put \(R_j=V_j/(2y)\) and let \(X_j\) be the
+first Pell coordinate. Then \(R_j\equiv j\pmod2\), each \(X_j\)
+is odd, and \(R_{2j}=2X_jR_j\). Hence \(R_j\) and \(j\) have the
+same exponent at two. In particular \(y\) and \(m\) are odd.
+If \(d=2h+1>1\) divides \(m\), then \(R_d\) is odd and divides
+\(v\), so \(R_d\equiv1\pmod{2^{a+1}}\). Taking the second coordinate
+in \(\lambda^{2h+1}-\lambda=\lambda^{h+1}(\lambda^h-\lambda^{-h})\)
+gives \(R_d-1=2X_{h+1}R_h\), where \(\lambda\) is the fundamental
+Pell unit. Thus \(R_d-1\) and \(d-1\) have the same exponent at two.
+Taking \(d\) prime proves the restriction for \(m\), and \(2y\mid v\)
+gives it for \(y\).
+
+For \(k=3\), the row \((\varepsilon,s)=(-1,1)\) gives finiteness for
+\(x^2-1=(y^2-1)(z^3+1)^2\) outside \(z^3+1=2y\).
+This cubic conclusion also holds for \(z=1\). In that case the
+equation would give \((2y-x)(2y+x)=3\), whose positive factors
+\(1,3\) give \(y=1\) and violate \(y^2-1>0\).
+
+For \(q=1\), \(\varepsilon=-1\), \(k=2\), \(s=\pm1\), and even
+\(b\), Walsh proves at most one solution for each \((y,b)\) and bounds the
+Pell index by \(m<b\), apart from an explicit case with two solutions
+\cite[Theorem 1.1]{walsh2003}. In this setting our four families
+have indices at most five, as seen from their units in
+Section~\ref{sec:weighted-proof}. Theorem~\ref{thm:weighted}
+therefore gives \(m\ll\log(b+4)\) for all solutions with \(z\ge2\)
+in this subfamily, and bounds the heights of solutions outside
+the four families by a power of \(b+4\).
+
+\subsection*{Other shifts, offsets, and powerful values}
+
+The bound in Theorem~\ref{thm:rad} also covers \(q\nmid4y^2\).
+The solution \(8^2-1=(2^2+3)(2^2-1)^2\) occurs in this range
+at \(q=3\), \(y=2\), \(w=4\), and \(s=-1\). Here \(y<M\),
+so the quartic estimate in Section~\ref{sec:quartic} already
+bounds the solution.
+
+Every powerful integer \(w\), meaning that each prime divisor has
+valuation at least two, satisfies \(\rad(w)\le w^{1/2}\). Thus
+Theorem~\ref{thm:rad} applies with \(B=1\) and \(\theta=1/2\).
+For example, \(w=72=2^3 3^2\) is powerful and
+\(161^2-1=(2^2+1)72^2\) is a solution at degree \(3\) with
+a squarefree Pell coefficient polynomial.
+
+Ribenboim and Walsh derived finiteness of powerful terms in certain
+fixed binary recurrence sequences from ordinary \(abc\)
+\cite{ribenboimwalsh,ribenboim2001}.
+Pineda Montoya gives explicit height bounds for powerful Lucas terms
+under two height comparisons, and explicit index bounds for sequences
+with positive discriminant under the Gaussian comparison alone
+\cite[Theorem D and \S4.5]{pinedamontoya}. Under a spectral height
+comparison, He shows that a square second coordinate in a Pell equation
+with arbitrary nonsquare \(D>1\) can occur only at indices \(1,2,3\),
+with index \(4\) possible for exactly two discriminants
+\cite[Theorem 2 and Hypothesis 15]{he2026}.
+These results apply when the sequence term itself is powerful or a
+square. In Theorem~\ref{thm:rad}, the Pell coefficient is \(v=|w+s|\)
+and the restriction on the radical is imposed on \(w\). This allows
+nonzero shifts and gives a polynomial height bound outside the listed
+exceptions as \(D=y^2+\varepsilon q\) varies with \(y\).
+
+As an example of family (iv), take \(b=13\), \(q=1\),
+\(\varepsilon=-1\), \(s=1\), \(y=2\), \(u=1\), and \(z=4\).
+The first coordinate is \(362\), and the equation reads
+\[
+ 362^2-1=(2^2-1)(13\cdot4^2+1)^2.
+\]
+
+\subsection*{Fixed Pell discriminants}
+
+Fix a nonsquare integer \(D\ge2\), a positive integer \(b\) and an
+integer \(s\). Part (1) of the uniform bounds, applied to \(w=bZ^k\),
+gives finiteness of the solutions of
+\begin{equation}\label{eq:fixedD}
+ X^2-1=D(bZ^k+s)^2,\qquad X>1,\quad Z,k\ge2 .
+\end{equation}
+Indeed, it bounds \(X\) and \(bZ^k\) by a power of
+\(2+D+|s|+\rad(b)/\sqrt b\). Each bounded positive value of \(bZ^k\)
+has only finitely many representations with \(Z,k\ge2\).
+
+This recovers the finiteness assertion for \eqref{eq:fixedD} from
+Shorey and Stewart's theorem \cite[Theorem 1, p.~326]{shoreystewart}.
+To see the precise overlap, write their equation as
+\[
+ A Z^{2k}+C Z^k X+E X^2+J Z^k+KX+L=0.
+\]
+For \eqref{eq:fixedD} take \((A,C,E,J,K,L)=
+(-Db^2,0,1,-2Dbs,0,-Ds^2-1)\). Their two nonzero discriminant
+conditions hold since \(C^2-4AE=4Db^2\) and
+\(4AEL+CJK-AK^2-EJ^2-LC^2=4Db^2\). The extra condition for
+\(k=2\) also holds since \(K^2-4EL=4(Ds^2+1)>0\).
+Shorey and Stewart therefore give effectively computable bounds for
+fixed \(D,b,s\). The uniform bound above has an unspecified absolute
+exponent from the quartic estimate. Part (2) also treats
+\(D=y^2+\varepsilon q\) varying with \(y\) while \(q,b,s\) are fixed.
+For \(b=1\) and \(s=0\), Bennett gives an effective bound on the
+number of solutions for each nonsquare \(D\) in terms of \(\rad(D)\)
+\cite[Corollary 1.7]{bennett2005}.
+
+\appendix
+\section{The zero-shift proof from ordinary \texorpdfstring{\(abc\)}{abc}}
+\label{app:zeroshift}
+
+\begin{corollary}\label{cor:zeroshift}
+Assume the ordinary \(abc\) conjecture over \(\mathbb Q\). Then
+Theorems~\ref{thm:rad} and~\ref{thm:weighted} hold for \(s=0\),
+with the same parameter dependence of the bounds.
+\end{corollary}
+
+\begin{proof}
+Put \(D=y^2+\varepsilon q\) and \(M=2+q+B\), and take \(B,\theta\)
+as in Theorem~\ref{thm:rad}. With \(s=0\) we have \(v=w\), and the
+terms of \(1+Dw^2=x^2\) are pairwise coprime. For any \(\delta>0\),
+the ordinary \(abc\) conjecture \cite[Appendix A, eq.~(A.1)]{rsz}
+gives a constant \(K_\delta\) with
+\[
+ x^2\le K_\delta\rad(Dw^2x^2)^{1+\delta}
+     \le K_\delta(D x B w^\theta)^{1+\delta}.
+\]
+For \(0<\delta<(1-\theta)/(1+\theta)\), the facts \(x>w\) and
+\(D\le(y+q+1)^2\) give the first logarithmic estimate.
+Indeed, dividing by \(x^{1+\delta}\) gives
+\(x^{1-\delta}\le K_\delta(DB)^{1+\delta}w^{\theta(1+\delta)}\).
+Since \(\delta<1\), replace \(x^{1-\delta}\) by the lower bound
+\(w^{1-\delta}\), divide by the power of \(w\) on the right, and
+take logarithms to get
+\[
+ \bigl(1-\delta-(1+\delta)\theta\bigr)\log w
+ \le \log K_\delta+(1+\delta)(\log D+\log B).
+\]
+The coefficient on the left is positive, which proves
+\eqref{eq:logv} with \(v=w\). The elementary arguments of
+Sections~\ref{sec:quartic} and~\ref{sec:coeff} now bound the
+solutions with \(y<M\) or \(q\nmid4y^2\), and bound the degree
+in the remaining range \(y\ge M\), \(q\mid4y^2\).
+
+Let \(G\) be a fixed squarefree integral binary form of degree
+\(R\ge3\). For any \(\eta>0\), the fixed-form consequence of ordinary
+\(abc\) \cite[Appendix A, eq.~(A.2)]{rsz} gives a constant
+\(C_{G,\eta}\) such that at any integer \(t\ge1\) with
+\(G(t,1)\ne0\),
+\begin{equation}\label{eq:fixedform}
+ (R-2-\eta)\log t\le \log\rad(|G(t,1)|)+C_{G,\eta}.
+\end{equation}
+For \(s=0\) the polynomials of positive degree are all squarefree
+by Lemma~\ref{lem:roots}. Thus we need to bound the solutions with
+\(d-1>\theta d\). For \(q=1\) and for the first case of
+\eqref{eq:coeff}, the polynomial \(P_d\) depends only on the
+degree and the choice of recurrence. Apply \eqref{eq:fixedform}
+to its homogenization with infinity added, of degree \(d+1\).
+As \(P_d(t)=hw\), we obtain
+\[
+ (d-1-\eta)\log t
+ \le \log h+\log B+\theta\log w+O_{\theta,\eta}(1).
+\]
+Only finitely many fixed forms occur for a given \(\theta\), which
+justifies the constant here. Using \eqref{eq:polyheight} and
+choosing \(\eta\) smaller than half the least positive margin
+\(d-1-\theta d\) gives \(\log t\ll_\theta\log M\).
+
+In the second case of \eqref{eq:coeff}, put \(L=at^2\) and use the
+fixed polynomial
+\[
+ H(T)=T S_{n-1}(T+2\varepsilon),\qquad d=2n-1.
+\]
+The \(n-1\) roots of \(S_{n-1}\) are simple and lie in \((-2,2)\),
+so the factor \(T\) has a distinct root. Since \(d-1>\theta d\),
+we have \(n\ge2\), and the homogenization of \(H\) with infinity
+added is squarefree of degree \(n+1\ge3\). Its value at \([L:1]\)
+is \(H(L)=a t^2 S_{n-1}(L+2\varepsilon)=a t h w\ne0\).
+Because \(t\mid hw\), its radical is at most \(a\rad(hw)\).
+Use \(\log L\ge 2\log t\) in \eqref{eq:fixedform} with
+\(0<\eta<n-1\) to get
+\[
+ 2(n-1-\eta)\log t
+ \le \log a+\log h+\log B+\theta\log w+O_{\theta,\eta}(1).
+\]
+Again there are finitely many fixed forms for each \(\theta\).
+Substituting the bound on \(\log w\) from \eqref{eq:polyheight}
+leaves the coefficient \(2(n-1)-\theta(2n-1)-2\eta\), equal to
+\(d-1-\theta d-2\eta\). Choose \(\eta\) smaller than one quarter
+of every positive margin \(d-1-\theta d\). This yields
+\(\log t\ll_\theta\log M\) uniformly in \(a\).
+
+The bounds for \(y,x,w\) follow as in Theorem~\ref{thm:rad}. All
+steps in Section~\ref{sec:weighted-proof} after the radical bound
+are elementary and give the weighted-power claim with \(s=0\).
+\end{proof}
+
+\section{The fourth and fifth Pell indices}
+\label{app:index-four}
+
+\subsection*{The fourth index}
+
+The positive shift has no solution at \(m=4\), since the congruence
+in the enumeration argument requires \(my\equiv1\pmod4\).
+For \(s=-1\), put \(u=2y\). The coefficient recurrence gives
+\[
+ C:\quad z^2=u^7+6u^5+10u^3+4u+1.
+\]
+We show that its smooth projective model has just the three rational
+points \(\infty,(0,1),(0,-1)\). Hence it has no point with \(u=2y>0\).
+
+Write \(J\) for the Jacobian. In Mumford coordinates
+\cite[Theorem 4.18]{stollhyperelliptic}, take \(A=[u,1]\) and
+\(B=[u^2+2,1]\). The second class is defined
+because the polynomial on the right, minus one, factors as
+\(u(u^2+2)(u^4+4u^2+2)\). In Magma V2.30-1 \cite{magma},
+\texttt{RankBound} on the Jacobian of this model gives
+\(\operatorname{rank}J(\mathbb Q)\le2\). For this calculation and
+the two rank bounds at index five, we set the seed to \(1740\).
+For each order with Minkowski bound \(M\), we set the lower
+class-group bound to \(\max(2,\lfloor M/10\rfloor)\) and the
+proof bound to \(M\) using \texttt{SetClassGroupBoundMaps}.
+Calculations in SageMath 10.10 \cite{sagemath} give good reduction at
+\(3,5,11,19\), with Jacobian orders \(87,164,1728,8778\),
+respectively.
+Prime-to-\(p\) torsion injection
+\cite[Theorem 4.21]{stollhyperelliptic} at \(3\) and \(5\) shows that
+\(J(\mathbb Q)\) has no torsion. Modulo \(5\), the class \(A\)
+has order \(82\), and \(B\) is killed by \(82\) and lies outside
+\(\langle A\rangle\). Their reductions thus generate a noncyclic
+subgroup, which proves that \(A,B\) are independent. In particular
+\(H=\langle A,B\rangle\) has finite index in \(J(\mathbb Q)\).
+
+If \(3P=aA+bB\), reduce modulo \(19\) and multiply by \(2926=8778/3\).
+This kills \(A\) and \(3P\) and leaves a nonzero order-three multiple
+of \(B\), forcing \(3\mid b\). Reducing modulo \(11\) and multiplying
+by \(576=1728/3\) then forces \(3\mid a\), because the resulting
+multiple of \(A\) has order three. Since \(J(\mathbb Q)\) has no torsion,
+\(P\in H\). Thus the index of \(H\) is prime to three.
+Both \(A\) and \(B\) are killed by \(29\) modulo three. It follows that
+every rational class reduces into the subgroup killed by \(29\) of
+\(J(\mathbb F_3)\). Testing \([P-\infty]\) for the seven points
+\(P\in C(\mathbb F_3)\) leaves only \(\infty\) and \((0,\pm1)\).
+
+For \(\omega_i=u^i\,du/(2z)\), \(0\le i\le2\), we compute the
+Abel--Jacobi logarithms of \(29A\) and \(B-20A\) modulo nine.
+Both classes reduce to zero. Use the reference divisor class
+\(Q=[(0,1)+(1,\sqrt{22})+(2,\sqrt{409})-3\infty]\), with the square
+roots chosen to be \(1\) modulo three. In the exact quartic field
+generated by \(a=\sqrt{22}+\sqrt{409}\), add \(29A\) and \(B-20A\)
+to \(Q\), respectively, and evaluate their Mumford polynomials
+modulo nine using the simple root \(a\equiv2\pmod3\) of
+\(T^4-862T^2+149769\). The new first coordinates over the three
+residues \(0,1,2\) are \((0,7,5)\) and \((0,7,8)\) modulo nine.
+Their second coordinates are \(1\) modulo three. The linear term
+of the tiny integral in each disk suffices modulo nine
+\cite[\S\S2.1 and 2.2.1]{balakrishnan2018}. The two logarithm rows
+divided by three, modulo three, are
+\[
+ (0,2,0),\qquad (2,0,2).
+\]
+Indeed, for \(\omega_i\), the contribution of the disk at \(u=j\)
+to the divided logarithm is \((u'_j-j)j^i/(3\cdot2)\) modulo three,
+where \(u'_j\) denotes its new first coordinate.
+The cross product of the exact divided rows gives an integral
+differential with coefficients proportional to \((1,0,-1)\)
+modulo three. Its logarithm vanishes on \(A,B\), and hence on all of
+\(J(\mathbb Q)\).
+
+At \((0,\pm1)\) the differential has a unit constant coefficient
+in the local coordinate \(u\). At infinity take
+\(\tau=u^3/z\) and \(\delta=1/u\). Then
+\(\delta=\tau^2(1+6\delta^2+10\delta^4+4\delta^6+\delta^7)\), so
+\(\delta/\tau^2\in1+\tau^4\mathbb Z_3[[\tau]]\).
+Since \(\omega_i=-(\tau/2)\delta^{1-i}d\delta\), only \(\omega_2\)
+has a nonzero constant coefficient there, and that coefficient is
+a unit. In each disk the integral from the known rational point
+has a unit linear coefficient. For a nonzero local parameter
+\(t\in3\mathbb Z_3\) and \(j\ge2\), the term \(t^j/j\) has strictly
+greater valuation than \(t\). Hence the integral vanishes only at
+the known point in each disk. This proves the claimed rational point
+list and the exclusion at index four.
+
+\subsection*{The fifth index}
+
+Put \(P(u)=u^9+8u^7+21u^5+20u^3+5u\), so the coefficient at index
+five is \(P(2y)\). The curves \(C_+\) and \(C_-\) have equations
+\(z^2=P(u)-1\) and \(z^2=P(u)+1\). Their Jacobian ranks are at most
+one and two, respectively, by applying \texttt{RankBound} in
+Magma with the same class-group bounds as at index four. Both have
+good reduction at three. We use \(\omega_j=u^j\,du/(2z)\), \(0\le j\le3\).
+At infinity take \(\tau=u^4/z\) and \(\delta=1/u\). Then
+\(\delta/\tau^2\in1+\tau^4\mathbb Z_3[[\tau]]\) and
+\(\omega_j=-(\tau/2)\delta^{2-j}d\delta\). Thus the tangent direction
+there is the last coordinate. At finite points with \(z\) a unit,
+the tangent is the vector \((u^j/(2z))_{j=0}^3\). We use the local
+integral test from the fourth index in each disk.
+
+On \(C_+\) take \(A=[u^2+8,41+29u/2]\), which is a Mumford class
+because \(P(u)-1\) and \((41+29u/2)^2\) both reduce to \(1189u-1\)
+modulo \(u^2+8\). The four residue points at three are
+\(\infty,(1,0),(2,\pm1)\). In SageMath 10.10, finite-field
+Jacobian arithmetic gives that \(30A\) reduces to zero
+and \(16A\) reduces to \([(2,1)-\infty]\). Put
+\(P_0=(2,\sqrt{2377})\) with the square root congruent to \(1\)
+modulo three. Over the unramified quadratic extension of
+\(\mathbb Q_3\) with \(i^2=-1\), use a reference divisor with first
+coordinates \(0,2+i,2-i,1+i\) and second coordinates congruent
+to \(i\). Adding \(30A\) and \([P_0-\infty]-16A\) to this divisor
+gives tiny integrals in its four disks. Their logarithm rows
+divided by three are, modulo three,
+\[
+ L=(1,0,1,1),\qquad \Delta=(1,2,1,0).
+\]
+The nonzero row \(L\) proves that \(A\) has infinite order, so
+the logarithm of every rational class lies on its line. For a point
+in the disk of \(P_0\), the logarithm of its difference from \(P_0\),
+divided by three, reduces into the line with direction \((2,1,2,1)\).
+The vector \(\Delta\) lies outside the span of \(L\) and this
+direction, which excludes rational points in that disk. The
+hyperelliptic involution excludes the disk of \((2,-1)\).
+The disk of \((1,0)\) contains the simple \(3\)-adic root \(r\)
+of \(P(u)-1\) with \(r\equiv1\pmod3\). Its class \([(r,0)-\infty]\)
+has order two. The tangent at \((r,0)\), using \(z\) as uniformizer,
+has direction \((1,1,1,1)\). This direction and the infinity direction
+are each independent of \(L\) modulo three. In each disk an
+annihilating differential can therefore be chosen with unit leading
+coefficient. The local integral test leaves only \(\infty\) and
+\((r,0)\) in their respective disks. The latter is not rational,
+since neither \(1\) nor \(-1\) is a root of the monic polynomial
+\(P(u)-1\) with constant term \(-1\).
+
+On \(C_-\), take \(A=[u,1]\) and \(B=[u^4+3u^2+1,1]\),
+using \(P(u)=u(u^4+3u^2+1)(u^4+5u^2+5)\).
+Counting points over \(\mathbb F_{p^j}\) for \(1\le j\le4\) in
+SageMath 10.10 and evaluating the resulting zeta numerator at one
+\cite[slide 24]{kedlayazeta} gives the Jacobian orders \(96,995,2320,138500\) at \(3,5,7,19\).
+The counts at \(3\) and \(5\) give trivial rational torsion.
+Modulo \(7\), multiplication by \(1160\) kills \(A+B\) and neither
+summand. Modulo \(19\), multiplication by \(69250\) kills \(A\)
+and not \(B\). Thus \(aA+bB\in2J(\mathbb Q)\) implies
+\(2\mid a+b\) and \(2\mid b\). It follows that \(A,B\) are
+independent and generate a subgroup of odd index. Modulo three,
+\(A=10B\) and \(B\) has order \(48\). Every rational class reduces
+into \(\langle B\rangle\) because its index in the finite Jacobian
+is two. The residue point test then leaves only \(\infty,(0,\pm1)\).
+
+For the local integrations, take the reference divisor over the same
+unramified extension, with first coordinates \(0,1+i,1-i,r\), where
+\(r\equiv2\pmod3\) is the lifted simple root of \(P(u)+1\). Take
+the second coordinates congruent to \(1\) at the first three and
+zero at \(r\). Adding \(24A,48B\) to this divisor gives logarithm
+rows \(L_1\equiv(18,6,24,0)\), \(L_2\equiv(0,3,21,9)\) modulo
+\(27\), with certified precision. The normalized rows \(L_1/3\)
+and \((L_1+L_2)/9\) reduce to \((0,2,2,0)\) and \((2,1,2,1)\).
+Fix the first and last coefficients of the annihilator to be one.
+The equations for its two middle coefficients have a matrix of
+determinant \(2\) modulo three and zero right hand sides modulo
+three. Thus the annihilator reduces to \((1,0,0,1)\).
+It has unit constant coefficient at infinity and at \((0,\pm1)\).
+Each disk therefore contains only its known point. Neither sign
+has a point with \(u=2y>0\), completing the exclusion at index five.
+\section*{AI assistance}
+
+We used OpenAI Codex (GPT-6) to develop the reductions, check
+integer examples, write Lean source, and draft the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{balakrishnan2018}
+J. S. Balakrishnan, F. Bianchi, V. Cantoral-Farf\'an, M. \c{C}iperiani,
+and A. Etropolski, \emph{Chabauty--Coleman experiments for genus 3
+hyperelliptic curves}, \href{https://arxiv.org/abs/1805.03361v1}{arXiv:1805.03361v1}
+(2018). \href{https://arxiv.org/pdf/1805.03361v1#page=3}{Sections 2.1 and 2.2.1}.
+
+\bibitem{bennett2005}
+M. A. Bennett, \emph{Powers in recurrence sequences: Pell equations},
+Trans. Amer. Math. Soc. \textbf{357} (2005),
+1675--1691.
+\href{https://personal.math.ubc.ca/~bennett/Be-PellPower.pdf#page=3}
+  {Corollary 1.7, p.~1677}.
+
+\bibitem{berczes2025}
+A. B\'erczes, Y. Bugeaud, K. Gy\H{o}ry, J. Mello, A. Ostafe, and M. Sha,
+\emph{Explicit bounds for the solutions of superelliptic equations
+over number fields}, Forum Math. \textbf{37} (2025), 135--158.
+\href{https://doi.org/10.1515/forum-2023-0381}{DOI}.
+\href{https://arxiv.org/pdf/2310.09704v1#page=4}{Theorem 2.1 and equation (2.8) in the preprint}.
+
+\bibitem{magma}
+W. Bosma, J. Cannon, and C. Playoust,
+\emph{The Magma algebra system. I. The user language},
+J. Symbolic Comput. \textbf{24} (1997), 235--265.
+\href{https://doi.org/10.1006/jsco.1996.0125}{DOI}.
+See the Magma Handbook entries for
+\href{https://docs.magma-maths.org/ArithmeticGeometry/HyperellipticCurves/jacobians-number-fields.html}{\texttt{RankBound}}
+and
+\href{https://docs.magma-maths.org/GlobalFields/NumberFieldsAndOrders/ideal-class-group.html}{\texttt{SetClassGroupBoundMaps}}.
+
+\bibitem{conrad}
+K. Conrad, \emph{Pell's Equation, I}, expository notes, p.~6.
+\href{https://kconrad.math.uconn.edu/math3240s20/handouts/pelleqn1.pdf#page=6}
+  {Theorem 5.3}.
+
+\bibitem{conradhensel}
+K. Conrad, \emph{Hensel's Lemma}, expository notes.
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf#page=1}
+  {Theorem 2.1 and Remark 2.4}.
+
+\bibitem{dlmf}
+F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical
+Functions}, Chapter 18, Classical Orthogonal Polynomials.
+\href{https://dlmf.nist.gov/18.5.E2}{Equation 18.5.2} and
+\href{https://dlmf.nist.gov/18.9}{Section 18.9(i)}.
+
+\bibitem{hai-walsh}
+Y. Hai and P. G. Walsh, \emph{On a Diophantine problem of Bennett},
+Acta Arithmetica \textbf{145} (2010), 129--136.
+\href{https://doi.org/10.4064/aa145-2-3}{DOI}.
+
+\bibitem{he2026}
+B. He, \emph{On the quartic Diophantine equation \(ax^4-by^2=\pm1\)},
+\href{https://hexagonmath.org/2612.04364v1}{Hexagon preprint 2612.04364v1},
+December 19, 2026.
+\href{https://hexagonmath.org/pdf/2612.04364v1#page=5}{Theorem 2} and
+\href{https://hexagonmath.org/pdf/2612.04364v1#page=11}{Hypothesis 15}.
+
+\bibitem{kedlayazeta}
+K. S. Kedlaya, \emph{A differential approach to computing zeta
+functions over finite fields}, AMS--SMM Joint Meeting, 2007.
+\href{https://kskedlaya.org/slides/smm.pdf#page=24}{Slide 24}.
+
+\bibitem{murtythain}
+M. R. Murty and N. Thain, \emph{Prime numbers in certain arithmetic
+progressions}, Funct. Approx. Comment. Math. \textbf{35} (2006),
+249--259.
+\href{https://doi.org/10.7169/facm/1229442627}{DOI}.
+\href{https://projecteuclid.org/journals/functiones-et-approximatio-commentarii-mathematici/volume-35/issue-none/Primes-in-Certain-Arithmetic-Progressions/10.7169/facm/1229442627.pdf#page=3}
+  {Theorem 2, p.~251}.
+
+\bibitem{openaiabc}
+OpenAI, \emph{The \(abc\) conjecture}, preprint, December 11, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=2}
+  {Theorem B and equation (1), p.~2}.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=4}
+  {On the error constants, p.~4}.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=60}
+  {Proof in Sections 14--16, pp.~60--74}.
+
+\bibitem{pinedamontoya}
+S. Pineda Montoya, \emph{Simple prime divisors of power sums, binary
+recurrences and consecutive products}, Hexagon preprint 2612.03045v2,
+revision of December 18, 2026.
+\href{https://hexagonmath.org/pdf/2612.03045v2#page=5}{Theorem D} and
+\href{https://hexagonmath.org/pdf/2612.03045v2#page=45}{Section 4.5}.
+
+\bibitem{ribenboimwalsh}
+P. Ribenboim and G. Walsh, \emph{The ABC conjecture and the powerful
+part of terms in binary recurring sequences}, Journal of Number Theory
+\textbf{74} (1999), 134--147.
+\href{https://doi.org/10.1006/jnth.1998.2315}{doi:10.1006/jnth.1998.2315}.
+
+\bibitem{ribenboim2001}
+P. Ribenboim, \emph{On square factors of terms of binary recurring
+sequences and the \(ABC\) conjecture}, Publicationes Mathematicae
+Debrecen \textbf{59} (2001), 459--469.
+\href{https://publi.math.unideb.hu/paper/752/download/#page=7}
+  {Proposition 2.21, p.~465}.
+
+\bibitem{rsz}
+Z. Rudnick, P. Sarnak, and A. Zaharescu,
+\emph{The distribution of spacings between the fractional parts of
+\(n^2\alpha\)}, Inventiones Mathematicae \textbf{145} (2001), 37--57.
+\href{https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=20}
+  {Appendix A, p.~56}.
+\href{https://doi.org/10.1007/s002220100141}{doi:10.1007/s002220100141}.
+
+\bibitem{sagemath}
+The Sage Developers, \emph{SageMath, the Sage Mathematics Software
+System}, version 10.10.
+\href{https://www.sagemath.org}{Project page}.
+
+\bibitem{shoreystewart}
+T. N. Shorey and C. L. Stewart, \emph{Pure powers in recurrence
+sequences and some related Diophantine equations}, Journal of Number
+Theory \textbf{27} (1987), 324--352.
+\href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/j-numb-th-1987.pdf#page=3}
+  {Theorem 1, p.~326}.
+\href{https://doi.org/10.1016/0022-314X(87)90071-0}{DOI}.
+
+\bibitem{stollhyperelliptic}
+M. Stoll, \emph{Arithmetic of Hyperelliptic Curves}, lecture notes,
+University of Bayreuth, 2014.
+\href{https://www.mathe2.uni-bayreuth.de/stoll/teaching/ArithHypKurven-SS2014/Skript-ArithHypCurves-pub-screen.pdf#page=24}
+  {Theorems 4.18 and 4.21}.
+
+\bibitem{openstax}
+G. Strang and E. Herman, \emph{Calculus Volume 1}, OpenStax,
+\href{https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem}
+  {Section 4.4, Rolle's Theorem}.
+
+\bibitem{walsh2003}
+P. G. Walsh, \emph{Near squares in linear recurrence sequences},
+Glasnik Matematichki \textbf{38} (2003), 11--18.
+\href{https://hrcak.srce.hr/clanak/2301#page=2}{Theorem 1.1, p.~12}.
+
+\bibitem{walsh2017}
+G. Walsh, \emph{Two problems on Diophantine equations},
+Western Number Theory Problems, December 2017.
+\href{https://westcoastnumbertheory.org/wp-content/uploads/2018/12/wcnt-problems-2017.pdf#page=7}
+  {Problem 017:17}.
+\end{thebibliography}
+\end{document}

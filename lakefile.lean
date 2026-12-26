@@ -4,9 +4,12 @@ open Lake DSL
 
 def zetaBetaPatched : Bool := (get_config? zetaBetaPatched) == some "true"
 def zetaBetaPatchedDir : System.FilePath := ".lake/zetabeta-full-patched"
+def haiWalshABC : Bool := (get_config? haiWalshABC) == some "true"
+def haiWalshABCDir : System.FilePath := ".lake/hai-walsh-abc"
 
 package OneMoreLemma where
-  buildDir := if zetaBetaPatched then zetaBetaPatchedDir / "build" else defaultBuildDir
+  buildDir := if haiWalshABC then haiWalshABCDir / "build"
+    else if zetaBetaPatched then zetaBetaPatchedDir / "build" else defaultBuildDir
   fixedToolchain := true
   leanOptions := #[⟨`autoImplicit, false⟩]
 
@@ -25,9 +28,11 @@ target zetaBetaQuickDeps pkg : Unit := prepareSources pkg "ZetaBetaQuick"
 target zetaBetaFullDeps pkg : Unit := prepareSources pkg "ZetaBeta"
 
 lean_lib OAI where
-  srcDir := if zetaBetaPatched then zetaBetaPatchedDir / "upstream"
+  srcDir := if haiWalshABC then ".lake/packages/openai-math-hai-walsh/lean"
+    else if zetaBetaPatched then zetaBetaPatchedDir / "upstream"
     else ".lake/packages/openai-math/lean"
   weakLeanArgs := #["-j1", "-DElab.async=false", "-DmaxHeartbeats=2000000"]
+  leanOptions := if haiWalshABC then #[⟨`autoImplicit, true⟩] else #[]
 
 @[default_target]
 lean_lib ZetaBetaQuick where
@@ -63,3 +68,13 @@ lean_lib EulerFibonacci where
   roots := #[`OML.EulerFibonacci]
   globs := #[.one `OML.EulerFibonacci, .submodules `OML.PolylogDepth,
     .submodules `OML.MultiplePolylogarithms]
+
+lean_lib HaiWalsh where
+  roots := #[`OML.HaiWalsh]
+  globs := #[.one `OML.HaiWalsh]
+  leanOptions := #[⟨`autoImplicit, true⟩]
+
+lean_lib HaiWalshABC where
+  roots := #[`OML.HaiWalshABC]
+  globs := #[.one `OML.HaiWalshABC]
+  leanOptions := #[⟨`autoImplicit, true⟩]
